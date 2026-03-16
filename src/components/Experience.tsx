@@ -148,14 +148,14 @@ export default function Experience() {
                 {/* Content at bottom */}
                 <div className="absolute bottom-0 inset-x-0 p-5">
                   {/* Title */}
-                  <h3 className="text-zinc-100 text-lg font-bold mb-3">{step.title}</h3>
+                  <h3 className="text-zinc-100 text-2xl font-bold mb-3 font-serif">{step.title}</h3>
 
                   {/* Bullet points */}
                   <ul className="space-y-1.5">
                     {step.bullets.map((bullet, bi) => (
                       <li key={bi} className="flex items-start gap-2">
                         <span className="text-brand-orange mt-1.5 shrink-0" style={{ fontSize: '5px', lineHeight: 1 }}>●</span>
-                        <span className="text-zinc-300 text-xs leading-relaxed">{bullet}</span>
+                        <span className="text-zinc-300 text-sm leading-relaxed">{bullet}</span>
                       </li>
                     ))}
                   </ul>
