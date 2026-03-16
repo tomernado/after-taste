@@ -81,7 +81,7 @@ export default function Booking({ preset }: Props) {
   const sectionClass = 'space-y-5'
 
   return (
-    <section id="booking" className="py-24 bg-zinc-950 relative overflow-hidden">
+    <section id="booking" className="py-14 bg-zinc-950 relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-brand-orange/4 rounded-full blur-3xl" />

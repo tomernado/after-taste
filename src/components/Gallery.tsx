@@ -36,7 +36,7 @@ export default function Gallery() {
   }, [active])
 
   return (
-    <section id="gallery" className="py-24 bg-zinc-950 relative" dir="rtl">
+    <section id="gallery" className="py-14 bg-zinc-950 relative" dir="rtl">
 
       {/* Ambient glow */}
       <div className="absolute inset-0 pointer-events-none" style={{ overflow: 'hidden' }}>

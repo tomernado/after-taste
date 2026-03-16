@@ -19,18 +19,51 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-24 bg-zinc-950 relative overflow-hidden"
+      className="py-14 bg-zinc-950 relative overflow-hidden"
       dir="rtl"
     >
-      {/* Subtle background image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/hero.jpeg')",
-          opacity: 0.06,
-        }}
-      />
-      <div className="absolute inset-0 bg-zinc-950/92" />
+      {/* Background — all gallery images as mosaic, heavily darkened */}
+      <div className="absolute inset-0" style={{ opacity: 0.18 }}>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(4, 1fr)',
+          gridTemplateRows: 'repeat(3, 1fr)',
+          width: '100%',
+          height: '100%',
+          gap: '3px',
+        }}>
+          {/* col 1-2, row 1-2 — hero big */}
+          <div style={{ gridColumn: '1 / 3', gridRow: '1 / 3', overflow: 'hidden' }}>
+            <img src="/images/hero.jpeg"      className="w-full h-full object-cover" alt="" />
+          </div>
+          {/* col 3, row 1 */}
+          <div style={{ overflow: 'hidden' }}>
+            <img src="/images/step-1.jpeg"    className="w-full h-full object-cover" alt="" />
+          </div>
+          {/* col 4, row 1 */}
+          <div style={{ overflow: 'hidden' }}>
+            <img src="/images/step-2.jpeg"    className="w-full h-full object-cover" alt="" />
+          </div>
+          {/* col 3-4, row 2 — wide */}
+          <div style={{ gridColumn: '3 / 5', overflow: 'hidden' }}>
+            <img src="/images/step-3.jpeg"    className="w-full h-full object-cover" alt="" />
+          </div>
+          {/* col 1, row 3 */}
+          <div style={{ overflow: 'hidden' }}>
+            <img src="/images/step-4.jpeg"    className="w-full h-full object-cover" alt="" />
+          </div>
+          {/* col 2-3, row 3 — wide */}
+          <div style={{ gridColumn: '2 / 4', overflow: 'hidden' }}>
+            <img src="/images/step-5.jpeg"    className="w-full h-full object-cover" alt="" />
+          </div>
+          {/* col 4, row 3 */}
+          <div style={{ overflow: 'hidden' }}>
+            <img src="/images/step-6.jpeg"    className="w-full h-full object-cover" alt="" />
+          </div>
+        </div>
+      </div>
+      {/* Heavy dark overlay to keep content readable */}
+      <div className="absolute inset-0" style={{ background: 'rgba(9,9,11,0.88)' }} />
 
       <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
 

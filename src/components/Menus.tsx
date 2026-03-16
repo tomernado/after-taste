@@ -62,7 +62,7 @@ export default function Menus({ onPresetBooking }: Props) {
   const [activeCategory, setActiveCategory] = useState<CategoryKey | null>(null)
 
   return (
-    <section id="menus" className="py-24 bg-zinc-950 relative overflow-hidden">
+    <section id="menus" className="py-14 bg-zinc-950 relative overflow-hidden">
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{

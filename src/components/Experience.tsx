@@ -214,7 +214,7 @@ export default function Experience() {
   }, [lightbox])
 
   return (
-    <section id="experience" className="py-24 bg-zinc-950 overflow-hidden">
+    <section id="experience" className="py-14 bg-zinc-950 overflow-hidden">
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 32 }}
