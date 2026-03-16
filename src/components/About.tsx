@@ -18,17 +18,23 @@ const stats = [
 
 export default function About() {
   const embers = useMemo(() =>
-    Array.from({ length: 30 }, (_, i) => ({
-      id: i,
-      left: `${Math.random() * 100}%`,
-      bottom: `${Math.random() * 90}%`,
-      size: Math.random() > 0.65 ? 3 : 2,
-      delay: Math.random() * 10,
-      duration: 10 + Math.random() * 10,
-      opacity: 0.2 + Math.random() * 0.4,
-      travelY: 50 + Math.random() * 70,
-      driftX: (Math.random() - 0.5) * 20,
-    }))
+    Array.from({ length: 30 }, (_, i) => {
+      const base = 2 + Math.random() * 2.5
+      return {
+        id: i,
+        left: `${Math.random() * 100}%`,
+        bottom: `${Math.random() * 90}%`,
+        w: base,
+        h: base * 2.6,
+        delay: Math.random() * 10,
+        duration: 10 + Math.random() * 10,
+        opacity: 0.45 + Math.random() * 0.45,
+        travelY: 50 + Math.random() * 70,
+        driftX: (Math.random() - 0.5) * 18,
+        flickerDur: 0.7 + Math.random() * 1.1,
+        rotateDeg: (Math.random() - 0.5) * 14,
+      }
+    })
   , [])
 
   return (
@@ -85,26 +91,29 @@ export default function About() {
         {embers.map(ember => (
           <motion.div
             key={ember.id}
-            className="absolute rounded-full"
+            className="absolute"
             style={{
               left: ember.left,
               bottom: ember.bottom,
-              width: ember.size,
-              height: ember.size,
-              background: `radial-gradient(circle, rgba(232,98,42,${ember.opacity}) 0%, rgba(200,75,17,0.3) 100%)`,
+              width: `${ember.w}px`,
+              height: `${ember.h}px`,
+              borderRadius: '50% 50% 50% 50% / 15% 15% 60% 60%',
+              background: `radial-gradient(ellipse 70% 60% at 50% 75%, rgba(255,220,100,${ember.opacity}) 0%, rgba(240,100,20,${ember.opacity * 0.85}) 42%, rgba(180,30,0,${ember.opacity * 0.35}) 78%, transparent 100%)`,
+              filter: 'blur(0.4px)',
             }}
             animate={{
               y: [0, -(ember.travelY * 0.3), -(ember.travelY * 0.7), -ember.travelY],
-              opacity: [0, ember.opacity, ember.opacity * 0.7, 0],
+              opacity: [0, 1, 1, 0],
               x: [0, ember.driftX * 0.3, ember.driftX * 0.7, ember.driftX],
-              scale: [0.8, 1.1, 1.0, 0.4],
+              scaleX: [1, 1.35, 0.75, 1],
+              rotate: [0, ember.rotateDeg, -ember.rotateDeg * 0.6, ember.rotateDeg * 0.3],
             }}
             transition={{
-              repeat: Infinity,
-              delay: ember.delay,
-              duration: ember.duration,
-              ease: 'easeInOut',
-              times: [0, 0.25, 0.7, 1],
+              y:       { repeat: Infinity, duration: ember.duration,         delay: ember.delay, ease: 'easeInOut', times: [0, 0.25, 0.7, 1] },
+              opacity: { repeat: Infinity, duration: ember.duration,         delay: ember.delay, ease: 'easeInOut', times: [0, 0.2,  0.75, 1] },
+              x:       { repeat: Infinity, duration: ember.duration,         delay: ember.delay, ease: 'easeInOut', times: [0, 0.25, 0.7, 1] },
+              scaleX:  { repeat: Infinity, duration: ember.flickerDur,       delay: ember.delay, ease: 'easeInOut', repeatType: 'mirror' },
+              rotate:  { repeat: Infinity, duration: ember.flickerDur * 1.3, delay: ember.delay, ease: 'easeInOut', repeatType: 'mirror' },
             }}
           />
         ))}
