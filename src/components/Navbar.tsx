@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { Instagram } from 'lucide-react'
 
 const navLinks = [
-  { label: 'אודות', href: '#hero' },
+  { label: 'אודות', href: '#about' },
   { label: 'חוויית האירוח', href: '#experience' },
   { label: 'תפריטים', href: '#menus' },
 ]
