@@ -75,20 +75,21 @@ const LOOP_WIDTH = steps.length * STRIDE   // half of duplicated track
 
 export default function Experience() {
   const trackRef = useRef<HTMLDivElement>(null)
-  const scrollX = useRef(0)
+  const offsetX = useRef(-LOOP_WIDTH)   // starts at -LOOP_WIDTH, rises toward 0 (= moves RIGHT)
   const isDragging = useRef(false)
   const dragStartClient = useRef(0)
-  const dragStartScroll = useRef(0)
+  const dragStartOffset = useRef(0)
   const rafId = useRef<number>(0)
 
-  // Main animation loop
+  // Main animation loop — moves content to the RIGHT
   useEffect(() => {
     const tick = () => {
       if (!isDragging.current) {
-        scrollX.current = (scrollX.current + SPEED) % LOOP_WIDTH
+        offsetX.current += SPEED
+        if (offsetX.current >= 0) offsetX.current -= LOOP_WIDTH   // seamless loop
       }
       if (trackRef.current) {
-        trackRef.current.style.transform = `translateX(-${scrollX.current}px)`
+        trackRef.current.style.transform = `translateX(${offsetX.current}px)`
       }
       rafId.current = requestAnimationFrame(tick)
     }
@@ -96,17 +97,19 @@ export default function Experience() {
     return () => cancelAnimationFrame(rafId.current)
   }, [])
 
-  // Pointer drag handlers (mouse + touch via pointer events)
+  // Pointer drag — follow finger/mouse
   const onPointerDown = (e: React.PointerEvent) => {
     isDragging.current = true
     dragStartClient.current = e.clientX
-    dragStartScroll.current = scrollX.current
+    dragStartOffset.current = offsetX.current
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
   }
   const onPointerMove = (e: React.PointerEvent) => {
     if (!isDragging.current) return
-    const delta = dragStartClient.current - e.clientX
-    scrollX.current = ((dragStartScroll.current + delta) % LOOP_WIDTH + LOOP_WIDTH) % LOOP_WIDTH
+    let next = dragStartOffset.current + (e.clientX - dragStartClient.current)
+    if (next >= 0) next -= LOOP_WIDTH
+    if (next < -LOOP_WIDTH) next += LOOP_WIDTH
+    offsetX.current = next
   }
   const onPointerUp = () => { isDragging.current = false }
 
