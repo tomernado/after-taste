@@ -6,6 +6,7 @@ const navLinks = [
   { label: 'אודות', href: '#about' },
   { label: 'חוויית האירוח', href: '#experience' },
   { label: 'תפריטים', href: '#menus' },
+  { label: 'תמונות', href: '#gallery' },
 ]
 
 export default function Navbar() {
