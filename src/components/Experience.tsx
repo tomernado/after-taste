@@ -1,10 +1,13 @@
-import { useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { X } from 'lucide-react'
 
 const SLIDE_W = 320
 const SLIDE_GAP = 16
 const STRIDE = SLIDE_W + SLIDE_GAP   // 336 px per slide
 const SPEED = 0.55                    // px per frame  (~33 px/s at 60fps)
+const DRAG_MULTIPLIER = 1.8          // drag feels faster/more responsive
+const CLICK_THRESHOLD = 6            // px — if dragged less than this, treat as click
 
 const steps = [
   {
@@ -75,18 +78,20 @@ const LOOP_WIDTH = steps.length * STRIDE   // half of duplicated track
 
 export default function Experience() {
   const trackRef = useRef<HTMLDivElement>(null)
-  // Start at LOOP_WIDTH and decrease → translateX(-offset) moves content RIGHT
   const offsetX = useRef(LOOP_WIDTH)
   const isDragging = useRef(false)
   const dragStartClient = useRef(0)
   const dragStartOffset = useRef(0)
+  const dragDelta = useRef(0)
   const rafId = useRef<number>(0)
+
+  const [lightbox, setLightbox] = useState<typeof steps[0] | null>(null)
 
   useEffect(() => {
     const tick = () => {
       if (!isDragging.current) {
         offsetX.current -= SPEED
-        if (offsetX.current <= 0) offsetX.current += LOOP_WIDTH  // seamless loop
+        if (offsetX.current <= 0) offsetX.current += LOOP_WIDTH
       }
       if (trackRef.current) {
         trackRef.current.style.transform = `translateX(-${offsetX.current}px)`
@@ -97,21 +102,35 @@ export default function Experience() {
     return () => cancelAnimationFrame(rafId.current)
   }, [])
 
+  // Lock body scroll when lightbox is open
+  useEffect(() => {
+    document.body.style.overflow = lightbox ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [lightbox])
+
   const onPointerDown = (e: React.PointerEvent) => {
     isDragging.current = true
     dragStartClient.current = e.clientX
     dragStartOffset.current = offsetX.current
+    dragDelta.current = 0
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
   }
   const onPointerMove = (e: React.PointerEvent) => {
     if (!isDragging.current) return
-    // Drag left = increase offset (move content right), drag right = decrease
-    let next = dragStartOffset.current - (e.clientX - dragStartClient.current)
+    dragDelta.current = Math.abs(e.clientX - dragStartClient.current)
+    let next = dragStartOffset.current - (e.clientX - dragStartClient.current) * DRAG_MULTIPLIER
     if (next <= 0) next += LOOP_WIDTH
     if (next > LOOP_WIDTH) next -= LOOP_WIDTH
     offsetX.current = next
   }
   const onPointerUp = () => { isDragging.current = false }
+
+  const handleSlideClick = (step: typeof steps[0]) => {
+    // Only open lightbox if user didn't drag
+    if (dragDelta.current < CLICK_THRESHOLD) {
+      setLightbox(step)
+    }
+  }
 
   return (
     <section id="experience" className="py-24 bg-zinc-950 overflow-hidden">
@@ -156,14 +175,15 @@ export default function Experience() {
           {allSlides.map((step, i) => (
             <div
               key={i}
+              onClick={() => handleSlideClick(steps[i % steps.length])}
               style={{ width: `${SLIDE_W}px`, flexShrink: 0, height: '440px' }}
-              className="relative rounded-2xl overflow-hidden group"
+              className="relative rounded-2xl overflow-hidden group cursor-pointer"
             >
               {/* Image */}
               <img
                 src={step.img}
                 alt={step.title}
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 draggable={false}
               />
 
@@ -174,6 +194,15 @@ export default function Experience() {
               {/* Step badge */}
               <div className="absolute top-4 right-4 w-9 h-9 rounded-full border border-zinc-600/60 bg-black/60 backdrop-blur-sm flex items-center justify-center">
                 <span className="font-serif text-xs text-zinc-300 font-bold">{step.num}</span>
+              </div>
+
+              {/* Expand hint on hover */}
+              <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="w-7 h-7 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path d="M1 9L9 1M9 1H4M9 1V6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+                  </svg>
+                </div>
               </div>
 
               {/* Bottom accent line on hover */}
@@ -196,6 +225,80 @@ export default function Experience() {
         </div>
       </div>
 
+      {/* ── Lightbox ── */}
+      <AnimatePresence>
+        {lightbox && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              key="lb-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md"
+              onClick={() => setLightbox(null)}
+            />
+
+            {/* Content */}
+            <motion.div
+              key="lb-content"
+              initial={{ opacity: 0, scale: 0.88, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 16 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 pointer-events-none"
+            >
+              <div className="pointer-events-auto w-full max-w-2xl">
+                {/* Close */}
+                <div className="flex justify-between items-center mb-4">
+                  <div className="flex items-center gap-3">
+                    <span className="text-zinc-600 font-serif text-sm">{lightbox.num}</span>
+                    <span className="w-8 h-px bg-zinc-700" />
+                    <span className="text-zinc-400 text-xs tracking-[0.2em] uppercase">חוויה קולינרית</span>
+                  </div>
+                  <button
+                    onClick={() => setLightbox(null)}
+                    className="w-9 h-9 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 transition-colors"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+
+                {/* Image */}
+                <div className="relative rounded-2xl overflow-hidden mb-6" style={{ aspectRatio: '16/9' }}>
+                  <img
+                    src={lightbox.img}
+                    alt={lightbox.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <h2 className="absolute bottom-5 right-5 font-serif text-3xl md:text-4xl font-bold text-zinc-100"
+                    style={{ textShadow: '0 2px 20px rgba(0,0,0,0.8)' }}>
+                    {lightbox.title}
+                  </h2>
+                </div>
+
+                {/* Bullets */}
+                <ul className="space-y-3">
+                  {lightbox.bullets.map((bullet, i) => (
+                    <motion.li
+                      key={i}
+                      initial={{ opacity: 0, x: 12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 + i * 0.07, duration: 0.35 }}
+                      className="flex items-start gap-3"
+                    >
+                      <span className="text-brand-orange mt-1 shrink-0" style={{ fontSize: '6px', lineHeight: 1.8 }}>●</span>
+                      <span className="text-zinc-300 text-base leading-relaxed">{bullet}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </section>
   )
 }

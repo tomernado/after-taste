@@ -171,11 +171,7 @@ export default function Menus({ onPresetBooking }: Props) {
                       <span className={`text-[9px] ${cfg.ornamentColor}`}>◆</span>
                       <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, transparent, ${cfg.dividerColor})` }} />
                     </div>
-                    <p className="text-zinc-500 text-sm leading-relaxed mb-6 md:mb-8">{meta.desc}</p>
-                    <div className="flex gap-2.5 justify-center mt-auto">
-                      <span className={`text-[11px] border px-4 py-1.5 rounded-full tracking-wide transition-colors duration-200 ${cfg.badgeStyle}`}>קלאסי</span>
-                      <span className={`text-[11px] border px-4 py-1.5 rounded-full tracking-wide transition-colors duration-200 ${cfg.badgeStyle}`}>פרימיום</span>
-                    </div>
+                    <p className="text-zinc-500 text-sm leading-relaxed mt-auto">{meta.desc}</p>
                   </div>
 
                   {/* Bottom CTA */}
