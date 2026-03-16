@@ -18,14 +18,16 @@ const stats = [
 
 export default function About() {
   const embers = useMemo(() =>
-    Array.from({ length: 24 }, (_, i) => ({
+    Array.from({ length: 30 }, (_, i) => ({
       id: i,
       left: `${Math.random() * 100}%`,
-      bottom: `${Math.random() * 30}%`,
-      size: Math.random() > 0.7 ? 3 : 2,
-      delay: Math.random() * 6,
-      duration: 4 + Math.random() * 5,
-      opacity: 0.4 + Math.random() * 0.6,
+      bottom: `${Math.random() * 90}%`,
+      size: Math.random() > 0.65 ? 3 : 2,
+      delay: Math.random() * 10,
+      duration: 10 + Math.random() * 10,
+      opacity: 0.2 + Math.random() * 0.4,
+      travelY: 50 + Math.random() * 70,
+      driftX: (Math.random() - 0.5) * 20,
     }))
   , [])
 
@@ -92,16 +94,17 @@ export default function About() {
               background: `radial-gradient(circle, rgba(232,98,42,${ember.opacity}) 0%, rgba(200,75,17,0.3) 100%)`,
             }}
             animate={{
-              y: [0, -220, -280],
-              opacity: [0, ember.opacity, 0],
-              x: [0, (Math.random() - 0.5) * 40],
-              scale: [1, 1.2, 0.5],
+              y: [0, -(ember.travelY * 0.3), -(ember.travelY * 0.7), -ember.travelY],
+              opacity: [0, ember.opacity, ember.opacity * 0.7, 0],
+              x: [0, ember.driftX * 0.3, ember.driftX * 0.7, ember.driftX],
+              scale: [0.8, 1.1, 1.0, 0.4],
             }}
             transition={{
               repeat: Infinity,
               delay: ember.delay,
               duration: ember.duration,
-              ease: 'easeOut',
+              ease: 'easeInOut',
+              times: [0, 0.25, 0.7, 1],
             }}
           />
         ))}
