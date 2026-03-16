@@ -83,6 +83,7 @@ export default function Experience() {
   const dragStartClient = useRef(0)
   const dragStartOffset = useRef(0)
   const dragDelta = useRef(0)
+  const pointerDownStep = useRef<typeof steps[0] | null>(null)
   const rafId = useRef<number>(0)
 
   const [lightbox, setLightbox] = useState<typeof steps[0] | null>(null)
@@ -113,6 +114,10 @@ export default function Experience() {
     dragStartClient.current = e.clientX
     dragStartOffset.current = offsetX.current
     dragDelta.current = 0
+    // Record which slide was pressed so we can open it on tap
+    const el = (e.target as HTMLElement).closest('[data-step-index]') as HTMLElement | null
+    const idx = el ? parseInt(el.dataset.stepIndex ?? '-1') : -1
+    pointerDownStep.current = idx >= 0 ? steps[idx % steps.length] : null
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
   }
   const onPointerMove = (e: React.PointerEvent) => {
@@ -123,13 +128,13 @@ export default function Experience() {
     if (next > LOOP_WIDTH) next -= LOOP_WIDTH
     offsetX.current = next
   }
-  const onPointerUp = () => { isDragging.current = false }
-
-  const handleSlideClick = (step: typeof steps[0]) => {
-    // Only open lightbox if user didn't drag
-    if (dragDelta.current < CLICK_THRESHOLD) {
-      setLightbox(step)
+  const onPointerUp = () => {
+    isDragging.current = false
+    // Treat as tap if pointer barely moved
+    if (dragDelta.current < CLICK_THRESHOLD && pointerDownStep.current) {
+      setLightbox(pointerDownStep.current)
     }
+    pointerDownStep.current = null
   }
 
   return (
@@ -176,7 +181,7 @@ export default function Experience() {
           {allSlides.map((step, i) => (
             <div
               key={i}
-              onClick={() => handleSlideClick(steps[i % steps.length])}
+              data-step-index={i}
               style={{ width: `${SLIDE_W}px`, flexShrink: 0, height: '440px' }}
               className="relative rounded-2xl overflow-hidden group cursor-pointer"
             >
