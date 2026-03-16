@@ -74,7 +74,9 @@ export default function Experience() {
   const trackRef = useRef<HTMLDivElement>(null)
   const offsetX = useRef(LOOP_WIDTH)
   const isDragging = useRef(false)
+  const isHorizontal = useRef(false)   // confirmed horizontal gesture
   const dragStartClient = useRef(0)
+  const dragStartClientY = useRef(0)
   const dragStartOffset = useRef(0)
   const dragDelta = useRef(0)
   const pointerDownStep = useRef<typeof steps[0] | null>(null)
@@ -105,18 +107,29 @@ export default function Experience() {
 
   const onPointerDown = (e: React.PointerEvent) => {
     isDragging.current = true
+    isHorizontal.current = false
     dragStartClient.current = e.clientX
+    dragStartClientY.current = e.clientY
     dragStartOffset.current = offsetX.current
     dragDelta.current = 0
-    // Record which slide was pressed so we can open it on tap
     const el = (e.target as HTMLElement).closest('[data-step-index]') as HTMLElement | null
     const idx = el ? parseInt(el.dataset.stepIndex ?? '-1') : -1
     pointerDownStep.current = idx >= 0 ? steps[idx % steps.length] : null
-    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    // Don't capture yet — wait until direction is confirmed horizontal
   }
   const onPointerMove = (e: React.PointerEvent) => {
     if (!isDragging.current) return
-    dragDelta.current = Math.abs(e.clientX - dragStartClient.current)
+    const dx = Math.abs(e.clientX - dragStartClient.current)
+    const dy = Math.abs(e.clientY - dragStartClientY.current)
+    // If direction not yet decided, check if gesture is vertical → cancel drag
+    if (!isHorizontal.current) {
+      if (dy > dx) { isDragging.current = false; return }
+      if (dx > 4) {
+        isHorizontal.current = true
+        ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+      } else return
+    }
+    dragDelta.current = dx
     let next = dragStartOffset.current - (e.clientX - dragStartClient.current) * DRAG_MULTIPLIER
     if (next <= 0) next += LOOP_WIDTH
     if (next > LOOP_WIDTH) next -= LOOP_WIDTH
@@ -124,11 +137,11 @@ export default function Experience() {
   }
   const onPointerUp = () => {
     isDragging.current = false
-    // Treat as tap if pointer barely moved
     if (dragDelta.current < CLICK_THRESHOLD && pointerDownStep.current) {
       setLightbox(pointerDownStep.current)
     }
     pointerDownStep.current = null
+    isHorizontal.current = false
   }
 
   return (
@@ -157,7 +170,7 @@ export default function Experience() {
       <div
         dir="ltr"
         className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
-        style={{ touchAction: 'none' }}
+        style={{ touchAction: 'pan-y' }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

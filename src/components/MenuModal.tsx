@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { menuData, categoryMeta, type CategoryKey } from '../data/menuData'
 import type { BookingPreset } from '../App'
 
@@ -18,28 +18,59 @@ const categoryLabels: Record<CategoryKey, string> = {
   dairy: 'חלבי',
 }
 
-const topBarGradient: Record<CategoryKey, string> = {
-  meat:  'linear-gradient(90deg, rgba(185,28,28,0.95) 0%, rgba(185,28,28,0.4) 55%, transparent 100%)',
-  fish:  'linear-gradient(90deg, rgba(30,64,175,0.95) 0%, rgba(30,64,175,0.4) 55%, transparent 100%)',
-  dairy: 'linear-gradient(90deg, rgba(180,130,20,0.95) 0%, rgba(180,130,20,0.4) 55%, transparent 100%)',
+const cardImages: Record<CategoryKey, string> = {
+  meat:  '/images/MEET-MENU.jpeg',
+  fish:  '/images/FISH-MENU.jpeg',
+  dairy: '/images/MILK-MENU.jpeg',
 }
 
-const activeDotColor: Record<CategoryKey, string> = {
+// Per-category luxury theme
+const theme: Record<CategoryKey, {
+  accentColor: string        // CSS color for glow / ornaments
+  accentBg: string           // tab active bg
+  accentBorder: string       // tab active border
+  accentText: string         // tab active text
+  dividerColor: string       // item separator
+  diamondColor: string       // ◆ color
+  titleGlow: string          // text-shadow on big title
+  headerGradient: string     // top gradient bar
+}> = {
+  meat: {
+    accentColor: 'rgba(185,28,28,1)',
+    accentBg: 'rgba(120,10,10,0.35)',
+    accentBorder: 'rgba(185,28,28,0.5)',
+    accentText: '#fca5a5',
+    dividerColor: 'rgba(185,28,28,0.12)',
+    diamondColor: '#991b1b',
+    titleGlow: '0 0 40px rgba(185,28,28,0.35), 0 0 80px rgba(185,28,28,0.15)',
+    headerGradient: 'linear-gradient(90deg, rgba(185,28,28,0.9) 0%, rgba(185,28,28,0.3) 60%, transparent 100%)',
+  },
+  fish: {
+    accentColor: 'rgba(30,64,175,1)',
+    accentBg: 'rgba(10,25,100,0.4)',
+    accentBorder: 'rgba(59,130,246,0.4)',
+    accentText: '#93c5fd',
+    dividerColor: 'rgba(59,130,246,0.1)',
+    diamondColor: '#1d4ed8',
+    titleGlow: '0 0 40px rgba(59,130,246,0.3), 0 0 80px rgba(59,130,246,0.12)',
+    headerGradient: 'linear-gradient(90deg, rgba(30,64,175,0.9) 0%, rgba(30,64,175,0.3) 60%, transparent 100%)',
+  },
+  dairy: {
+    accentColor: 'rgba(180,130,20,1)',
+    accentBg: 'rgba(100,70,5,0.35)',
+    accentBorder: 'rgba(251,191,36,0.35)',
+    accentText: '#fde68a',
+    dividerColor: 'rgba(251,191,36,0.1)',
+    diamondColor: '#b45309',
+    titleGlow: '0 0 40px rgba(251,191,36,0.28), 0 0 80px rgba(251,191,36,0.1)',
+    headerGradient: 'linear-gradient(90deg, rgba(180,130,20,0.9) 0%, rgba(180,130,20,0.3) 60%, transparent 100%)',
+  },
+}
+
+const activeDot: Record<CategoryKey, string> = {
   meat:  'bg-red-500',
   fish:  'bg-blue-500',
-  dairy: 'bg-amber-500',
-}
-
-const itemDividerColor: Record<CategoryKey, string> = {
-  meat:  'border-red-950/50',
-  fish:  'border-blue-950/50',
-  dairy: 'border-amber-950/50',
-}
-
-const diamondColor: Record<CategoryKey, string> = {
-  meat:  'text-red-700',
-  fish:  'text-blue-700',
-  dairy: 'text-amber-700',
+  dairy: 'bg-amber-400',
 }
 
 export default function MenuModal({ category, categories, onClose, onNavigate, onPresetBooking }: Props) {
@@ -73,6 +104,7 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
   const meta = categoryMeta[category]
   const data = menuData[category]
   const current = data[tier]
+  const t = theme[category]
   const currentIdx = categories.indexOf(category)
   const hasPrev = currentIdx > 0
   const hasNext = currentIdx < categories.length - 1
@@ -85,9 +117,9 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
   }
 
   const slideVariants = {
-    enter: (d: number) => ({ x: d > 0 ? -50 : 50, opacity: 0 }),
+    enter: (d: number) => ({ x: d > 0 ? -40 : 40, opacity: 0 }),
     center: { x: 0, opacity: 1 },
-    exit:  (d: number) => ({ x: d > 0 ? 50 : -50, opacity: 0 }),
+    exit:  (d: number) => ({ x: d > 0 ? 40 : -40, opacity: 0 }),
   }
 
   return (
@@ -101,155 +133,151 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className="fixed inset-0 bg-black/90 backdrop-blur-md z-50"
+            className="fixed inset-0 bg-black/92 backdrop-blur-md z-50"
             onClick={onClose}
           />
 
           {/* Modal */}
           <motion.div
             key="modal-shell"
-            initial={{ opacity: 0, y: 70, scale: 0.93 }}
+            initial={{ opacity: 0, y: 60, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.94 }}
+            exit={{ opacity: 0, y: 40, scale: 0.95 }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
           >
             <div
-              className={`relative w-full max-w-lg rounded-2xl border pointer-events-auto overflow-hidden shadow-2xl ${meta.bg} ${meta.border}`}
+              className={`relative w-full max-w-lg rounded-2xl pointer-events-auto overflow-hidden shadow-2xl ${meta.bg}`}
+              style={{ border: `1px solid ${t.accentBorder}` }}
               onClick={e => e.stopPropagation()}
             >
-              {/* Category color top bar */}
-              <div className="h-[3px] w-full flex-shrink-0" style={{ background: topBarGradient[category] }} />
+              {/* Food image background — very dark */}
+              <div className="absolute inset-0 pointer-events-none">
+                <img src={cardImages[category]} alt="" className="w-full h-full object-cover object-center opacity-20" />
+                <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.82)' }} />
+                <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.02) 0%, transparent 70%)' }} />
+              </div>
 
-              <div className="p-6 md:p-8 max-h-[88vh] overflow-y-auto">
+              {/* Accent top bar */}
+              <div className="h-[3px] w-full relative z-10" style={{ background: t.headerGradient }} />
+
+              <div className="relative z-10 p-6 md:p-8 max-h-[88vh] overflow-y-auto">
 
                 {/* ── Nav header ── */}
-                <div className="flex items-center justify-between mb-6">
-                  {/* Arrows */}
+                <div className="flex items-center justify-between mb-7">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => navigate(-1)}
                       disabled={!hasPrev}
                       className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-200 ${
-                        hasPrev
-                          ? 'border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-100 hover:bg-zinc-800/60'
-                          : 'border-zinc-800/50 text-zinc-700 cursor-not-allowed'
+                        hasPrev ? 'border-zinc-700 text-zinc-400 hover:border-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50' : 'border-zinc-800/40 text-zinc-800 cursor-not-allowed'
                       }`}
-                      aria-label="קודם"
-                    >
-                      <ChevronRight size={15} />
-                    </button>
+                    ><ChevronRight size={14} /></button>
                     <button
                       onClick={() => navigate(1)}
                       disabled={!hasNext}
                       className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-200 ${
-                        hasNext
-                          ? 'border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-100 hover:bg-zinc-800/60'
-                          : 'border-zinc-800/50 text-zinc-700 cursor-not-allowed'
+                        hasNext ? 'border-zinc-700 text-zinc-400 hover:border-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/50' : 'border-zinc-800/40 text-zinc-800 cursor-not-allowed'
                       }`}
-                      aria-label="הבא"
-                    >
-                      <ChevronLeft size={15} />
-                    </button>
+                    ><ChevronLeft size={14} /></button>
                   </div>
 
-                  {/* Category indicator dots */}
+                  {/* Dots */}
                   <div className="flex gap-2 items-center">
                     {categories.map((k, i) => (
                       <button
                         key={k}
                         onClick={() => { setDirection(i > currentIdx ? 1 : -1); onNavigate(k) }}
-                        className={`rounded-full transition-all duration-350 ${
-                          k === category
-                            ? `h-1.5 w-6 ${activeDotColor[category]}`
-                            : 'h-1.5 w-1.5 bg-zinc-700 hover:bg-zinc-500'
-                        }`}
+                        className={`rounded-full transition-all duration-300 ${k === category ? `h-1.5 w-7 ${activeDot[category]}` : 'h-1.5 w-1.5 bg-zinc-700 hover:bg-zinc-500'}`}
                         aria-label={categoryLabels[k]}
                       />
                     ))}
                   </div>
 
-                  {/* Close */}
                   <button
                     onClick={onClose}
-                    className="text-zinc-500 hover:text-zinc-100 transition-colors w-8 h-8 flex items-center justify-center rounded-lg hover:bg-zinc-800/60"
-                    aria-label="סגור"
-                  >
-                    <X size={17} />
-                  </button>
+                    className="w-8 h-8 rounded-full border border-zinc-700/60 flex items-center justify-center text-zinc-500 hover:text-zinc-100 hover:border-zinc-500 transition-colors"
+                  ><X size={15} /></button>
                 </div>
 
-                {/* ── Category header (animated on navigate) ── */}
+                {/* ── Category title ── */}
                 <AnimatePresence mode="wait" custom={direction}>
                   <motion.div
-                    key={`cat-header-${category}`}
+                    key={`header-${category}`}
                     custom={direction}
                     variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{ duration: 0.3, ease: 'easeOut' }}
-                    className="mb-6"
+                    initial="enter" animate="center" exit="exit"
+                    transition={{ duration: 0.28, ease: 'easeOut' }}
+                    className="mb-7 text-center"
                   >
-                    <div className="flex items-center gap-3 mb-1">
-                      <span className={`text-[11px] tracking-[0.4em] ${
-                        category === 'meat' ? 'text-red-800/80' : category === 'fish' ? 'text-blue-800/80' : 'text-amber-800/80'
-                      }`}>✦</span>
-                      <h2 className={`font-serif text-2xl font-bold ${meta.titleColor}`}>
-                        {categoryLabels[category]}
-                      </h2>
+                    <div className="flex items-center justify-center gap-3 mb-3">
+                      <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, ${t.accentColor}50, transparent)` }} />
+                      <span className="text-[10px] tracking-[0.5em]" style={{ color: t.accentColor }}>✦ ✦ ✦</span>
+                      <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${t.accentColor}50, transparent)` }} />
                     </div>
-                    <p className="text-zinc-500 text-sm">{meta.desc}</p>
+                    <h2
+                      className={`font-serif text-5xl font-bold mb-2 ${meta.titleColor}`}
+                      style={{ textShadow: t.titleGlow, letterSpacing: '-0.01em' }}
+                    >
+                      {categoryLabels[category]}
+                    </h2>
+                    <p className="text-zinc-500 text-xs tracking-[0.22em] uppercase">{meta.desc}</p>
                   </motion.div>
                 </AnimatePresence>
 
                 {/* ── Tier tabs ── */}
-                <div className="flex gap-2 mb-7">
-                  {(['classic', 'premium'] as const).map(t => (
+                <div className="flex gap-2 mb-7 p-1 rounded-xl" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                  {(['classic', 'premium'] as const).map(tab => (
                     <button
-                      key={t}
-                      onClick={() => setTier(t)}
-                      className={`flex-1 py-2.5 px-4 rounded-xl text-sm font-medium transition-all duration-200 border ${
-                        tier === t
-                          ? meta.tabActive
-                          : 'bg-zinc-900/50 text-zinc-500 hover:text-zinc-300 border-transparent'
-                      }`}
+                      key={tab}
+                      onClick={() => setTier(tab)}
+                      className="flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all duration-250"
+                      style={tier === tab ? {
+                        background: t.accentBg,
+                        border: `1px solid ${t.accentBorder}`,
+                        color: t.accentText,
+                      } : {
+                        background: 'transparent',
+                        border: '1px solid transparent',
+                        color: '#71717a',
+                      }}
                     >
-                      {t === 'classic' ? 'קלאסי' : 'פרימיום ✦'}
+                      {tab === 'classic' ? 'קלאסי' : '✦ פרימיום'}
                     </button>
                   ))}
                 </div>
 
-                {/* ── Menu content (animated on category or tier change) ── */}
+                {/* ── Menu items ── */}
                 <AnimatePresence mode="wait" custom={direction}>
                   <motion.div
                     key={`content-${category}-${tier}`}
                     custom={direction}
                     variants={slideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{ duration: 0.28, ease: 'easeOut' }}
+                    initial="enter" animate="center" exit="exit"
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
                   >
                     {/* Menu title */}
-                    <div className="mb-5">
-                      <h3 className="text-zinc-200 font-semibold text-[15px]">{current.title}</h3>
-                      <div className={`mt-2 w-10 h-0.5 ${
-                        category === 'meat' ? 'bg-red-800/70' : category === 'fish' ? 'bg-blue-800/70' : 'bg-amber-800/70'
-                      }`} />
+                    <div className="flex items-center gap-3 mb-5">
+                      <div className="w-1 h-5 rounded-full" style={{ background: t.accentColor }} />
+                      <h3 className="text-zinc-200 font-semibold text-sm tracking-wide">{current.title}</h3>
                     </div>
 
-                    {/* Items with ◆ diamonds */}
-                    <ul>
+                    {/* Items */}
+                    <ul className="space-y-0">
                       {current.items.map((item, i) => (
                         <li
                           key={i}
-                          className={`flex items-start gap-3.5 py-3.5 ${
-                            i < current.items.length - 1 ? `border-b ${itemDividerColor[category]}` : ''
-                          }`}
+                          className="flex items-center gap-4 py-3.5"
+                          style={{ borderBottom: i < current.items.length - 1 ? `1px solid ${t.dividerColor}` : 'none' }}
                         >
-                          <span className={`mt-[3px] text-[9px] flex-shrink-0 ${diamondColor[category]}`}>◆</span>
-                          <span className="text-zinc-300 text-sm leading-relaxed">{item}</span>
+                          <span
+                            className="text-[8px] flex-shrink-0 font-mono"
+                            style={{ color: t.diamondColor }}
+                          >◆</span>
+                          <span className="text-zinc-300 text-sm leading-relaxed flex-1">{item}</span>
+                          <span className="text-zinc-700 font-mono text-[10px] flex-shrink-0 tabular-nums">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -257,16 +285,14 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                 </AnimatePresence>
 
                 {/* ── Extras ── */}
-                <div className="mt-8 pt-6 border-t border-zinc-800/60">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Sparkles size={13} className="text-zinc-500" />
-                    <span className="text-zinc-500 text-xs tracking-widest uppercase">תוספות זמינות</span>
-                  </div>
+                <div className="mt-8 pt-5" style={{ borderTop: `1px solid rgba(255,255,255,0.06)` }}>
+                  <p className="text-zinc-600 text-[10px] tracking-[0.3em] uppercase mb-3">ניתן להוסיף</p>
                   <div className="flex flex-wrap gap-2">
                     {menuData.extras.map((extra, i) => (
                       <span
                         key={i}
-                        className="text-xs text-zinc-400 bg-zinc-900/80 border border-zinc-800 px-3 py-1.5 rounded-full"
+                        className="text-xs text-zinc-500 px-3 py-1.5 rounded-full"
+                        style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
                       >
                         {extra}
                       </span>
@@ -275,7 +301,7 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                 </div>
 
                 {/* ── Disclaimer ── */}
-                <p className="mt-5 text-zinc-600 text-xs leading-relaxed text-center">
+                <p className="mt-5 text-zinc-700 text-xs leading-relaxed text-center">
                   התפריט מהווה דוגמה בלבד ונבנה מחדש לכל אירוע לפי עונה והעדפות הלקוח.
                 </p>
 
@@ -290,7 +316,7 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                       document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' })
                     }, 200)
                   }}
-                  className="w-full mt-6 btn-primary py-3.5 text-sm"
+                  className="w-full mt-6 btn-primary py-4 text-sm font-medium"
                 >
                   הזמן ערב עם תפריט זה ←
                 </motion.button>
