@@ -23,7 +23,7 @@ export default function Gallery() {
     if (active === null) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActive(null)
-      if (e.key === 'ArrowLeft')  setActive(i => i !== null && i > 0              ? i - 1 : i)
+      if (e.key === 'ArrowLeft')  setActive(i => i !== null && i > 0 ? i - 1 : i)
       if (e.key === 'ArrowRight') setActive(i => i !== null && i < images.length - 1 ? i + 1 : i)
     }
     window.addEventListener('keydown', onKey)
@@ -39,7 +39,7 @@ export default function Gallery() {
     <section id="gallery" className="py-24 bg-zinc-950 relative" dir="rtl">
 
       {/* Ambient glow */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none" style={{ overflow: 'hidden' }}>
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-brand-orange/3 blur-[130px]" />
       </div>
 
@@ -91,15 +91,11 @@ export default function Gallery() {
           ))}
         </motion.div>
 
-        {/* All creative layout, sizing, overlap & hover styles live here */}
         <style>{`
-          /* ── Base (mobile 2-col) ── */
+          /* ─── Shared base ─── */
           #gallery-mosaic {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-auto-rows: 190px;
-            grid-auto-flow: dense;
-            gap: 6px;
+            overflow: visible;
           }
 
           .gallery-cell {
@@ -107,81 +103,124 @@ export default function Gallery() {
             overflow: hidden;
             cursor: pointer;
             border-radius: 4px;
-            transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s ease, z-index 0s;
+            transition: transform 0.45s cubic-bezier(0.22,1,0.36,1),
+                        box-shadow 0.45s ease;
           }
           .gallery-cell img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
             display: block;
             transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
             pointer-events: none;
           }
           .gallery-cell:hover img { transform: scale(1.08); }
 
-          /* Gradient overlay */
           .gallery-cell .overlay {
-            position: absolute;
-            inset: 0;
+            position: absolute; inset: 0;
             background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
             transition: opacity 0.4s ease;
           }
-          .gallery-cell:hover .overlay { opacity: 0.7; }
+          .gallery-cell:hover .overlay { opacity: 0.75; }
 
-          /* Label */
           .gallery-cell .label-wrap {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            position: absolute; bottom: 0; left: 0; right: 0;
             padding: 12px 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transform: translateY(8px);
-            opacity: 0;
+            display: flex; align-items: center; gap: 8px;
+            transform: translateY(8px); opacity: 0;
             transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease;
           }
           .gallery-cell:hover .label-wrap { transform: translateY(0); opacity: 1; }
-          .gallery-cell .line {
-            width: 16px;
-            height: 1px;
-            background: #c84b11;
-            flex-shrink: 0;
-          }
+          .gallery-cell .line { width: 16px; height: 1px; background: #c84b11; flex-shrink: 0; }
           .gallery-cell .label-text {
             color: rgba(255,255,255,0.85);
-            font-size: 11px;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
+            font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
           }
 
-          /* Faint index */
           .gallery-cell .cell-num {
-            position: absolute;
-            top: 10px;
-            right: 12px;
+            position: absolute; top: 10px; right: 12px;
             font-family: 'Playfair Display', serif;
-            font-size: 40px;
-            line-height: 1;
+            font-size: 38px; line-height: 1;
             color: rgba(255,255,255,0.05);
-            pointer-events: none;
-            user-select: none;
+            pointer-events: none; user-select: none;
             transition: color 0.4s ease;
           }
           .gallery-cell:hover .cell-num { color: rgba(255,255,255,0.1); }
 
-          /* ── Desktop layout (≥768px) — 4 columns, creative sizes & overlaps ── */
+          /* ─── MOBILE layout (< 768px) — creative 2-col with overlaps ─── */
+          @media (max-width: 767px) {
+            #gallery-mosaic {
+              grid-template-columns: repeat(2, 1fr);
+              grid-auto-rows: 160px;
+              gap: 6px;
+            }
+
+            /* Grid positions */
+            .gallery-cell[data-idx="0"] { grid-column: 1 / 3; grid-row: 1 / 3; }
+            .gallery-cell[data-idx="1"] { grid-column: 1 / 2; grid-row: 3 / 4; }
+            .gallery-cell[data-idx="2"] { grid-column: 2 / 3; grid-row: 3 / 4; }
+            .gallery-cell[data-idx="3"] { grid-column: 1 / 3; grid-row: 4 / 5; }
+            .gallery-cell[data-idx="4"] { grid-column: 1 / 2; grid-row: 5 / 6; }
+            .gallery-cell[data-idx="5"] { grid-column: 2 / 3; grid-row: 5 / 7; }
+            .gallery-cell[data-idx="6"] { grid-column: 1 / 2; grid-row: 6 / 7; }
+            .gallery-cell[data-idx="7"] { grid-column: 1 / 3; grid-row: 7 / 8; }
+            .gallery-cell[data-idx="8"] { grid-column: 1 / 2; grid-row: 8 / 9; }
+            .gallery-cell[data-idx="9"] { grid-column: 2 / 3; grid-row: 8 / 9; }
+
+            /* Overlaps + rotations */
+            .gallery-cell[data-idx="1"] {
+              transform: rotate(1.5deg) translateY(-14px);
+              z-index: 3;
+              box-shadow: -4px 8px 22px rgba(0,0,0,0.7);
+            }
+            .gallery-cell[data-idx="3"] {
+              transform: rotate(-0.7deg) translateY(-12px);
+              z-index: 2;
+              box-shadow: 0 -3px 18px rgba(0,0,0,0.5);
+            }
+            .gallery-cell[data-idx="4"] {
+              transform: rotate(1.8deg) translateY(-16px);
+              z-index: 3;
+              box-shadow: 5px 8px 24px rgba(0,0,0,0.65);
+            }
+            .gallery-cell[data-idx="6"] {
+              transform: rotate(-1.1deg) translateY(-10px);
+              z-index: 2;
+              box-shadow: -3px 6px 18px rgba(0,0,0,0.5);
+            }
+            .gallery-cell[data-idx="7"] {
+              transform: rotate(-0.6deg) translateY(-18px);
+              z-index: 3;
+              box-shadow: 0 -3px 22px rgba(0,0,0,0.55);
+            }
+            .gallery-cell[data-idx="9"] {
+              transform: rotate(1.3deg);
+              z-index: 1;
+              box-shadow: -3px 5px 16px rgba(0,0,0,0.4);
+            }
+
+            /* Photo-frame border on a few */
+            .gallery-cell[data-idx="1"],
+            .gallery-cell[data-idx="4"],
+            .gallery-cell[data-idx="7"] {
+              border: 2px solid rgba(255,255,255,0.07);
+            }
+
+            /* Tap: pop forward, unrotate */
+            .gallery-cell:active {
+              transform: scale(1.03) rotate(0deg) translateY(0) !important;
+              z-index: 20 !important;
+            }
+          }
+
+          /* ─── DESKTOP layout (≥ 768px) — 4-col creative mosaic ─── */
           @media (min-width: 768px) {
             #gallery-mosaic {
               grid-template-columns: repeat(4, 1fr);
               grid-auto-rows: 230px;
               gap: 8px;
-              overflow: visible;
             }
 
-            /* ── Grid positions ── */
+            /* Grid positions */
             .gallery-cell[data-idx="0"] { grid-column: 1 / 3; grid-row: 1 / 3; }
             .gallery-cell[data-idx="1"] { grid-column: 3 / 4; grid-row: 1 / 2; }
             .gallery-cell[data-idx="2"] { grid-column: 4 / 5; grid-row: 1 / 2; }
@@ -193,7 +232,7 @@ export default function Gallery() {
             .gallery-cell[data-idx="8"] { grid-column: 3 / 4; grid-row: 4 / 5; }
             .gallery-cell[data-idx="9"] { grid-column: 4 / 5; grid-row: 4 / 5; }
 
-            /* ── Rotations + overlaps (translateY negative = overlaps row above) ── */
+            /* Overlaps + rotations */
             .gallery-cell[data-idx="1"] {
               transform: rotate(1.8deg) translateY(-22px);
               z-index: 3;
@@ -225,14 +264,14 @@ export default function Gallery() {
               box-shadow: -5px 6px 24px rgba(0,0,0,0.4);
             }
 
-            /* Subtle frame on a few for photo-stack feel */
+            /* Photo-frame border on a few */
             .gallery-cell[data-idx="1"],
             .gallery-cell[data-idx="4"],
             .gallery-cell[data-idx="7"] {
               border: 2px solid rgba(255,255,255,0.07);
             }
 
-            /* ── Hover: pop to front, unrotate, scale ── */
+            /* Hover: pop forward, unrotate */
             .gallery-cell:hover {
               transform: scale(1.04) rotate(0deg) translateY(0) !important;
               z-index: 20 !important;
@@ -255,7 +294,6 @@ export default function Gallery() {
               transition={{ duration: 0.3 }}
               onClick={() => setActive(null)}
             />
-
             <motion.div
               key="lb-panel"
               className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 pointer-events-none"
@@ -265,7 +303,6 @@ export default function Gallery() {
               transition={{ duration: 0.35 }}
             >
               <div className="pointer-events-auto w-full max-w-4xl flex flex-col items-center">
-
                 {/* Top bar */}
                 <div className="w-full flex items-center justify-between mb-4 px-1">
                   <span className="font-serif text-zinc-600 text-sm tracking-widest">
@@ -275,9 +312,7 @@ export default function Gallery() {
                   <button
                     onClick={() => setActive(null)}
                     className="w-8 h-8 rounded-full border border-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-200 hover:border-zinc-600 transition-colors"
-                  >
-                    <X size={14} />
-                  </button>
+                  ><X size={14} /></button>
                 </div>
 
                 {/* Image */}
