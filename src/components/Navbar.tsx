@@ -74,44 +74,33 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* ── Mobile: שורה אחת — לוגו + קישורים + CTA ── */}
-      <div className="md:hidden overflow-x-auto scrollbar-none border-b border-zinc-800/40">
+      {/* ── Mobile: שורה אחת — כל הפריטים ב-justify-between ── */}
+      <div className="md:hidden border-b border-zinc-800/40 px-2">
         <div
-          className="flex items-center gap-1 px-3 h-11"
-          style={{ direction: 'rtl', whiteSpace: 'nowrap', minWidth: 'max-content' }}
+          className="flex items-center justify-between h-11 w-full gap-1"
+          style={{ direction: 'rtl' }}
         >
-          {/* לוגו קטן */}
-          <a
-            href="#hero"
-            onClick={e => { e.preventDefault(); scrollTo('#hero') }}
-            className="font-serif text-sm text-zinc-300 tracking-wide shrink-0 ml-1 ml-2"
-          >
-            AT
-          </a>
-
-          <span className="w-px h-3.5 bg-zinc-700 mx-2 shrink-0" />
-
-          {/* קישורי ניווט */}
           {navLinks.map(link => (
             <a
               key={link.href}
               href={link.href}
               onClick={e => { e.preventDefault(); scrollTo(link.href) }}
-              className="text-zinc-400 hover:text-zinc-100 text-xs font-medium px-2.5 py-1.5 rounded-md hover:bg-zinc-800/70 transition-all duration-200 shrink-0"
+              className="text-zinc-400 active:text-zinc-100 font-medium transition-colors duration-150 text-center px-1"
+              style={{ fontSize: '11px', flex: '1 1 0', whiteSpace: 'nowrap' }}
             >
               {link.label}
             </a>
           ))}
 
-          <span className="w-px h-3.5 bg-zinc-700 mx-2 shrink-0" />
+          <span className="w-px h-3.5 bg-zinc-700/60 shrink-0" />
 
-          {/* CTA */}
           <motion.button
             onClick={() => scrollTo('#booking')}
             whileTap={{ scale: 0.95 }}
-            className="shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-md
+            className="shrink-0 font-semibold rounded-lg
                        bg-gradient-to-r from-brand-orange to-brand-ember text-white
-                       shadow-[0_0_12px_rgba(200,75,17,0.5)] border border-orange-700/40"
+                       shadow-[0_0_10px_rgba(200,75,17,0.45)]"
+            style={{ fontSize: '11px', padding: '5px 10px', whiteSpace: 'nowrap' }}
           >
             הזמנת אירוע ✦
           </motion.button>
