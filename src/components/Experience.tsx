@@ -158,6 +158,7 @@ export default function Experience() {
       <div
         dir="ltr"
         className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
+        style={{ touchAction: 'none' }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
