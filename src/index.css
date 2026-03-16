@@ -35,10 +35,11 @@
   }
 
   .input-field {
-    @apply w-full bg-zinc-950 border border-zinc-700 rounded-lg px-4 py-3
+    @apply w-full min-w-0 bg-zinc-950 border border-zinc-700 rounded-lg px-4 py-3
            text-zinc-100 placeholder-zinc-500
            focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange/30
            transition-colors duration-200;
+    box-sizing: border-box;
   }
 }
 
