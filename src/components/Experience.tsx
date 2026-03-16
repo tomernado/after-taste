@@ -12,7 +12,6 @@ const CLICK_THRESHOLD = 12           // px — if dragged less than this, treat 
 const steps = [
   {
     img: '/images/step-1.jpeg',
-    num: '01',
     title: 'קבלת אורחים',
     bullets: [
       'השף מגיע עם כל הציוד והחומרים הטריים',
@@ -22,7 +21,6 @@ const steps = [
   },
   {
     img: '/images/step-2.jpeg',
-    num: '02',
     title: 'כוסית פתיחה',
     bullets: [
       'קוקטייל פתיחה בהתאמה אישית',
@@ -32,7 +30,6 @@ const steps = [
   },
   {
     img: '/images/step-3.jpeg',
-    num: '03',
     title: 'מנות פתיחה',
     bullets: [
       "טרטר, קרפצ'יו ומנות קרות עדינות",
@@ -42,7 +39,6 @@ const steps = [
   },
   {
     img: '/images/step-4.jpeg',
-    num: '04',
     title: 'בישול מול האורחים',
     bullets: [
       'המטבח הפתוח — הלב של הערב',
@@ -52,22 +48,20 @@ const steps = [
   },
   {
     img: '/images/step-5.jpeg',
-    num: '05',
-    title: 'עיקריות',
-    bullets: [
-      'נתחים פרימיום בבישול ארוך ומדויק',
-      'הצגה אלגנטית של כל צלחת',
-      'שיא הערב — הבנת הטעם האמיתי',
-    ],
-  },
-  {
-    img: '/images/step-6.jpeg',
-    num: '06',
     title: 'קינוח',
     bullets: [
       'סיום מתוק ומפתיע',
       'קינוח שף יצירתי לפי עונה',
       'האקורד האחרון שזוכרים',
+    ],
+  },
+  {
+    img: '/images/step-6.jpeg',
+    title: 'עיקריות',
+    bullets: [
+      'נתחים פרימיום בבישול ארוך ומדויק',
+      'הצגה אלגנטית של כל צלחת',
+      'שיא הערב — הבנת הטעם האמיתי',
     ],
   },
 ]
@@ -197,11 +191,6 @@ export default function Experience() {
               <div className="absolute inset-0 bg-black/40" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
 
-              {/* Step badge */}
-              <div className="absolute top-4 right-4 w-9 h-9 rounded-full border border-zinc-600/60 bg-black/60 backdrop-blur-sm flex items-center justify-center">
-                <span className="font-serif text-xs text-zinc-300 font-bold">{step.num}</span>
-              </div>
-
               {/* Expand hint on hover */}
               <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="w-7 h-7 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
@@ -259,7 +248,6 @@ export default function Experience() {
                 {/* Close */}
                 <div className="flex justify-between items-center mb-4">
                   <div className="flex items-center gap-3">
-                    <span className="text-zinc-600 font-serif text-sm">{lightbox.num}</span>
                     <span className="w-8 h-px bg-zinc-700" />
                     <span className="text-zinc-400 text-xs tracking-[0.2em] uppercase">חוויה קולינרית</span>
                   </div>
