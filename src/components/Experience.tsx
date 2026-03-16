@@ -135,8 +135,9 @@ export default function Experience() {
         </p>
       </motion.div>
 
-      {/* Ticker track */}
+      {/* Ticker track — dir=ltr so flex flows left→right and translateX works as expected */}
       <div
+        dir="ltr"
         className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
