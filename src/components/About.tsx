@@ -1,0 +1,136 @@
+import { motion, type Variants } from 'framer-motion'
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 32 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.15, duration: 0.7 },
+  }),
+}
+
+const stats = [
+  { value: '5+', label: 'שנות ניסיון' },
+  { value: '200+', label: 'אירועים' },
+  { value: '3', label: 'תפריטים' },
+]
+
+export default function About() {
+  return (
+    <section
+      id="about"
+      className="py-24 bg-zinc-950 relative overflow-hidden"
+      dir="rtl"
+    >
+      {/* Subtle background image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: "url('/images/hero.jpeg')",
+          opacity: 0.06,
+        }}
+      />
+      <div className="absolute inset-0 bg-zinc-950/92" />
+
+      <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
+
+        {/* Section label */}
+        <motion.div
+          className="flex items-center justify-center gap-4 mb-6"
+          variants={fadeUp}
+          custom={0}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <span className="w-12 h-px bg-gradient-to-l from-brand-orange to-transparent" />
+          <span className="text-brand-orange text-sm tracking-[0.3em] uppercase font-medium">
+            אודות
+          </span>
+          <span className="w-12 h-px bg-gradient-to-r from-brand-orange to-transparent" />
+        </motion.div>
+
+        {/* Chef name */}
+        <motion.h2
+          className="font-serif text-5xl md:text-7xl text-zinc-100 mb-3 leading-tight"
+          style={{
+            textShadow: '0 0 40px rgba(251,146,60,0.15), 0 2px 8px rgba(0,0,0,0.8)',
+          }}
+          variants={fadeUp}
+          custom={1}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          בן ליברמן
+        </motion.h2>
+
+        {/* Subtitle */}
+        <motion.p
+          className="text-zinc-400 tracking-widest text-sm mb-8"
+          variants={fadeUp}
+          custom={2}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          שף פרטי · אירוחי בוטיק
+        </motion.p>
+
+        {/* Decorative divider */}
+        <motion.div
+          className="flex items-center justify-center gap-3 mb-10"
+          variants={fadeUp}
+          custom={3}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <span className="w-16 h-px bg-gradient-to-l from-zinc-700 to-transparent" />
+          <span className="text-brand-orange text-base leading-none">✦</span>
+          <span className="w-16 h-px bg-gradient-to-r from-zinc-700 to-transparent" />
+        </motion.div>
+
+        {/* Bio */}
+        <motion.p
+          className="text-zinc-400 text-base md:text-lg leading-relaxed mb-14 max-w-2xl mx-auto"
+          variants={fadeUp}
+          custom={4}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          שף בוגר עם ניסיון רב במטבח המקצועי, מתמחה ביצירת חוויות אירוח אינטימיות ובלתי נשכחות.
+          כל ערב מתוכנן ומבושל במיוחד — עם חומרי גלם טריים, תפריט מותאם אישית ואהבה אמיתית לאוכל.
+        </motion.p>
+
+        {/* Stats */}
+        <motion.div
+          className="flex items-start justify-center gap-10 md:gap-20"
+          variants={fadeUp}
+          custom={5}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col items-center gap-1">
+              <span
+                className="font-serif font-bold text-4xl md:text-5xl text-zinc-100"
+                style={{
+                  textShadow: '0 0 30px rgba(251,146,60,0.2)',
+                }}
+              >
+                {stat.value}
+              </span>
+              <span className="text-zinc-500 text-xs tracking-widest uppercase">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+
+      </div>
+    </section>
+  )
+}

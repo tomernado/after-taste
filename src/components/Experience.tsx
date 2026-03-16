@@ -8,6 +8,7 @@ const STRIDE = SLIDE_W + SLIDE_GAP
 const SPEED = 0.55
 const DRAG_MULTIPLIER = 1.8
 const CLICK_THRESHOLD = 12
+const LOOP_SPACER_W = 72   // extra-wide gap at loop boundary
 
 const steps = [
   {
@@ -66,13 +67,18 @@ const steps = [
   },
 ]
 
-const allSlides = [...steps, ...steps]
-const LOOP_WIDTH = steps.length * STRIDE
+// null = spacer element (wider gap at loop boundary)
+type SlideItem = typeof steps[0] | null
+const allSlides: SlideItem[] = [...steps, null, ...steps, null]
+// LOOP_WIDTH: 6 slides × STRIDE + 2 extra gaps + spacer width
+const LOOP_WIDTH  = steps.length * STRIDE + 2 * SLIDE_GAP + LOOP_SPACER_W
+// TRACK_WIDTH: 12 slides × STRIDE + 1 gap + 2 spacers
+const TRACK_WIDTH = 2 * steps.length * STRIDE + SLIDE_GAP + 2 * LOOP_SPACER_W
 
 export default function Experience() {
   const trackRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const offsetX = useRef(LOOP_WIDTH)
+  const offsetX = useRef(0)
   const isDragging = useRef(false)
   const rafId = useRef<number>(0)
 
@@ -82,8 +88,8 @@ export default function Experience() {
   useEffect(() => {
     const tick = () => {
       if (!isDragging.current) {
-        offsetX.current -= SPEED
-        if (offsetX.current <= 0) offsetX.current += LOOP_WIDTH
+        offsetX.current += SPEED
+        if (offsetX.current >= LOOP_WIDTH) offsetX.current -= LOOP_WIDTH
       }
       if (trackRef.current) {
         trackRef.current.style.transform = `translateX(-${offsetX.current}px)`
@@ -245,51 +251,63 @@ export default function Experience() {
           style={{
             display: 'flex',
             gap: `${SLIDE_GAP}px`,
-            width: `${allSlides.length * STRIDE}px`,
+            width: `${TRACK_WIDTH}px`,
             willChange: 'transform',
           }}
         >
-          {allSlides.map((step, i) => (
-            <div
-              key={i}
-              data-step-index={i}
-              style={{ width: `${SLIDE_W}px`, flexShrink: 0, height: '440px' }}
-              className="relative rounded-2xl overflow-hidden group cursor-pointer"
-            >
-              <img
-                src={step.img}
-                alt={step.title}
-                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                draggable={false}
-              />
-              <div className="absolute inset-0 bg-black/40" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
+          {allSlides.map((step, i) => {
+            // Spacer element — wider gap at loop boundary
+            if (step === null) {
+              return <div key={i} style={{ width: `${LOOP_SPACER_W}px`, flexShrink: 0 }} />
+            }
+            const stepNum = (i % (steps.length + 1)) + 1  // 1-6 badge number
+            return (
+              <div
+                key={i}
+                data-step-index={i}
+                style={{ width: `${SLIDE_W}px`, flexShrink: 0, height: '440px' }}
+                className="relative rounded-2xl overflow-hidden group cursor-pointer"
+              >
+                <img
+                  src={step.img}
+                  alt={step.title}
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  draggable={false}
+                />
+                <div className="absolute inset-0 bg-black/40" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
 
-              {/* Expand hint on hover */}
-              <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="w-7 h-7 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                    <path d="M1 9L9 1M9 1H4M9 1V6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-                  </svg>
+                {/* Subtle step number badge */}
+                <div className="absolute top-4 right-4 w-8 h-8 rounded-full border border-zinc-700/40 bg-black/50 backdrop-blur-sm flex items-center justify-center">
+                  <span className="font-serif text-[11px] text-zinc-500 tabular-nums">{String(stepNum).padStart(2, '0')}</span>
+                </div>
+
+                {/* Expand hint on hover */}
+                <div className="absolute top-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="w-7 h-7 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                      <path d="M1 9L9 1M9 1H4M9 1V6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-orange via-brand-ember to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                {/* Content — dir=rtl so Hebrew text + bullets align correctly */}
+                <div dir="rtl" className="absolute inset-x-0 p-5" style={{ top: '45%' }}>
+                  <h3 className="text-zinc-100 text-3xl font-bold mb-4 font-serif">{step.title}</h3>
+                  <ul className="space-y-2">
+                    {step.bullets.map((bullet, bi) => (
+                      <li key={bi} className="flex items-start gap-2">
+                        <span className="text-brand-orange mt-1.5 shrink-0" style={{ fontSize: '5px', lineHeight: 1 }}>●</span>
+                        <span className="text-zinc-300 text-sm leading-relaxed">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-
-              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-orange via-brand-ember to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              {/* Content — dir=rtl so Hebrew text + bullets align correctly */}
-              <div dir="rtl" className="absolute inset-x-0 p-5" style={{ top: '45%' }}>
-                <h3 className="text-zinc-100 text-3xl font-bold mb-4 font-serif">{step.title}</h3>
-                <ul className="space-y-2">
-                  {step.bullets.map((bullet, bi) => (
-                    <li key={bi} className="flex items-start gap-2">
-                      <span className="text-brand-orange mt-1.5 shrink-0" style={{ fontSize: '5px', lineHeight: 1 }}>●</span>
-                      <span className="text-zinc-300 text-sm leading-relaxed">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
 

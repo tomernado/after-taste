@@ -12,7 +12,8 @@ interface Ember {
   opacity: number
 }
 
-export default function Hero() {
+export default function 
+Hero() {
   const embers: Ember[] = useMemo(() => {
     return Array.from({ length: 24 }, (_, i) => ({
       id: i,

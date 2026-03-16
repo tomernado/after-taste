@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import About from './components/About'
 import Experience from './components/Experience'
 import Menus from './components/Menus'
+import Gallery from './components/Gallery'
 import Booking from './components/Booking'
 import Footer from './components/Footer'
 
@@ -18,9 +20,11 @@ export default function App() {
     <div className="bg-zinc-950 min-h-screen">
       <Navbar />
       <Hero />
+      <About />
       <Experience />
       <Menus onPresetBooking={setBookingPreset} />
       <Booking preset={bookingPreset} />
+      <Gallery />
       <Footer />
     </div>
   )
