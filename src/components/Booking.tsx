@@ -20,10 +20,10 @@ const eventTypes = ['ארוחה פרטית', 'ערב בבית', 'אירוע מש
 
 const guestRanges = ['2–6', '6–12', '12–25', '25–50', '50+']
 
-const menuTypes: { key: string; label: string; icon: string }[] = [
-  { key: 'בשרי', label: 'בשרי', icon: '🥩' },
-  { key: 'דגים', label: 'דגים', icon: '🐟' },
-  { key: 'חלבי', label: 'חלבי', icon: '🧀' },
+const menuTypes: { key: string; label: string }[] = [
+  { key: 'בשרי', label: 'בשרי' },
+  { key: 'דגים', label: 'דגים' },
+  { key: 'חלבי', label: 'חלבי' },
 ]
 
 const levels: { key: string; label: string; desc: string }[] = [
@@ -60,7 +60,7 @@ export default function Booking({ preset }: Props) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const msg =
-      `שלום בן! 🍽️\n` +
+      `שלום בן!\n` +
       `הזמנה חדשה דרך האתר:\n` +
       `━━━━━━━━━━━━━\n` +
       `שם: ${form.name}\n` +
@@ -182,8 +182,7 @@ export default function Booking({ preset }: Props) {
                         : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
                     }`}
                   >
-                    <span className="text-2xl">{m.icon}</span>
-                    <span className="text-sm font-medium">{m.label}</span>
+                    <span className="text-sm font-semibold tracking-wide">{m.label}</span>
                   </button>
                 ))}
               </div>
@@ -223,7 +222,7 @@ export default function Booking({ preset }: Props) {
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-lg">🍷</span>
+                  <span className="text-lg text-zinc-500">✦</span>
                   <div className="text-right">
                     <p className={`text-sm font-medium ${form.waiter ? 'text-zinc-100' : 'text-zinc-300'}`}>
                       הוספת מלצר לאירוע
