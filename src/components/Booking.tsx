@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Send, Calendar, Phone, User, MessageSquare, AlertCircle, UserCheck } from 'lucide-react'
+import type { BookingPreset } from '../App'
 
 interface FormState {
   name: string
@@ -30,7 +31,11 @@ const levels: { key: string; label: string; desc: string }[] = [
   { key: 'פרימיום', label: 'פרימיום', desc: '7–8 מנות' },
 ]
 
-export default function Booking() {
+interface Props {
+  preset: BookingPreset | null
+}
+
+export default function Booking({ preset }: Props) {
   const [form, setForm] = useState<FormState>({
     name: '',
     phone: '',
@@ -43,6 +48,10 @@ export default function Booking() {
     allergies: '',
     notes: '',
   })
+
+  useEffect(() => {
+    if (preset) setForm(p => ({ ...p, menuType: preset.menuType, level: preset.level }))
+  }, [preset])
 
   const set = (field: keyof FormState) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>

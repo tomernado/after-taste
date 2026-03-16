@@ -2,13 +2,15 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Sparkles } from 'lucide-react'
 import { menuData, categoryMeta, type CategoryKey } from '../data/menuData'
+import type { BookingPreset } from '../App'
 
 interface Props {
   category: CategoryKey | null
   onClose: () => void
+  onPresetBooking: (preset: BookingPreset) => void
 }
 
-export default function MenuModal({ category, onClose }: Props) {
+export default function MenuModal({ category, onClose, onPresetBooking }: Props) {
   const [tier, setTier] = useState<'classic' | 'premium'>('classic')
 
   // Reset tier when category changes
@@ -201,6 +203,7 @@ export default function MenuModal({ category, onClose }: Props) {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => {
+                    onPresetBooking({ menuType: categoryLabels[category], level: tier === 'classic' ? 'קלאסי' : 'פרימיום' })
                     onClose()
                     setTimeout(() => {
                       document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' })
