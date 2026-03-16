@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useEffect } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -72,11 +72,21 @@ export default function Experience() {
     loop: true,
     align: 'start',
     slidesToScroll: 1,
-    dragFree: false,
+    dragFree: true,
+    duration: 60,   // slow elegant glide (default ~25)
   })
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi])
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
+
+  // Auto-advance every 4s — pauses if user is interacting
+  useEffect(() => {
+    if (!emblaApi) return
+    const id = setInterval(() => emblaApi.scrollNext(), 4000)
+    const pause = () => { clearInterval(id) }
+    emblaApi.on('pointerDown', pause)
+    return () => { clearInterval(id); emblaApi.off('pointerDown', pause) }
+  }, [emblaApi])
 
   return (
     <section id="experience" className="py-24 bg-zinc-950 overflow-hidden">

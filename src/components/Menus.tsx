@@ -150,64 +150,57 @@ export default function Menus({ onPresetBooking }: Props) {
                     }}
                   />
 
-                  {/* Content */}
-                  <div className="flex flex-col items-center flex-1 px-2 md:px-7 pt-5 md:pt-11 pb-4 md:pb-7 relative z-20">
-
-                    {/* Ornamental mark — hidden on mobile */}
-                    <span className={`hidden md:block text-[10px] tracking-[0.6em] mb-5 ${cfg.ornamentColor}`}>
-                      ✦ ✦ ✦
-                    </span>
-
-                    {/* Category name */}
+                  {/* ── MOBILE content ── */}
+                  <div className="md:hidden flex flex-col items-center justify-center flex-1 px-2 py-5 relative z-20 gap-3">
+                    <span className="text-zinc-700 text-[9px] tracking-[0.4em]">✦</span>
                     <h3
-                      className={`font-serif font-bold leading-none mb-2 md:mb-3 ${meta.titleColor}`}
+                      className="font-serif font-bold text-zinc-100 leading-none text-center"
                       style={{
-                        fontSize: 'clamp(22px, 5vw, 52px)',
-                        textShadow: `0 0 30px rgba(255,255,255,0.15), 0 0 60px rgba(255,255,255,0.08)`,
+                        fontSize: 'clamp(20px, 6.5vw, 30px)',
+                        textShadow: '0 0 20px rgba(255,255,255,0.12)',
+                      }}
+                    >
+                      {meta.label}
+                    </h3>
+                    <div className="w-6 h-px bg-zinc-700" />
+                    <span className="text-zinc-600 text-[8px] tracking-[0.18em] uppercase">{cfg.subLabel.split(' · ')[0]}</span>
+                  </div>
+
+                  {/* ── DESKTOP content ── */}
+                  <div className="hidden md:flex flex-col items-center flex-1 px-7 pt-11 pb-7 relative z-20">
+                    <span className={`text-[10px] tracking-[0.6em] mb-5 ${cfg.ornamentColor}`}>✦ ✦ ✦</span>
+                    <h3
+                      className={`font-serif font-bold leading-none mb-3 ${meta.titleColor}`}
+                      style={{
+                        fontSize: '52px',
+                        textShadow: '0 0 40px rgba(255,255,255,0.14), 0 0 80px rgba(255,255,255,0.07)',
                         letterSpacing: '-0.01em',
                       }}
                     >
                       {meta.label}
                     </h3>
-
-                    {/* English sub-label */}
-                    <p className="text-zinc-600 text-[8px] md:text-[10px] tracking-[0.15em] md:tracking-[0.25em] uppercase font-medium mb-3 md:mb-7">
+                    <p className="text-zinc-600 text-[10px] tracking-[0.25em] uppercase font-medium mb-7">
                       {cfg.subLabel}
                     </p>
-
-                    {/* Ornamental divider — hidden on mobile */}
-                    <div className="hidden md:flex items-center gap-3 w-full mb-7">
+                    <div className="flex items-center gap-3 w-full mb-7">
                       <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, transparent, ${cfg.dividerColor})` }} />
                       <span className={`text-[9px] ${cfg.ornamentColor}`}>◆</span>
                       <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, transparent, ${cfg.dividerColor})` }} />
                     </div>
-
-                    {/* Description — hidden on mobile */}
-                    <p className="hidden md:block text-zinc-500 text-sm leading-relaxed mb-8">
-                      {meta.desc}
-                    </p>
-
-                    {/* Tier chips */}
-                    <div className="flex flex-col md:flex-row gap-1.5 md:gap-2.5 justify-center mt-auto">
-                      <span className={`text-[9px] md:text-[11px] border px-2 md:px-4 py-1 md:py-1.5 rounded-full tracking-wide transition-colors duration-200 ${cfg.badgeStyle}`}>
-                        קלאסי
-                      </span>
-                      <span className={`text-[9px] md:text-[11px] border px-2 md:px-4 py-1 md:py-1.5 rounded-full tracking-wide transition-colors duration-200 ${cfg.badgeStyle}`}>
-                        פרימיום
-                      </span>
+                    <p className="text-zinc-500 text-sm leading-relaxed mb-8">{meta.desc}</p>
+                    <div className="flex gap-2.5 justify-center mt-auto">
+                      <span className={`text-[11px] border px-4 py-1.5 rounded-full tracking-wide transition-colors duration-200 ${cfg.badgeStyle}`}>קלאסי</span>
+                      <span className={`text-[11px] border px-4 py-1.5 rounded-full tracking-wide transition-colors duration-200 ${cfg.badgeStyle}`}>פרימיום</span>
                     </div>
                   </div>
 
-                  {/* Bottom CTA bar */}
+                  {/* Bottom CTA */}
                   <div
-                    className="relative z-20 px-2 md:px-7 py-2 md:py-4 border-t border-zinc-800/50 flex items-center justify-between
-                      opacity-40 group-hover:opacity-100 transition-opacity duration-500"
+                    className="relative z-20 px-2 md:px-7 py-2 md:py-4 border-t border-zinc-800/40 flex items-center justify-center md:justify-between
+                      opacity-50 group-hover:opacity-100 transition-opacity duration-500"
                   >
-                    <span className={`text-[9px] md:text-xs font-medium ${meta.titleColor} flex items-center gap-1 tracking-wide`}>
-                      ← פתח
-                    </span>
-                    <span className="hidden md:block text-[11px] text-zinc-700 group-hover:text-zinc-500 transition-colors tracking-widest uppercase">
-                      Open
+                    <span className={`text-[9px] md:text-xs font-medium text-zinc-400 tracking-widest uppercase`}>
+                      open ←
                     </span>
                   </div>
                 </motion.button>
