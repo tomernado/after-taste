@@ -1,7 +1,10 @@
-import { useCallback, useEffect } from 'react'
-import useEmblaCarousel from 'embla-carousel-react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+
+const SLIDE_W = 320
+const SLIDE_GAP = 16
+const STRIDE = SLIDE_W + SLIDE_GAP   // 336 px per slide
+const SPEED = 0.55                    // px per frame  (~33 px/s at 60fps)
 
 const steps = [
   {
@@ -29,7 +32,7 @@ const steps = [
     num: '03',
     title: 'מנות פתיחה',
     bullets: [
-      'טרטר, קרפצ\'יו ומנות קרות עדינות',
+      "טרטר, קרפצ'יו ומנות קרות עדינות",
       'שילובי טעמים מפתיעים ומדויקים',
       'הצגת כל מנה עם סיפור קצר',
     ],
@@ -66,27 +69,46 @@ const steps = [
   },
 ]
 
+// Duplicate for seamless loop
+const allSlides = [...steps, ...steps]
+const LOOP_WIDTH = steps.length * STRIDE   // half of duplicated track
+
 export default function Experience() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    direction: 'rtl',
-    loop: true,
-    align: 'start',
-    slidesToScroll: 1,
-    dragFree: true,
-    duration: 60,   // slow elegant glide (default ~25)
-  })
+  const trackRef = useRef<HTMLDivElement>(null)
+  const scrollX = useRef(0)
+  const isDragging = useRef(false)
+  const dragStartClient = useRef(0)
+  const dragStartScroll = useRef(0)
+  const rafId = useRef<number>(0)
 
-  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi])
-  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi])
-
-  // Auto-advance every 4s — pauses if user is interacting
+  // Main animation loop
   useEffect(() => {
-    if (!emblaApi) return
-    const id = setInterval(() => emblaApi.scrollNext(), 4000)
-    const pause = () => { clearInterval(id) }
-    emblaApi.on('pointerDown', pause)
-    return () => { clearInterval(id); emblaApi.off('pointerDown', pause) }
-  }, [emblaApi])
+    const tick = () => {
+      if (!isDragging.current) {
+        scrollX.current = (scrollX.current + SPEED) % LOOP_WIDTH
+      }
+      if (trackRef.current) {
+        trackRef.current.style.transform = `translateX(-${scrollX.current}px)`
+      }
+      rafId.current = requestAnimationFrame(tick)
+    }
+    rafId.current = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId.current)
+  }, [])
+
+  // Pointer drag handlers (mouse + touch via pointer events)
+  const onPointerDown = (e: React.PointerEvent) => {
+    isDragging.current = true
+    dragStartClient.current = e.clientX
+    dragStartScroll.current = scrollX.current
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+  }
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!isDragging.current) return
+    const delta = dragStartClient.current - e.clientX
+    scrollX.current = ((dragStartScroll.current + delta) % LOOP_WIDTH + LOOP_WIDTH) % LOOP_WIDTH
+  }
+  const onPointerUp = () => { isDragging.current = false }
 
   return (
     <section id="experience" className="py-24 bg-zinc-950 overflow-hidden">
@@ -101,102 +123,75 @@ export default function Experience() {
         <div className="flex items-center gap-4 mb-4">
           <span className="w-8 h-px bg-brand-orange" />
           <span className="text-brand-orange text-sm tracking-[0.2em] uppercase font-medium">
-            הסיפור מאחורי הערב
+            הסיפור מאחורה הערב
           </span>
         </div>
-        <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-4">
-          מה זה ערב שף?
-        </h2>
+        <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-4">מה זה ערב שף?</h2>
         <p className="text-zinc-400 text-lg max-w-xl leading-relaxed">
           שישה פרקים של חוויה קולינרית — מרגע הכניסה ועד הביס האחרון
         </p>
       </motion.div>
 
-      {/* Carousel */}
+      {/* Ticker track */}
       <div
-        className="overflow-hidden px-4"
-        ref={emblaRef}
-        style={{ direction: 'rtl' }}
+        className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerLeave={onPointerUp}
       >
         <div
+          ref={trackRef}
           style={{
             display: 'flex',
-            flexDirection: 'row',
-            gap: '16px',
+            gap: `${SLIDE_GAP}px`,
+            width: `${allSlides.length * STRIDE}px`,
+            willChange: 'transform',
           }}
         >
-          {steps.map((step) => (
+          {allSlides.map((step, i) => (
             <div
-              key={step.num}
-              style={{
-                flex: '0 0 320px',
-                minWidth: 0,
-              }}
-              className="relative rounded-2xl overflow-hidden group cursor-grab active:cursor-grabbing select-none"
+              key={i}
+              style={{ width: `${SLIDE_W}px`, flexShrink: 0, height: '440px' }}
+              className="relative rounded-2xl overflow-hidden group"
             >
               {/* Image */}
-              <div className="relative overflow-hidden" style={{ height: '440px' }}>
-                <img
-                  src={step.img}
-                  alt={step.title}
-                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  draggable={false}
-                />
+              <img
+                src={step.img}
+                alt={step.title}
+                className="w-full h-full object-cover object-center"
+                draggable={false}
+              />
 
-                {/* Gradient overlays — darkened for luxury feel */}
-                <div className="absolute inset-0 bg-black/40" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
+              {/* Overlays */}
+              <div className="absolute inset-0 bg-black/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
 
-                {/* Step number badge */}
-                <div className="absolute top-4 right-4 w-9 h-9 rounded-full border border-zinc-600/60 bg-black/60 backdrop-blur-sm flex items-center justify-center">
-                  <span className="font-serif text-xs text-zinc-300 font-bold">{step.num}</span>
-                </div>
+              {/* Step badge */}
+              <div className="absolute top-4 right-4 w-9 h-9 rounded-full border border-zinc-600/60 bg-black/60 backdrop-blur-sm flex items-center justify-center">
+                <span className="font-serif text-xs text-zinc-300 font-bold">{step.num}</span>
+              </div>
 
-                {/* Orange bottom line on hover */}
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-orange via-brand-ember to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              {/* Bottom accent line on hover */}
+              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-orange via-brand-ember to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                {/* Content at bottom */}
-                <div className="absolute bottom-0 inset-x-0 p-5">
-                  {/* Title */}
-                  <h3 className="text-zinc-100 text-2xl font-bold mb-3 font-serif">{step.title}</h3>
-
-                  {/* Bullet points */}
-                  <ul className="space-y-1.5">
-                    {step.bullets.map((bullet, bi) => (
-                      <li key={bi} className="flex items-start gap-2">
-                        <span className="text-brand-orange mt-1.5 shrink-0" style={{ fontSize: '5px', lineHeight: 1 }}>●</span>
-                        <span className="text-zinc-300 text-sm leading-relaxed">{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              {/* Content — starts at vertical center */}
+              <div className="absolute inset-x-0 p-5" style={{ top: '45%' }}>
+                <h3 className="text-zinc-100 text-3xl font-bold mb-4 font-serif">{step.title}</h3>
+                <ul className="space-y-2">
+                  {step.bullets.map((bullet, bi) => (
+                    <li key={bi} className="flex items-start gap-2">
+                      <span className="text-brand-orange mt-1.5 shrink-0" style={{ fontSize: '5px', lineHeight: 1 }}>●</span>
+                      <span className="text-zinc-300 text-sm leading-relaxed">{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Navigation */}
-      <div className="flex items-center justify-end gap-3 mt-8 px-4 max-w-7xl mx-auto">
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={scrollPrev}
-          className="w-11 h-11 rounded-full border border-zinc-700 bg-zinc-900 hover:border-brand-orange hover:text-brand-orange text-zinc-400 flex items-center justify-center transition-all duration-200"
-          aria-label="הקודם"
-        >
-          <ChevronRight size={17} />
-        </motion.button>
-        <motion.button
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={scrollNext}
-          className="w-11 h-11 rounded-full border border-zinc-700 bg-zinc-900 hover:border-brand-orange hover:text-brand-orange text-zinc-400 flex items-center justify-center transition-all duration-200"
-          aria-label="הבא"
-        >
-          <ChevronLeft size={17} />
-        </motion.button>
-      </div>
     </section>
   )
 }
