@@ -7,7 +7,7 @@ const SLIDE_GAP = 16
 const STRIDE = SLIDE_W + SLIDE_GAP   // 336 px per slide
 const SPEED = 0.55                    // px per frame  (~33 px/s at 60fps)
 const DRAG_MULTIPLIER = 1.8          // drag feels faster/more responsive
-const CLICK_THRESHOLD = 6            // px — if dragged less than this, treat as click
+const CLICK_THRESHOLD = 12           // px — if dragged less than this, treat as tap
 
 const steps = [
   {
@@ -167,7 +167,7 @@ export default function Experience() {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerLeave={onPointerUp}
+        onPointerLeave={() => { isDragging.current = false; pointerDownStep.current = null }}
       >
         <div
           ref={trackRef}
