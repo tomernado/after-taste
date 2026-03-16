@@ -90,8 +90,8 @@ export default function Menus({ onPresetBooking }: Props) {
           </p>
         </motion.div>
 
-        {/* Cards — always 3-col grid */}
-        <div className="grid grid-cols-3 gap-2 md:gap-6 mb-12">
+        {/* Cards — 1-col on mobile, 3-col on desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-12">
           {categoryKeys.map((key, i) => {
             const meta = categoryMeta[key]
             const cfg = cardCfg[key]
@@ -106,20 +106,20 @@ export default function Menus({ onPresetBooking }: Props) {
                 <div className="relative group">
                   {/* Glow halo behind card — blooms on hover */}
                   <div
-                    className="absolute -inset-px rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none blur-2xl"
+                    className="absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none blur-2xl"
                     style={{ background: cfg.glowBehind, zIndex: 0 }}
                   />
 
                   <motion.button
-                  whileHover={{ y: -8, boxShadow: cfg.shadowHover }}
+                  whileHover={{ y: -6, boxShadow: cfg.shadowHover }}
                   whileTap={{ scale: 0.975 }}
                   transition={{ type: 'spring', stiffness: 280, damping: 24 }}
                   onClick={() => setActiveCategory(key)}
-                  className={`w-full rounded-xl border border-zinc-800/70 overflow-hidden cursor-pointer relative
+                  className={`w-full rounded-2xl border border-zinc-800/70 overflow-hidden cursor-pointer relative
                     ${meta.cardBg} hover:border-zinc-700/50 transition-colors duration-500`}
-                  style={{ display: 'flex', flexDirection: 'column', minHeight: 'clamp(200px, 40vw, 420px)', textAlign: 'center', zIndex: 1 }}
+                  style={{ display: 'flex', flexDirection: 'column', height: 'clamp(220px, 58vw, 420px)', textAlign: 'center', zIndex: 1 }}
                 >
-                  {/* Background food image — near-black overlay */}
+                  {/* Background food image */}
                   <div className="absolute inset-0 pointer-events-none">
                     <img
                       src={cardImages[key]}
@@ -127,10 +127,10 @@ export default function Menus({ onPresetBooking }: Props) {
                       draggable={false}
                       className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div
-                      className="absolute inset-0 transition-all duration-700"
-                      style={{ background: 'rgba(0,0,0,0.94)' }}
-                    />
+                    {/* Base dark overlay */}
+                    <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.82)' }} />
+                    {/* Bottom gradient for text legibility */}
+                    <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 55%)' }} />
                   </div>
 
                   {/* Colour top bar */}
@@ -150,44 +150,28 @@ export default function Menus({ onPresetBooking }: Props) {
                     }}
                   />
 
-                  {/* ── MOBILE content ── */}
-                  <div className="md:hidden flex flex-col items-center justify-center flex-1 px-2 py-5 relative z-20 gap-3">
-                    <span className="text-zinc-700 text-[9px] tracking-[0.4em]">✦</span>
+                  {/* ── Card content ── */}
+                  <div className="flex flex-col items-center flex-1 px-6 md:px-7 pt-7 md:pt-11 pb-4 md:pb-7 relative z-20">
+                    <span className={`text-[10px] tracking-[0.6em] mb-4 md:mb-5 ${cfg.ornamentColor}`}>✦ ✦ ✦</span>
                     <h3
-                      className="font-serif font-bold text-zinc-100 leading-none text-center"
+                      className={`font-serif font-bold leading-none mb-2 md:mb-3 ${meta.titleColor}`}
                       style={{
-                        fontSize: 'clamp(20px, 6.5vw, 30px)',
-                        textShadow: '0 0 20px rgba(255,255,255,0.12)',
-                      }}
-                    >
-                      {meta.label}
-                    </h3>
-                    <div className="w-6 h-px bg-zinc-700" />
-                    <span className="text-zinc-600 text-[8px] tracking-[0.18em] uppercase">{cfg.subLabel.split(' · ')[0]}</span>
-                  </div>
-
-                  {/* ── DESKTOP content ── */}
-                  <div className="hidden md:flex flex-col items-center flex-1 px-7 pt-11 pb-7 relative z-20">
-                    <span className={`text-[10px] tracking-[0.6em] mb-5 ${cfg.ornamentColor}`}>✦ ✦ ✦</span>
-                    <h3
-                      className={`font-serif font-bold leading-none mb-3 ${meta.titleColor}`}
-                      style={{
-                        fontSize: '52px',
+                        fontSize: 'clamp(36px, 9vw, 52px)',
                         textShadow: '0 0 40px rgba(255,255,255,0.14), 0 0 80px rgba(255,255,255,0.07)',
                         letterSpacing: '-0.01em',
                       }}
                     >
                       {meta.label}
                     </h3>
-                    <p className="text-zinc-600 text-[10px] tracking-[0.25em] uppercase font-medium mb-7">
+                    <p className="text-zinc-600 text-[10px] tracking-[0.25em] uppercase font-medium mb-5 md:mb-7">
                       {cfg.subLabel}
                     </p>
-                    <div className="flex items-center gap-3 w-full mb-7">
+                    <div className="flex items-center gap-3 w-full mb-5 md:mb-7">
                       <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, transparent, ${cfg.dividerColor})` }} />
                       <span className={`text-[9px] ${cfg.ornamentColor}`}>◆</span>
                       <div className="flex-1 h-px" style={{ background: `linear-gradient(to left, transparent, ${cfg.dividerColor})` }} />
                     </div>
-                    <p className="text-zinc-500 text-sm leading-relaxed mb-8">{meta.desc}</p>
+                    <p className="text-zinc-500 text-sm leading-relaxed mb-6 md:mb-8">{meta.desc}</p>
                     <div className="flex gap-2.5 justify-center mt-auto">
                       <span className={`text-[11px] border px-4 py-1.5 rounded-full tracking-wide transition-colors duration-200 ${cfg.badgeStyle}`}>קלאסי</span>
                       <span className={`text-[11px] border px-4 py-1.5 rounded-full tracking-wide transition-colors duration-200 ${cfg.badgeStyle}`}>פרימיום</span>
@@ -196,11 +180,11 @@ export default function Menus({ onPresetBooking }: Props) {
 
                   {/* Bottom CTA */}
                   <div
-                    className="relative z-20 px-2 md:px-7 py-2 md:py-4 border-t border-zinc-800/40 flex items-center justify-center md:justify-between
+                    className="relative z-20 px-6 md:px-7 py-3 md:py-4 border-t border-zinc-800/40 flex items-center justify-center
                       opacity-50 group-hover:opacity-100 transition-opacity duration-500"
                   >
-                    <span className={`text-[9px] md:text-xs font-medium text-zinc-400 tracking-widest uppercase`}>
-                      open ←
+                    <span className="text-xs font-medium text-zinc-400 tracking-widest uppercase">
+                      פתח תפריט ←
                     </span>
                   </div>
                 </motion.button>
