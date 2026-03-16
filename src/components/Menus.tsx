@@ -11,14 +11,15 @@ interface Props {
 const categoryKeys: CategoryKey[] = ['meat', 'fish', 'dairy']
 
 const cardImages: Record<CategoryKey, string> = {
-  meat:  '/images/step-5.jpeg',
-  fish:  '/images/step-3.jpeg',
-  dairy: '/images/step-6.jpeg',
+  meat:  '/images/MEET-MENU.jpeg',
+  fish:  '/images/FISH-MENU.jpeg',
+  dairy: '/images/MILK-MENU.jpeg',
 }
 
 const cardCfg: Record<CategoryKey, {
   topBar: string
   aura: string
+  glowBehind: string
   shadowHover: string
   subLabel: string
   badgeStyle: string
@@ -27,8 +28,9 @@ const cardCfg: Record<CategoryKey, {
 }> = {
   meat: {
     topBar: 'linear-gradient(90deg, rgba(180,20,20,0.9) 0%, rgba(180,20,20,0.35) 55%, transparent 100%)',
-    aura: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(185,28,28,0.1) 0%, transparent 100%)',
-    shadowHover: '0 40px 100px rgba(185,28,28,0.2), 0 0 0 1px rgba(185,28,28,0.16)',
+    aura: 'radial-gradient(ellipse 80% 55% at 50% 0%, rgba(185,28,28,0.12) 0%, transparent 100%)',
+    glowBehind: 'radial-gradient(ellipse 90% 70% at 50% 50%, rgba(185,28,28,0.45) 0%, rgba(185,28,28,0.18) 40%, transparent 70%)',
+    shadowHover: '0 40px 100px rgba(185,28,28,0.25), 0 0 0 1px rgba(185,28,28,0.18)',
     subLabel: 'VIANDE · LIVE FIRE',
     badgeStyle: 'border-red-900/35 text-red-400/55 hover:text-red-300/80',
     ornamentColor: 'text-red-800/70',
@@ -36,8 +38,9 @@ const cardCfg: Record<CategoryKey, {
   },
   fish: {
     topBar: 'linear-gradient(90deg, rgba(30,60,175,0.9) 0%, rgba(30,60,175,0.35) 55%, transparent 100%)',
-    aura: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(30,64,175,0.1) 0%, transparent 100%)',
-    shadowHover: '0 40px 100px rgba(30,64,175,0.2), 0 0 0 1px rgba(30,64,175,0.16)',
+    aura: 'radial-gradient(ellipse 80% 55% at 50% 0%, rgba(30,64,175,0.12) 0%, transparent 100%)',
+    glowBehind: 'radial-gradient(ellipse 90% 70% at 50% 50%, rgba(30,64,175,0.45) 0%, rgba(30,64,175,0.18) 40%, transparent 70%)',
+    shadowHover: '0 40px 100px rgba(30,64,175,0.25), 0 0 0 1px rgba(30,64,175,0.18)',
     subLabel: 'SEAFOOD · MEDITERRANEAN',
     badgeStyle: 'border-blue-900/35 text-blue-400/55 hover:text-blue-300/80',
     ornamentColor: 'text-blue-800/70',
@@ -45,8 +48,9 @@ const cardCfg: Record<CategoryKey, {
   },
   dairy: {
     topBar: 'linear-gradient(90deg, rgba(175,120,15,0.9) 0%, rgba(175,120,15,0.35) 55%, transparent 100%)',
-    aura: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(180,130,20,0.1) 0%, transparent 100%)',
-    shadowHover: '0 40px 100px rgba(180,130,20,0.2), 0 0 0 1px rgba(180,130,20,0.16)',
+    aura: 'radial-gradient(ellipse 80% 55% at 50% 0%, rgba(180,130,20,0.12) 0%, transparent 100%)',
+    glowBehind: 'radial-gradient(ellipse 90% 70% at 50% 50%, rgba(180,130,20,0.45) 0%, rgba(180,130,20,0.18) 40%, transparent 70%)',
+    shadowHover: '0 40px 100px rgba(180,130,20,0.25), 0 0 0 1px rgba(180,130,20,0.18)',
     subLabel: 'FROMAGE · ITALIAN SOUL',
     badgeStyle: 'border-amber-900/35 text-amber-400/55 hover:text-amber-300/80',
     ornamentColor: 'text-amber-800/70',
@@ -100,14 +104,21 @@ export default function Menus({ onPresetBooking }: Props) {
                 transition={{ duration: 0.65, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="flex-shrink-0 w-[72vw] sm:w-[56vw] md:w-auto"
               >
-                <motion.button
+                <div className="relative group">
+                  {/* Glow halo behind card — blooms on hover */}
+                  <div
+                    className="absolute -inset-px rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none blur-2xl"
+                    style={{ background: cfg.glowBehind, zIndex: 0 }}
+                  />
+
+                  <motion.button
                   whileHover={{ y: -8, boxShadow: cfg.shadowHover }}
                   whileTap={{ scale: 0.975 }}
                   transition={{ type: 'spring', stiffness: 280, damping: 24 }}
                   onClick={() => setActiveCategory(key)}
-                  className={`w-full rounded-xl border border-zinc-800/70 overflow-hidden cursor-pointer group relative
-                    ${meta.cardBg} hover:border-zinc-700/60 transition-colors duration-500`}
-                  style={{ display: 'flex', flexDirection: 'column', minHeight: '420px', textAlign: 'center' }}
+                  className={`w-full rounded-xl border border-zinc-800/70 overflow-hidden cursor-pointer relative
+                    ${meta.cardBg} hover:border-zinc-700/50 transition-colors duration-500`}
+                  style={{ display: 'flex', flexDirection: 'column', minHeight: '420px', textAlign: 'center', zIndex: 1 }}
                 >
                   {/* Background food image — near-black overlay */}
                   <div className="absolute inset-0 pointer-events-none">
@@ -191,6 +202,7 @@ export default function Menus({ onPresetBooking }: Props) {
                     </span>
                   </div>
                 </motion.button>
+              </div>
               </motion.div>
             )
           })}
