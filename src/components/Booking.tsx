@@ -269,7 +269,7 @@ export default function Booking({ preset }: Props) {
 
             <p className="text-zinc-600 text-xs text-center leading-relaxed">
               לחיצה תפתח שיחת ווצאפ עם כל הפרטים מולאו מראש ←{' '}
-              <span className="text-zinc-500 font-medium" dir="ltr">+972 50-231-3602</span>
+              <span className="text-zinc-500 font-medium" dir="ltr">050-231-3602</span>
             </p>
           </form>
         </motion.div>

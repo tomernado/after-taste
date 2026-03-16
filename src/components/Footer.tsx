@@ -62,6 +62,19 @@ export default function Footer() {
           <p className="text-zinc-700 text-xs">
             © {new Date().getFullYear()} After Taste · כל הזכויות שמורות
           </p>
+
+          {/* Credit */}
+          <p className="text-zinc-800 text-xs">
+            האתר נבנה על ידי{' '}
+            <a
+              href="https://www.linkedin.com/in/tomer-cohen-486457346/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-500 transition-colors duration-200 underline underline-offset-2"
+            >
+              תומר כהן
+            </a>
+          </p>
         </motion.div>
       </div>
     </footer>
