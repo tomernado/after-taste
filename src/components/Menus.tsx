@@ -10,6 +10,12 @@ interface Props {
 
 const categoryKeys: CategoryKey[] = ['meat', 'fish', 'dairy']
 
+const cardImages: Record<CategoryKey, string> = {
+  meat:  '/images/step-5.jpeg',
+  fish:  '/images/step-3.jpeg',
+  dairy: '/images/step-6.jpeg',
+}
+
 const cardCfg: Record<CategoryKey, {
   topBar: string
   aura: string
@@ -103,25 +109,36 @@ export default function Menus({ onPresetBooking }: Props) {
                     ${meta.cardBg} hover:border-zinc-700/60 transition-colors duration-500`}
                   style={{ display: 'flex', flexDirection: 'column', minHeight: '420px', textAlign: 'center' }}
                 >
-                  {/* Colour top bar */}
-                  <div className="h-[2px] w-full flex-shrink-0" style={{ background: cfg.topBar }} />
+                  {/* Background food image — near-black overlay */}
+                  <div className="absolute inset-0 pointer-events-none">
+                    <img
+                      src={cardImages[key]}
+                      alt=""
+                      draggable={false}
+                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/86 group-hover:bg-black/80 transition-colors duration-700" />
+                  </div>
 
-                  {/* Aura glow behind content — intensifies on hover */}
+                  {/* Colour top bar */}
+                  <div className="h-[2px] w-full flex-shrink-0 relative z-10" style={{ background: cfg.topBar }} />
+
+                  {/* Aura glow — intensifies on hover */}
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                     style={{ background: cfg.aura }}
                   />
 
-                  {/* Subtle sheen sweep on hover */}
+                  {/* Sheen sweep on hover */}
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
                     style={{
-                      background: 'linear-gradient(118deg, transparent 35%, rgba(255,255,255,0.018) 50%, transparent 65%)',
+                      background: 'linear-gradient(118deg, transparent 35%, rgba(255,255,255,0.022) 50%, transparent 65%)',
                     }}
                   />
 
                   {/* Content */}
-                  <div className="flex flex-col items-center flex-1 px-7 pt-11 pb-7 relative z-10">
+                  <div className="flex flex-col items-center flex-1 px-7 pt-11 pb-7 relative z-20">
 
                     {/* Ornamental mark */}
                     <span className={`text-[11px] tracking-[0.5em] mb-6 ${cfg.ornamentColor}`}>
@@ -163,7 +180,7 @@ export default function Menus({ onPresetBooking }: Props) {
 
                   {/* Bottom CTA bar */}
                   <div
-                    className="relative z-10 px-7 py-4 border-t border-zinc-800/50 flex items-center justify-between
+                    className="relative z-20 px-7 py-4 border-t border-zinc-800/50 flex items-center justify-between
                       opacity-40 group-hover:opacity-100 transition-opacity duration-500"
                   >
                     <span className={`text-xs font-medium ${meta.titleColor} flex items-center gap-1.5 tracking-wide`}>

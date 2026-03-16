@@ -133,9 +133,9 @@ export default function Experience() {
                   draggable={false}
                 />
 
-                {/* Gradient overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-br from-black/10 via-transparent to-transparent" />
+                {/* Gradient overlays — darkened for luxury feel */}
+                <div className="absolute inset-0 bg-black/40" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
 
                 {/* Step number badge */}
                 <div className="absolute top-4 right-4 w-9 h-9 rounded-full border border-zinc-600/60 bg-black/60 backdrop-blur-sm flex items-center justify-center">
