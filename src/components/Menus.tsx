@@ -128,7 +128,7 @@ export default function Menus({ onPresetBooking }: Props) {
                       draggable={false}
                       className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-black/86 group-hover:bg-black/80 transition-colors duration-700" />
+                    <div className="absolute inset-0 bg-black/93 group-hover:bg-black/88 transition-colors duration-700" />
                   </div>
 
                   {/* Colour top bar */}
@@ -152,17 +152,24 @@ export default function Menus({ onPresetBooking }: Props) {
                   <div className="flex flex-col items-center flex-1 px-7 pt-11 pb-7 relative z-20">
 
                     {/* Ornamental mark */}
-                    <span className={`text-[11px] tracking-[0.5em] mb-6 ${cfg.ornamentColor}`}>
+                    <span className={`text-[10px] tracking-[0.6em] mb-5 ${cfg.ornamentColor}`}>
                       ✦ ✦ ✦
                     </span>
 
-                    {/* Category name */}
-                    <h3 className={`font-serif text-[38px] font-bold leading-none mb-3 ${meta.titleColor}`}>
+                    {/* Category name — large, bold, with text shadow glow */}
+                    <h3
+                      className={`font-serif font-bold leading-none mb-3 ${meta.titleColor}`}
+                      style={{
+                        fontSize: '52px',
+                        textShadow: `0 0 40px currentColor, 0 0 80px currentColor`,
+                        letterSpacing: '-0.01em',
+                      }}
+                    >
                       {meta.label}
                     </h3>
 
                     {/* English sub-label */}
-                    <p className="text-zinc-700 text-[10px] tracking-[0.22em] uppercase font-medium mb-7">
+                    <p className="text-zinc-600 text-[10px] tracking-[0.25em] uppercase font-medium mb-7">
                       {cfg.subLabel}
                     </p>
 
