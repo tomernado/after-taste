@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import { Instagram } from 'lucide-react'
 
 const navLinks = [
   { label: 'אודות', href: '#hero' },
@@ -59,6 +60,16 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <motion.a
+              href="https://www.instagram.com/benlib_99/"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.08 }}
+              className="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 transition-colors duration-200"
+              aria-label="Instagram"
+            >
+              <Instagram size={16} />
+            </motion.a>
             <button onClick={() => scrollTo('#menus')} className="btn-ghost text-sm">
               צפייה בתפריט
             </button>
@@ -93,6 +104,17 @@ export default function Navbar() {
           ))}
 
           <span className="w-px h-3.5 bg-zinc-700/60 shrink-0" />
+
+          <motion.a
+            href="https://www.instagram.com/benlib_99/"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileTap={{ scale: 0.95 }}
+            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400"
+            aria-label="Instagram"
+          >
+            <Instagram size={13} />
+          </motion.a>
 
           <motion.button
             onClick={() => scrollTo('#booking')}

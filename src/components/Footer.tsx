@@ -33,7 +33,7 @@ export default function Footer() {
               <span className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:border-green-800 transition-colors">
                 <Phone size={14} />
               </span>
-              <span className="text-sm font-medium" dir="ltr">+972 50-231-3602</span>
+              <span className="text-sm font-medium" dir="ltr">050-231-3602</span>
             </motion.a>
 
             <span className="hidden sm:block w-px h-6 bg-zinc-800" />
