@@ -10,10 +10,38 @@ interface Props {
 
 const categoryKeys: CategoryKey[] = ['meat', 'fish', 'dairy']
 
-const cardAccents: Record<CategoryKey, { glow: string; line: string; numColor: string; badge: string }> = {
-  meat:  { glow: '0 8px 40px rgba(127,29,29,0.35)',  line: 'from-red-900/60 via-red-700/30 to-transparent',   numColor: 'text-red-900/20',  badge: 'bg-red-950/60 border-red-900/40 text-red-300/80'   },
-  fish:  { glow: '0 8px 40px rgba(30,58,138,0.35)',  line: 'from-blue-900/60 via-blue-700/30 to-transparent',  numColor: 'text-blue-900/20', badge: 'bg-blue-950/60 border-blue-900/40 text-blue-300/80'  },
-  dairy: { glow: '0 8px 40px rgba(120,53,15,0.35)',  line: 'from-amber-900/60 via-amber-700/30 to-transparent', numColor: 'text-amber-900/20',badge: 'bg-amber-950/60 border-amber-900/40 text-amber-300/80' },
+const cardCfg: Record<CategoryKey, {
+  topBar: string
+  iconGlow: string
+  tagline: string
+  divider: string
+  badge: string
+  shadowHover: string
+}> = {
+  meat: {
+    topBar: 'linear-gradient(90deg, rgba(185,28,28,0.95) 0%, rgba(185,28,28,0.35) 55%, transparent 100%)',
+    iconGlow: 'rgba(200,28,28,0.22)',
+    tagline: 'Prime Cuts · Live Fire',
+    divider: 'from-red-800/50 via-red-900/20 to-transparent',
+    badge: 'bg-red-950/70 border-red-800/40 text-red-300/80',
+    shadowHover: '0 32px 80px rgba(185,28,28,0.24), 0 0 0 1px rgba(185,28,28,0.18)',
+  },
+  fish: {
+    topBar: 'linear-gradient(90deg, rgba(30,64,175,0.95) 0%, rgba(30,64,175,0.35) 55%, transparent 100%)',
+    iconGlow: 'rgba(30,80,200,0.22)',
+    tagline: 'Ocean Fresh · Mediterranean',
+    divider: 'from-blue-800/50 via-blue-900/20 to-transparent',
+    badge: 'bg-blue-950/70 border-blue-800/40 text-blue-300/80',
+    shadowHover: '0 32px 80px rgba(30,64,175,0.24), 0 0 0 1px rgba(30,64,175,0.18)',
+  },
+  dairy: {
+    topBar: 'linear-gradient(90deg, rgba(180,130,20,0.95) 0%, rgba(180,130,20,0.35) 55%, transparent 100%)',
+    iconGlow: 'rgba(200,145,20,0.22)',
+    tagline: 'Artisan Craft · Italian Soul',
+    divider: 'from-amber-800/50 via-amber-900/20 to-transparent',
+    badge: 'bg-amber-950/70 border-amber-800/40 text-amber-300/80',
+    shadowHover: '0 32px 80px rgba(180,130,20,0.24), 0 0 0 1px rgba(180,130,20,0.18)',
+  },
 }
 
 export default function Menus({ onPresetBooking }: Props) {
@@ -21,8 +49,12 @@ export default function Menus({ onPresetBooking }: Props) {
 
   return (
     <section id="menus" className="py-24 bg-zinc-950 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none"
-        style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, #c84b11 0%, transparent 50%), radial-gradient(circle at 80% 50%, #1e3a5f 0%, transparent 50%)' }}
+      <div
+        className="absolute inset-0 opacity-[0.025] pointer-events-none"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse at 20% 60%, #c84b11 0%, transparent 55%), radial-gradient(ellipse at 80% 40%, #1e3a5f 0%, transparent 55%)',
+        }}
       />
 
       <div className="max-w-7xl mx-auto px-4 relative">
@@ -32,7 +64,7 @@ export default function Menus({ onPresetBooking }: Props) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7 }}
-          className="mb-14"
+          className="mb-16"
         >
           <div className="flex items-center gap-4 mb-4">
             <span className="w-8 h-px bg-brand-orange" />
@@ -45,74 +77,90 @@ export default function Menus({ onPresetBooking }: Props) {
         </motion.div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-5 mb-12">
+        <div className="grid md:grid-cols-3 gap-6 mb-14">
           {categoryKeys.map((key, i) => {
             const meta = categoryMeta[key]
-            const acc = cardAccents[key]
+            const cfg = cardCfg[key]
             return (
               <motion.div
                 key={key}
-                initial={{ opacity: 0, y: 32 }}
+                initial={{ opacity: 0, y: 44 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.55, delay: i * 0.1 }}
+                transition={{ duration: 0.65, delay: i * 0.13, ease: [0.22, 1, 0.36, 1] }}
               >
                 <motion.button
-                  whileHover={{ y: -6, boxShadow: acc.glow }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ y: -10, boxShadow: cfg.shadowHover }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                   onClick={() => setActiveCategory(key)}
-                  className={`w-full text-right rounded-2xl border overflow-hidden cursor-pointer group transition-all duration-300 ${meta.cardBg} ${meta.border}`}
-                  style={{ display: 'block' }}
+                  className={`w-full rounded-2xl border border-zinc-800 overflow-hidden cursor-pointer group relative
+                    bg-gradient-to-b ${meta.cardBg}
+                    hover:border-zinc-700 transition-colors duration-500`}
+                  style={{ display: 'flex', flexDirection: 'column', minHeight: '400px', textAlign: 'center' }}
                 >
-                  {/* Top accent line */}
-                  <div className={`h-0.5 w-full bg-gradient-to-l ${acc.line}`} />
+                  {/* Top bar */}
+                  <div className="h-[3px] w-full flex-shrink-0" style={{ background: cfg.topBar }} />
 
-                  <div className="p-7 relative">
-                    {/* Big decorative number in background */}
-                    <span
-                      className={`absolute left-4 top-2 font-serif font-bold select-none pointer-events-none leading-none ${acc.numColor}`}
-                      style={{ fontSize: '96px' }}
-                    >
-                      {i + 1}
-                    </span>
+                  {/* Main content */}
+                  <div className="flex flex-col items-center pt-10 pb-6 px-7 flex-1">
+                    {/* Icon with glow ring */}
+                    <div className="relative mb-7">
+                      <div
+                        className="absolute inset-0 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-600"
+                        style={{ background: cfg.iconGlow, transform: 'scale(2.2)' }}
+                      />
+                      <motion.div
+                        whileHover={{ scale: 1.08 }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                        className={`w-[72px] h-[72px] rounded-full border-2 flex items-center justify-center relative z-10
+                          ${meta.border} transition-all duration-500`}
+                        style={{ background: 'rgba(0,0,0,0.5)' }}
+                      >
+                        <span className="text-[34px] leading-none">{meta.icon}</span>
+                      </motion.div>
+                    </div>
 
-                    {/* Icon */}
-                    <div className="text-3xl mb-5 relative z-10">{meta.icon}</div>
-
-                    {/* Title */}
-                    <h3 className={`font-serif text-3xl font-bold mb-1 relative z-10 ${meta.titleColor}`}>
+                    {/* Category name */}
+                    <h3 className={`font-serif text-4xl font-bold mb-1.5 ${meta.titleColor}`}>
                       {meta.label}
                     </h3>
 
-                    {/* Desc */}
-                    <p className="text-zinc-500 text-sm leading-relaxed mb-6 relative z-10">
+                    {/* English tagline */}
+                    <p className="text-zinc-600 text-[11px] tracking-[0.2em] uppercase font-medium mb-6">
+                      {cfg.tagline}
+                    </p>
+
+                    {/* Divider */}
+                    <div className={`w-full h-px bg-gradient-to-r ${cfg.divider} mb-6`} />
+
+                    {/* Description */}
+                    <p className="text-zinc-500 text-sm leading-relaxed mb-7 text-right w-full">
                       {meta.desc}
                     </p>
 
                     {/* Tier badges */}
-                    <div className="flex gap-2 mb-7 relative z-10">
-                      <span className={`text-xs border px-3 py-1 rounded-full ${acc.badge}`}>
+                    <div className="flex gap-2.5 justify-center">
+                      <span className={`text-xs border px-4 py-1.5 rounded-full tracking-wide ${cfg.badge}`}>
                         קלאסי
                       </span>
-                      <span className={`text-xs border px-3 py-1 rounded-full ${acc.badge}`}>
-                        פרימיום
+                      <span className={`text-xs border px-4 py-1.5 rounded-full tracking-wide ${cfg.badge}`}>
+                        פרימיום ✦
                       </span>
                     </div>
+                  </div>
 
-                    {/* Divider */}
-                    <div className={`w-full h-px bg-gradient-to-l ${acc.line} mb-5 relative z-10`} />
-
-                    {/* CTA row */}
-                    <div className={`flex items-center justify-between relative z-10`}>
-                      <motion.span
-                        className={`text-xs font-semibold flex items-center gap-1.5 ${meta.titleColor} opacity-60 group-hover:opacity-100 transition-opacity duration-300`}
-                      >
-                        ← פתיחת תפריט
-                      </motion.span>
-                      <span className={`text-xs text-zinc-600 group-hover:text-zinc-400 transition-colors`}>
-                        לחץ לצפייה
-                      </span>
-                    </div>
+                  {/* Bottom CTA bar */}
+                  <div
+                    className={`px-7 py-4 border-t border-zinc-800/60 flex items-center justify-between
+                      opacity-50 group-hover:opacity-100 transition-all duration-400`}
+                  >
+                    <span className={`text-xs font-semibold ${meta.titleColor} flex items-center gap-1.5`}>
+                      ← צפה בתפריט
+                    </span>
+                    <span className="text-xs text-zinc-600 group-hover:text-zinc-400 transition-colors">
+                      לחץ לפתיחה
+                    </span>
                   </div>
                 </motion.button>
               </motion.div>
@@ -134,7 +182,9 @@ export default function Menus({ onPresetBooking }: Props) {
 
       <MenuModal
         category={activeCategory}
+        categories={categoryKeys}
         onClose={() => setActiveCategory(null)}
+        onNavigate={setActiveCategory}
         onPresetBooking={onPresetBooking}
       />
     </section>
