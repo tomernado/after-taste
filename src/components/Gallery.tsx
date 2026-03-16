@@ -9,36 +9,21 @@ const images = [
   { src: '/images/step-2.jpeg',    label: 'כוסית פתיחה' },
   { src: '/images/step-3.jpeg',    label: 'מנות פתיחה' },
   { src: '/images/step-4.jpeg',    label: 'המטבח הפתוח' },
-  { src: '/images/step-5.jpeg',    label: 'קינוח' },
-  { src: '/images/step-6.jpeg',    label: 'עיקריות' },
+  { src: '/images/step-5.jpeg',    label: 'עיקריות' },
+  { src: '/images/step-6.jpeg',    label: 'קינוח' },
   { src: '/images/MEET-MENU.jpeg', label: 'תפריט בשרי' },
   { src: '/images/FISH-MENU.jpeg', label: 'תפריט דגים' },
   { src: '/images/MILK-MENU.jpeg', label: 'תפריט חלבי' },
 ]
 
-// Desktop 4-column span pattern
-const spans = [
-  { col: 2, row: 2 },
-  { col: 1, row: 1 },
-  { col: 1, row: 1 },
-  { col: 1, row: 2 },
-  { col: 1, row: 1 },
-  { col: 2, row: 1 },
-  { col: 1, row: 1 },
-  { col: 1, row: 2 },
-  { col: 1, row: 1 },
-  { col: 2, row: 1 },
-]
-
 export default function Gallery() {
   const [active, setActive] = useState<number | null>(null)
-  const [hovered, setHovered] = useState<number | null>(null)
 
   useEffect(() => {
     if (active === null) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActive(null)
-      if (e.key === 'ArrowLeft') setActive(i => i !== null && i > 0 ? i - 1 : i)
+      if (e.key === 'ArrowLeft')  setActive(i => i !== null && i > 0              ? i - 1 : i)
       if (e.key === 'ArrowRight') setActive(i => i !== null && i < images.length - 1 ? i + 1 : i)
     }
     window.addEventListener('keydown', onKey)
@@ -51,18 +36,18 @@ export default function Gallery() {
   }, [active])
 
   return (
-    <section id="gallery" className="py-24 bg-zinc-950 relative overflow-hidden" dir="rtl">
+    <section id="gallery" className="py-24 bg-zinc-950 relative" dir="rtl">
 
-      {/* Ambient background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-orange/3 blur-[140px]" />
+      {/* Ambient glow */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-brand-orange/3 blur-[130px]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
 
         {/* Header */}
         <motion.div
-          className="flex items-end justify-between mb-10"
+          className="flex items-end justify-between mb-12"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -75,97 +60,184 @@ export default function Gallery() {
             </div>
             <h2 className="font-serif text-4xl md:text-5xl text-zinc-100">רגעים מהמטבח</h2>
           </div>
-          <span className="font-serif text-6xl md:text-8xl text-zinc-800/40 leading-none select-none hidden md:block">
+          <span className="font-serif text-7xl md:text-8xl text-zinc-800/35 leading-none select-none hidden md:block">
             {String(images.length).padStart(2, '0')}
           </span>
         </motion.div>
 
-        {/* Bento Grid */}
-        <div
-          id="gallery-grid"
-          style={{ display: 'grid', gap: '3px', gridTemplateColumns: 'repeat(2, 1fr)', gridAutoRows: '180px', gridAutoFlow: 'dense' }}
+        {/* Creative Mosaic */}
+        <motion.div
+          id="gallery-mosaic"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
         >
-          {images.map((img, i) => {
-            const sp = spans[i % spans.length]
-            const isHovered = hovered === i
-            const isDimmed = hovered !== null && !isHovered
+          {images.map((img, i) => (
+            <div
+              key={i}
+              className="gallery-cell"
+              data-idx={String(i)}
+              onClick={() => setActive(i)}
+            >
+              <img src={img.src} alt={img.label} draggable={false} />
+              <div className="overlay" />
+              <div className="label-wrap">
+                <span className="line" />
+                <span className="label-text">{img.label}</span>
+              </div>
+              <div className="cell-num">{String(i + 1).padStart(2, '0')}</div>
+            </div>
+          ))}
+        </motion.div>
 
-            return (
-              <motion.div
-                key={i}
-                className="relative overflow-hidden cursor-pointer group"
-                style={{
-                  gridColumn: `span ${i === 0 ? 2 : 1}`,
-                  gridRow: `span ${i === 0 ? 2 : 1}`,
-                }}
-                data-col={sp.col}
-                data-row={sp.row}
-                onClick={() => setActive(i)}
-                onMouseEnter={() => setHovered(i)}
-                onMouseLeave={() => setHovered(null)}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.6 }}
-              >
-                {/* Image */}
-                <img
-                  src={img.src}
-                  alt={img.label}
-                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  draggable={false}
-                />
-
-                {/* Dim layer — darkens when sibling is hovered */}
-                <div
-                  className="absolute inset-0 transition-opacity duration-400"
-                  style={{ background: 'rgba(0,0,0,0.5)', opacity: isDimmed ? 1 : 0 }}
-                />
-
-                {/* Base gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-
-                {/* Large faint index */}
-                <span
-                  className="absolute top-3 right-4 font-serif text-5xl leading-none select-none transition-opacity duration-500"
-                  style={{ color: 'rgba(255,255,255,0.06)' }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-
-                {/* Label — slides up on hover */}
-                <div className="absolute bottom-0 inset-x-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400">
-                  <div className="flex items-center gap-2">
-                    <span className="w-4 h-px bg-brand-orange/80" />
-                    <span className="text-zinc-200 text-xs tracking-[0.2em] uppercase">{img.label}</span>
-                  </div>
-                </div>
-
-                {/* Expand icon */}
-                <div className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="w-6 h-6 rounded-full bg-black/60 backdrop-blur-sm border border-white/15 flex items-center justify-center">
-                    <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
-                      <path d="M1 9L9 1M9 1H4M9 1V6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Orange bottom accent on hover */}
-                <div className="absolute bottom-0 inset-x-0 h-0.5 bg-gradient-to-r from-brand-orange to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </motion.div>
-            )
-          })}
-        </div>
-
-        {/* Desktop grid overrides */}
+        {/* All creative layout, sizing, overlap & hover styles live here */}
         <style>{`
+          /* ── Base (mobile 2-col) ── */
+          #gallery-mosaic {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 190px;
+            grid-auto-flow: dense;
+            gap: 6px;
+          }
+
+          .gallery-cell {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s ease, z-index 0s;
+          }
+          .gallery-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
+            pointer-events: none;
+          }
+          .gallery-cell:hover img { transform: scale(1.08); }
+
+          /* Gradient overlay */
+          .gallery-cell .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+            transition: opacity 0.4s ease;
+          }
+          .gallery-cell:hover .overlay { opacity: 0.7; }
+
+          /* Label */
+          .gallery-cell .label-wrap {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transform: translateY(8px);
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease;
+          }
+          .gallery-cell:hover .label-wrap { transform: translateY(0); opacity: 1; }
+          .gallery-cell .line {
+            width: 16px;
+            height: 1px;
+            background: #c84b11;
+            flex-shrink: 0;
+          }
+          .gallery-cell .label-text {
+            color: rgba(255,255,255,0.85);
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+          }
+
+          /* Faint index */
+          .gallery-cell .cell-num {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            line-height: 1;
+            color: rgba(255,255,255,0.05);
+            pointer-events: none;
+            user-select: none;
+            transition: color 0.4s ease;
+          }
+          .gallery-cell:hover .cell-num { color: rgba(255,255,255,0.1); }
+
+          /* ── Desktop layout (≥768px) — 4 columns, creative sizes & overlaps ── */
           @media (min-width: 768px) {
-            #gallery-grid {
-              grid-template-columns: repeat(4, 1fr) !important;
-              grid-auto-rows: 220px !important;
+            #gallery-mosaic {
+              grid-template-columns: repeat(4, 1fr);
+              grid-auto-rows: 230px;
+              gap: 8px;
+              overflow: visible;
             }
-            #gallery-grid [data-col="2"] { grid-column: span 2; }
-            #gallery-grid [data-row="2"] { grid-row: span 2; }
+
+            /* ── Grid positions ── */
+            .gallery-cell[data-idx="0"] { grid-column: 1 / 3; grid-row: 1 / 3; }
+            .gallery-cell[data-idx="1"] { grid-column: 3 / 4; grid-row: 1 / 2; }
+            .gallery-cell[data-idx="2"] { grid-column: 4 / 5; grid-row: 1 / 2; }
+            .gallery-cell[data-idx="3"] { grid-column: 3 / 5; grid-row: 2 / 3; }
+            .gallery-cell[data-idx="4"] { grid-column: 1 / 2; grid-row: 3 / 4; }
+            .gallery-cell[data-idx="5"] { grid-column: 2 / 4; grid-row: 3 / 4; }
+            .gallery-cell[data-idx="6"] { grid-column: 4 / 5; grid-row: 3 / 4; }
+            .gallery-cell[data-idx="7"] { grid-column: 1 / 3; grid-row: 4 / 5; }
+            .gallery-cell[data-idx="8"] { grid-column: 3 / 4; grid-row: 4 / 5; }
+            .gallery-cell[data-idx="9"] { grid-column: 4 / 5; grid-row: 4 / 5; }
+
+            /* ── Rotations + overlaps (translateY negative = overlaps row above) ── */
+            .gallery-cell[data-idx="1"] {
+              transform: rotate(1.8deg) translateY(-22px);
+              z-index: 3;
+              box-shadow: -8px 12px 40px rgba(0,0,0,0.7);
+            }
+            .gallery-cell[data-idx="3"] {
+              transform: rotate(-0.8deg) translateY(-18px);
+              z-index: 2;
+              box-shadow: 0 -6px 30px rgba(0,0,0,0.5);
+            }
+            .gallery-cell[data-idx="4"] {
+              transform: rotate(2.2deg) translateY(-30px);
+              z-index: 4;
+              box-shadow: 8px 10px 36px rgba(0,0,0,0.65);
+            }
+            .gallery-cell[data-idx="6"] {
+              transform: rotate(-1.5deg) translateY(-14px);
+              z-index: 2;
+              box-shadow: -6px 8px 28px rgba(0,0,0,0.5);
+            }
+            .gallery-cell[data-idx="7"] {
+              transform: rotate(-0.6deg) translateY(-24px);
+              z-index: 3;
+              box-shadow: 0 -4px 32px rgba(0,0,0,0.55);
+            }
+            .gallery-cell[data-idx="9"] {
+              transform: rotate(1.4deg);
+              z-index: 1;
+              box-shadow: -5px 6px 24px rgba(0,0,0,0.4);
+            }
+
+            /* Subtle frame on a few for photo-stack feel */
+            .gallery-cell[data-idx="1"],
+            .gallery-cell[data-idx="4"],
+            .gallery-cell[data-idx="7"] {
+              border: 2px solid rgba(255,255,255,0.07);
+            }
+
+            /* ── Hover: pop to front, unrotate, scale ── */
+            .gallery-cell:hover {
+              transform: scale(1.04) rotate(0deg) translateY(0) !important;
+              z-index: 20 !important;
+              box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(200,75,17,0.2) !important;
+            }
           }
         `}</style>
       </div>
@@ -185,11 +257,11 @@ export default function Gallery() {
             />
 
             <motion.div
-              key="lb-content"
+              key="lb-panel"
               className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 pointer-events-none"
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={{ opacity: 0, scale: 0.93 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
+              exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.35 }}
             >
               <div className="pointer-events-auto w-full max-w-4xl flex flex-col items-center">
@@ -216,34 +288,27 @@ export default function Gallery() {
                     className="w-full object-contain"
                     style={{ maxHeight: '75vh' }}
                   />
-                  {/* Side nav buttons */}
                   {active > 0 && (
                     <button
                       onClick={() => setActive(a => a !== null ? a - 1 : a)}
-                      className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 w-10 h-10 rounded-full border border-zinc-700 bg-zinc-900/80 backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 transition-all duration-200 hidden md:flex"
-                    >
-                      <ChevronRight size={18} />
-                    </button>
+                      className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-14 w-10 h-10 rounded-full border border-zinc-700 bg-zinc-900/80 backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 transition-all duration-200 hidden md:flex"
+                    ><ChevronRight size={18} /></button>
                   )}
                   {active < images.length - 1 && (
                     <button
                       onClick={() => setActive(a => a !== null ? a + 1 : a)}
-                      className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 w-10 h-10 rounded-full border border-zinc-700 bg-zinc-900/80 backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 transition-all duration-200 hidden md:flex"
-                    >
-                      <ChevronLeft size={18} />
-                    </button>
+                      className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-14 w-10 h-10 rounded-full border border-zinc-700 bg-zinc-900/80 backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 transition-all duration-200 hidden md:flex"
+                    ><ChevronLeft size={18} /></button>
                   )}
                 </div>
 
                 {/* Mobile nav */}
                 <div className="flex gap-4 mt-5 md:hidden">
-                  <button
-                    disabled={active === 0}
+                  <button disabled={active === 0}
                     onClick={() => setActive(a => a !== null ? a - 1 : a)}
                     className="w-10 h-10 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 disabled:opacity-30"
                   ><ChevronRight size={18} /></button>
-                  <button
-                    disabled={active === images.length - 1}
+                  <button disabled={active === images.length - 1}
                     onClick={() => setActive(a => a !== null ? a + 1 : a)}
                     className="w-10 h-10 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 disabled:opacity-30"
                   ><ChevronLeft size={18} /></button>
@@ -252,9 +317,7 @@ export default function Gallery() {
                 {/* Dot strip */}
                 <div className="flex gap-1.5 mt-5">
                   {images.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setActive(i)}
+                    <button key={i} onClick={() => setActive(i)}
                       className={`rounded-full transition-all duration-300 ${i === active ? 'w-6 h-1.5 bg-brand-orange' : 'w-1.5 h-1.5 bg-zinc-700 hover:bg-zinc-500'}`}
                     />
                   ))}
