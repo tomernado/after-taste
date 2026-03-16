@@ -128,7 +128,10 @@ export default function Menus({ onPresetBooking }: Props) {
                       draggable={false}
                       className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-black/93 group-hover:bg-black/88 transition-colors duration-700" />
+                    <div
+                      className="absolute inset-0 transition-all duration-700"
+                      style={{ background: 'rgba(0,0,0,0.94)' }}
+                    />
                   </div>
 
                   {/* Colour top bar */}
