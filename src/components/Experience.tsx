@@ -4,10 +4,10 @@ import { X } from 'lucide-react'
 
 const SLIDE_W = 320
 const SLIDE_GAP = 16
-const STRIDE = SLIDE_W + SLIDE_GAP   // 336 px per slide
-const SPEED = 0.55                    // px per frame  (~33 px/s at 60fps)
-const DRAG_MULTIPLIER = 1.8          // drag feels faster/more responsive
-const CLICK_THRESHOLD = 12           // px — if dragged less than this, treat as tap
+const STRIDE = SLIDE_W + SLIDE_GAP
+const SPEED = 0.55
+const DRAG_MULTIPLIER = 1.8
+const CLICK_THRESHOLD = 12
 
 const steps = [
   {
@@ -66,24 +66,19 @@ const steps = [
   },
 ]
 
-// Duplicate for seamless loop
 const allSlides = [...steps, ...steps]
-const LOOP_WIDTH = steps.length * STRIDE   // half of duplicated track
+const LOOP_WIDTH = steps.length * STRIDE
 
 export default function Experience() {
   const trackRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
   const offsetX = useRef(LOOP_WIDTH)
   const isDragging = useRef(false)
-  const isHorizontal = useRef(false)   // confirmed horizontal gesture
-  const dragStartClient = useRef(0)
-  const dragStartClientY = useRef(0)
-  const dragStartOffset = useRef(0)
-  const dragDelta = useRef(0)
-  const pointerDownStep = useRef<typeof steps[0] | null>(null)
   const rafId = useRef<number>(0)
 
   const [lightbox, setLightbox] = useState<typeof steps[0] | null>(null)
 
+  // ── RAF auto-scroll ──
   useEffect(() => {
     const tick = () => {
       if (!isDragging.current) {
@@ -99,50 +94,118 @@ export default function Experience() {
     return () => cancelAnimationFrame(rafId.current)
   }, [])
 
+  // ── Native touch events — passive:false on move so we can preventDefault ──
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+
+    let startX = 0, startY = 0, startOffset = 0
+    let isH = false, active = false, delta = 0
+    let tapStep: typeof steps[0] | null = null
+
+    const onStart = (e: TouchEvent) => {
+      const t = e.touches[0]
+      startX = t.clientX
+      startY = t.clientY
+      startOffset = offsetX.current
+      isH = false
+      active = true
+      delta = 0
+      isDragging.current = true   // pause auto-scroll immediately on touch
+      const target = (e.target as HTMLElement).closest('[data-step-index]') as HTMLElement | null
+      const idx = target ? parseInt(target.dataset.stepIndex ?? '-1') : -1
+      tapStep = idx >= 0 ? steps[idx % steps.length] : null
+    }
+
+    const onMove = (e: TouchEvent) => {
+      if (!active) return
+      const t = e.touches[0]
+      const dx = t.clientX - startX
+      const dy = t.clientY - startY
+
+      if (!isH) {
+        if (Math.abs(dy) > Math.abs(dx) + 2) {
+          // Vertical gesture — release drag, let page scroll
+          isDragging.current = false
+          active = false
+          return
+        }
+        if (Math.abs(dx) < 5) return   // too small to decide yet
+        isH = true
+      }
+
+      // Confirmed horizontal — prevent page scroll
+      e.preventDefault()
+      delta = Math.abs(dx)
+      let next = startOffset - dx * DRAG_MULTIPLIER
+      if (next <= 0) next += LOOP_WIDTH
+      if (next > LOOP_WIDTH) next -= LOOP_WIDTH
+      offsetX.current = next
+    }
+
+    const onEnd = () => {
+      isDragging.current = false
+      if (delta < CLICK_THRESHOLD && tapStep) {
+        setLightbox(tapStep)
+      }
+      active = false
+      isH = false
+      tapStep = null
+    }
+
+    el.addEventListener('touchstart', onStart, { passive: true })
+    el.addEventListener('touchmove', onMove, { passive: false })
+    el.addEventListener('touchend', onEnd, { passive: true })
+    el.addEventListener('touchcancel', onEnd, { passive: true })
+
+    return () => {
+      el.removeEventListener('touchstart', onStart)
+      el.removeEventListener('touchmove', onMove)
+      el.removeEventListener('touchend', onEnd)
+      el.removeEventListener('touchcancel', onEnd)
+    }
+  }, [])
+
+  // ── Mouse drag (desktop only) ──
+  const mouseStart = useRef(0)
+  const mouseOffset = useRef(0)
+  const mouseDelta = useRef(0)
+  const mouseActive = useRef(false)
+  const mouseStep = useRef<typeof steps[0] | null>(null)
+
+  const onMouseDown = (e: React.MouseEvent) => {
+    mouseActive.current = true
+    mouseStart.current = e.clientX
+    mouseOffset.current = offsetX.current
+    mouseDelta.current = 0
+    isDragging.current = true
+    const target = (e.target as HTMLElement).closest('[data-step-index]') as HTMLElement | null
+    const idx = target ? parseInt(target.dataset.stepIndex ?? '-1') : -1
+    mouseStep.current = idx >= 0 ? steps[idx % steps.length] : null
+  }
+  const onMouseMove = (e: React.MouseEvent) => {
+    if (!mouseActive.current) return
+    const dx = e.clientX - mouseStart.current
+    mouseDelta.current = Math.abs(dx)
+    let next = mouseOffset.current - dx * DRAG_MULTIPLIER
+    if (next <= 0) next += LOOP_WIDTH
+    if (next > LOOP_WIDTH) next -= LOOP_WIDTH
+    offsetX.current = next
+  }
+  const onMouseUp = () => {
+    isDragging.current = false
+    if (mouseDelta.current < CLICK_THRESHOLD && mouseStep.current) {
+      setLightbox(mouseStep.current)
+    }
+    mouseActive.current = false
+    mouseStep.current = null
+  }
+
   // Lock body scroll when lightbox is open
   useEffect(() => {
     document.body.style.overflow = lightbox ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [lightbox])
-
-  const onPointerDown = (e: React.PointerEvent) => {
-    isDragging.current = true
-    isHorizontal.current = false
-    dragStartClient.current = e.clientX
-    dragStartClientY.current = e.clientY
-    dragStartOffset.current = offsetX.current
-    dragDelta.current = 0
-    const el = (e.target as HTMLElement).closest('[data-step-index]') as HTMLElement | null
-    const idx = el ? parseInt(el.dataset.stepIndex ?? '-1') : -1
-    pointerDownStep.current = idx >= 0 ? steps[idx % steps.length] : null
-    // Don't capture yet — wait until direction is confirmed horizontal
-  }
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (!isDragging.current) return
-    const dx = Math.abs(e.clientX - dragStartClient.current)
-    const dy = Math.abs(e.clientY - dragStartClientY.current)
-    // If direction not yet decided, check if gesture is vertical → cancel drag
-    if (!isHorizontal.current) {
-      if (dy > dx) { isDragging.current = false; return }
-      if (dx > 4) {
-        isHorizontal.current = true
-        ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
-      } else return
-    }
-    dragDelta.current = dx
-    let next = dragStartOffset.current - (e.clientX - dragStartClient.current) * DRAG_MULTIPLIER
-    if (next <= 0) next += LOOP_WIDTH
-    if (next > LOOP_WIDTH) next -= LOOP_WIDTH
-    offsetX.current = next
-  }
-  const onPointerUp = () => {
-    isDragging.current = false
-    if (dragDelta.current < CLICK_THRESHOLD && pointerDownStep.current) {
-      setLightbox(pointerDownStep.current)
-    }
-    pointerDownStep.current = null
-    isHorizontal.current = false
-  }
 
   return (
     <section id="experience" className="py-24 bg-zinc-950 overflow-hidden">
@@ -166,15 +229,16 @@ export default function Experience() {
         </p>
       </motion.div>
 
-      {/* Ticker track — dir=ltr so flex flows left→right and translateX works as expected */}
+      {/* Ticker — dir=ltr for LTR flex layout + translateX logic */}
       <div
+        ref={containerRef}
         dir="ltr"
         className="overflow-hidden cursor-grab active:cursor-grabbing select-none"
         style={{ touchAction: 'pan-y' }}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerLeave={() => { isDragging.current = false; pointerDownStep.current = null }}
+        onMouseDown={onMouseDown}
+        onMouseMove={onMouseMove}
+        onMouseUp={onMouseUp}
+        onMouseLeave={onMouseUp}
       >
         <div
           ref={trackRef}
@@ -192,15 +256,12 @@ export default function Experience() {
               style={{ width: `${SLIDE_W}px`, flexShrink: 0, height: '440px' }}
               className="relative rounded-2xl overflow-hidden group cursor-pointer"
             >
-              {/* Image */}
               <img
                 src={step.img}
                 alt={step.title}
                 className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 draggable={false}
               />
-
-              {/* Overlays */}
               <div className="absolute inset-0 bg-black/40" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
 
@@ -213,11 +274,10 @@ export default function Experience() {
                 </div>
               </div>
 
-              {/* Bottom accent line on hover */}
               <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-orange via-brand-ember to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-              {/* Content — starts at vertical center */}
-              <div className="absolute inset-x-0 p-5" style={{ top: '45%' }}>
+              {/* Content — dir=rtl so Hebrew text + bullets align correctly */}
+              <div dir="rtl" className="absolute inset-x-0 p-5" style={{ top: '45%' }}>
                 <h3 className="text-zinc-100 text-3xl font-bold mb-4 font-serif">{step.title}</h3>
                 <ul className="space-y-2">
                   {step.bullets.map((bullet, bi) => (
@@ -237,7 +297,6 @@ export default function Experience() {
       <AnimatePresence>
         {lightbox && (
           <>
-            {/* Backdrop */}
             <motion.div
               key="lb-backdrop"
               initial={{ opacity: 0 }}
@@ -247,8 +306,6 @@ export default function Experience() {
               className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md"
               onClick={() => setLightbox(null)}
             />
-
-            {/* Content */}
             <motion.div
               key="lb-content"
               initial={{ opacity: 0, scale: 0.88, y: 24 }}
@@ -258,7 +315,6 @@ export default function Experience() {
               className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 pointer-events-none"
             >
               <div className="pointer-events-auto w-full max-w-2xl">
-                {/* Close */}
                 <div className="flex justify-between items-center mb-4">
                   <div className="flex items-center gap-3">
                     <span className="w-8 h-px bg-zinc-700" />
@@ -271,22 +327,16 @@ export default function Experience() {
                     <X size={16} />
                   </button>
                 </div>
-
-                {/* Image */}
                 <div className="relative rounded-2xl overflow-hidden mb-6" style={{ aspectRatio: '16/9' }}>
-                  <img
-                    src={lightbox.img}
-                    alt={lightbox.title}
-                    className="w-full h-full object-cover"
-                  />
+                  <img src={lightbox.img} alt={lightbox.title} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <h2 className="absolute bottom-5 right-5 font-serif text-3xl md:text-4xl font-bold text-zinc-100"
-                    style={{ textShadow: '0 2px 20px rgba(0,0,0,0.8)' }}>
+                  <h2
+                    className="absolute bottom-5 right-5 font-serif text-3xl md:text-4xl font-bold text-zinc-100"
+                    style={{ textShadow: '0 2px 20px rgba(0,0,0,0.8)' }}
+                  >
                     {lightbox.title}
                   </h2>
                 </div>
-
-                {/* Bullets */}
                 <ul className="space-y-3">
                   {lightbox.bullets.map((bullet, i) => (
                     <motion.li

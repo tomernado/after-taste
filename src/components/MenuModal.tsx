@@ -26,44 +26,44 @@ const cardImages: Record<CategoryKey, string> = {
 
 // Per-category luxury theme
 const theme: Record<CategoryKey, {
-  accentColor: string        // CSS color for glow / ornaments
-  accentBg: string           // tab active bg
-  accentBorder: string       // tab active border
-  accentText: string         // tab active text
-  dividerColor: string       // item separator
-  diamondColor: string       // ◆ color
-  titleGlow: string          // text-shadow on big title
-  headerGradient: string     // top gradient bar
+  accentColor: string
+  accentBg: string
+  accentBorder: string
+  accentText: string
+  dividerColor: string
+  diamondColor: string
+  titleGlow: string
+  headerGradient: string
 }> = {
   meat: {
-    accentColor: 'rgba(185,28,28,1)',
-    accentBg: 'rgba(120,10,10,0.35)',
-    accentBorder: 'rgba(185,28,28,0.5)',
-    accentText: '#fca5a5',
-    dividerColor: 'rgba(185,28,28,0.12)',
-    diamondColor: '#991b1b',
-    titleGlow: '0 0 40px rgba(185,28,28,0.35), 0 0 80px rgba(185,28,28,0.15)',
-    headerGradient: 'linear-gradient(90deg, rgba(185,28,28,0.9) 0%, rgba(185,28,28,0.3) 60%, transparent 100%)',
+    accentColor: 'rgba(120,20,20,0.9)',
+    accentBg: 'rgba(60,8,8,0.5)',
+    accentBorder: 'rgba(100,20,20,0.4)',
+    accentText: '#d4d4d4',
+    dividerColor: 'rgba(255,255,255,0.05)',
+    diamondColor: '#5a1515',
+    titleGlow: '0 0 60px rgba(100,10,10,0.2)',
+    headerGradient: 'linear-gradient(90deg, rgba(100,15,15,0.8) 0%, rgba(80,10,10,0.2) 60%, transparent 100%)',
   },
   fish: {
-    accentColor: 'rgba(30,64,175,1)',
-    accentBg: 'rgba(10,25,100,0.4)',
-    accentBorder: 'rgba(59,130,246,0.4)',
-    accentText: '#93c5fd',
-    dividerColor: 'rgba(59,130,246,0.1)',
-    diamondColor: '#1d4ed8',
-    titleGlow: '0 0 40px rgba(59,130,246,0.3), 0 0 80px rgba(59,130,246,0.12)',
-    headerGradient: 'linear-gradient(90deg, rgba(30,64,175,0.9) 0%, rgba(30,64,175,0.3) 60%, transparent 100%)',
+    accentColor: 'rgba(20,40,120,0.9)',
+    accentBg: 'rgba(8,15,60,0.5)',
+    accentBorder: 'rgba(20,40,100,0.4)',
+    accentText: '#d4d4d4',
+    dividerColor: 'rgba(255,255,255,0.05)',
+    diamondColor: '#0f2060',
+    titleGlow: '0 0 60px rgba(10,20,80,0.2)',
+    headerGradient: 'linear-gradient(90deg, rgba(15,30,100,0.8) 0%, rgba(10,20,70,0.2) 60%, transparent 100%)',
   },
   dairy: {
-    accentColor: 'rgba(180,130,20,1)',
-    accentBg: 'rgba(100,70,5,0.35)',
-    accentBorder: 'rgba(251,191,36,0.35)',
-    accentText: '#fde68a',
-    dividerColor: 'rgba(251,191,36,0.1)',
-    diamondColor: '#b45309',
-    titleGlow: '0 0 40px rgba(251,191,36,0.28), 0 0 80px rgba(251,191,36,0.1)',
-    headerGradient: 'linear-gradient(90deg, rgba(180,130,20,0.9) 0%, rgba(180,130,20,0.3) 60%, transparent 100%)',
+    accentColor: 'rgba(100,75,10,0.9)',
+    accentBg: 'rgba(50,35,5,0.5)',
+    accentBorder: 'rgba(90,65,10,0.4)',
+    accentText: '#d4d4d4',
+    dividerColor: 'rgba(255,255,255,0.05)',
+    diamondColor: '#5a4008',
+    titleGlow: '0 0 60px rgba(80,55,5,0.2)',
+    headerGradient: 'linear-gradient(90deg, rgba(90,65,8,0.8) 0%, rgba(60,42,5,0.2) 60%, transparent 100%)',
   },
 }
 
