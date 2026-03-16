@@ -191,8 +191,10 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                     transition={{ duration: 0.3, ease: 'easeOut' }}
                     className="mb-6"
                   >
-                    <div className="flex items-center gap-2.5 mb-1">
-                      <span className="text-[26px]">{meta.icon}</span>
+                    <div className="flex items-center gap-3 mb-1">
+                      <span className={`text-[11px] tracking-[0.4em] ${
+                        category === 'meat' ? 'text-red-800/80' : category === 'fish' ? 'text-blue-800/80' : 'text-amber-800/80'
+                      }`}>✦</span>
                       <h2 className={`font-serif text-2xl font-bold ${meta.titleColor}`}>
                         {categoryLabels[category]}
                       </h2>
