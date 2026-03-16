@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { motion, type Variants } from 'framer-motion'
 
 const fadeUp: Variants = {
@@ -16,6 +17,18 @@ const stats = [
 ]
 
 export default function About() {
+  const embers = useMemo(() =>
+    Array.from({ length: 24 }, (_, i) => ({
+      id: i,
+      left: `${Math.random() * 100}%`,
+      bottom: `${Math.random() * 30}%`,
+      size: Math.random() > 0.7 ? 3 : 2,
+      delay: Math.random() * 6,
+      duration: 4 + Math.random() * 5,
+      opacity: 0.4 + Math.random() * 0.6,
+    }))
+  , [])
+
   return (
     <section
       id="about"
@@ -23,7 +36,7 @@ export default function About() {
       dir="rtl"
     >
       {/* Background — all gallery images as mosaic, heavily darkened */}
-      <div className="absolute inset-0" style={{ opacity: 0.18 }}>
+      <div className="absolute inset-0" style={{ opacity: 0.28 }}>
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',
@@ -32,9 +45,9 @@ export default function About() {
           height: '100%',
           gap: '3px',
         }}>
-          {/* col 1-2, row 1-2 — hero big */}
+          {/* col 1-2, row 1-2 — big feature (no hero.jpeg — that's the first section) */}
           <div style={{ gridColumn: '1 / 3', gridRow: '1 / 3', overflow: 'hidden' }}>
-            <img src="/images/hero.jpeg"      className="w-full h-full object-cover" alt="" />
+            <img src="/images/MEET-MENU.jpeg" className="w-full h-full object-cover" alt="" />
           </div>
           {/* col 3, row 1 */}
           <div style={{ overflow: 'hidden' }}>
@@ -62,8 +75,37 @@ export default function About() {
           </div>
         </div>
       </div>
-      {/* Heavy dark overlay to keep content readable */}
-      <div className="absolute inset-0" style={{ background: 'rgba(9,9,11,0.88)' }} />
+      {/* Dark overlay — slightly lighter so images peek through */}
+      <div className="absolute inset-0" style={{ background: 'rgba(9,9,11,0.82)' }} />
+
+      {/* Rising Embers */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {embers.map(ember => (
+          <motion.div
+            key={ember.id}
+            className="absolute rounded-full"
+            style={{
+              left: ember.left,
+              bottom: ember.bottom,
+              width: ember.size,
+              height: ember.size,
+              background: `radial-gradient(circle, rgba(232,98,42,${ember.opacity}) 0%, rgba(200,75,17,0.3) 100%)`,
+            }}
+            animate={{
+              y: [0, -220, -280],
+              opacity: [0, ember.opacity, 0],
+              x: [0, (Math.random() - 0.5) * 40],
+              scale: [1, 1.2, 0.5],
+            }}
+            transition={{
+              repeat: Infinity,
+              delay: ember.delay,
+              duration: ember.duration,
+              ease: 'easeOut',
+            }}
+          />
+        ))}
+      </div>
 
       <div className="relative z-10 max-w-3xl mx-auto px-6 text-center">
 
