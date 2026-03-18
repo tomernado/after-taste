@@ -290,12 +290,12 @@ export default function Experience() {
 
                 {/* Content — dir=rtl so Hebrew text + bullets align correctly */}
                 <div dir="rtl" className="absolute inset-x-0 p-5" style={{ top: '45%' }}>
-                  <h3 className="text-zinc-100 text-3xl font-bold mb-4 font-serif">{step.title}</h3>
+                  <h3 className="text-zinc-100 text-4xl font-bold mb-4 font-serif">{step.title}</h3>
                   <ul className="space-y-2">
                     {step.bullets.map((bullet, bi) => (
                       <li key={bi} className="flex items-start gap-2">
-                        <span className="text-brand-orange mt-1.5 shrink-0" style={{ fontSize: '5px', lineHeight: 1 }}>●</span>
-                        <span className="text-zinc-300 text-sm leading-relaxed">{bullet}</span>
+                        <span className="text-brand-orange mt-1.5 shrink-0" style={{ fontSize: '6px', lineHeight: 1 }}>●</span>
+                        <span className="text-zinc-300 text-base leading-relaxed">{bullet}</span>
                       </li>
                     ))}
                   </ul>
