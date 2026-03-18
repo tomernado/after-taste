@@ -12,7 +12,7 @@ const fadeUp: Variants = {
 
 const stats = [
   { value: '7+', label: 'שנות ניסיון' },
-  { value: '3', label: 'תפריטים' },
+  { value: '3', label: 'סוגי תפריטים' },
 ]
 
 export default function About() {
