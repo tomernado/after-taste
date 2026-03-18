@@ -55,31 +55,31 @@ export default function About() {
         }}>
           {/* col 1-2, row 1-2 — big feature (no hero.jpeg — that's the first section) */}
           <div style={{ gridColumn: '1 / 3', gridRow: '1 / 3', overflow: 'hidden' }}>
-            <img src="/images/MEET-MENU.jpeg" className="w-full h-full object-cover" alt="" />
+            <img src={`${import.meta.env.BASE_URL}images/MEET-MENU.jpeg`} className="w-full h-full object-cover" alt="" />
           </div>
           {/* col 3, row 1 */}
           <div style={{ overflow: 'hidden' }}>
-            <img src="/images/step-1.jpeg"    className="w-full h-full object-cover" alt="" />
+            <img src={`${import.meta.env.BASE_URL}images/step-1.jpeg`}    className="w-full h-full object-cover" alt="" />
           </div>
           {/* col 4, row 1 */}
           <div style={{ overflow: 'hidden' }}>
-            <img src="/images/step-2.jpeg"    className="w-full h-full object-cover" alt="" />
+            <img src={`${import.meta.env.BASE_URL}images/step-2.jpeg`}    className="w-full h-full object-cover" alt="" />
           </div>
           {/* col 3-4, row 2 — wide */}
           <div style={{ gridColumn: '3 / 5', overflow: 'hidden' }}>
-            <img src="/images/step-3.jpeg"    className="w-full h-full object-cover" alt="" />
+            <img src={`${import.meta.env.BASE_URL}images/step-3.jpeg`}    className="w-full h-full object-cover" alt="" />
           </div>
           {/* col 1, row 3 */}
           <div style={{ overflow: 'hidden' }}>
-            <img src="/images/step-4.jpeg"    className="w-full h-full object-cover" alt="" />
+            <img src={`${import.meta.env.BASE_URL}images/step-4.jpeg`}    className="w-full h-full object-cover" alt="" />
           </div>
           {/* col 2-3, row 3 — wide */}
           <div style={{ gridColumn: '2 / 4', overflow: 'hidden' }}>
-            <img src="/images/step-5.jpeg"    className="w-full h-full object-cover" alt="" />
+            <img src={`${import.meta.env.BASE_URL}images/step-5.jpeg`}    className="w-full h-full object-cover" alt="" />
           </div>
           {/* col 4, row 3 */}
           <div style={{ overflow: 'hidden' }}>
-            <img src="/images/step-6.jpeg"    className="w-full h-full object-cover" alt="" />
+            <img src={`${import.meta.env.BASE_URL}images/step-6.jpeg`}    className="w-full h-full object-cover" alt="" />
           </div>
         </div>
       </div>

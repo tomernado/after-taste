@@ -12,7 +12,7 @@ const LOOP_SPACER_W = 72   // extra-wide gap at loop boundary
 
 const steps = [
   {
-    img: '/images/step-6.jpeg',
+    img: `${import.meta.env.BASE_URL}images/step-6.jpeg`,
     title: 'קבלת אורחים',
     bullets: [
       'השף מגיע עם כל הציוד והחומרים הטריים',
@@ -21,7 +21,7 @@ const steps = [
     ],
   },
   {
-    img: '/images/step-1.jpeg',
+    img: `${import.meta.env.BASE_URL}images/step-1.jpeg`,
     title: 'כוסית פתיחה',
     bullets: [
       'קוקטייל פתיחה בהתאמה אישית',
@@ -30,7 +30,7 @@ const steps = [
     ],
   },
   {
-    img: '/images/step-3.jpeg',
+    img: `${import.meta.env.BASE_URL}images/step-3.jpeg`,
     title: 'מנות פתיחה',
     bullets: [
       "טרטר, קרפצ'יו ומנות קרות עדינות",
@@ -39,7 +39,7 @@ const steps = [
     ],
   },
   {
-    img: '/images/step-2.jpeg',
+    img: `${import.meta.env.BASE_URL}images/step-2.jpeg`,
     title: 'בישול מול האורחים',
     bullets: [
       'המטבח הפתוח — הלב של הערב',
@@ -48,7 +48,7 @@ const steps = [
     ],
   },
   {
-    img: '/images/step-4.jpeg',
+    img: `${import.meta.env.BASE_URL}images/step-4.jpeg`,
     title: 'עיקריות',
     bullets: [
       'נתחים פרימיום בבישול ארוך ומדויק',
@@ -57,7 +57,7 @@ const steps = [
     ],
   },
   {
-    img: '/images/step-5.jpeg',
+    img: `${import.meta.env.BASE_URL}images/step-5.jpeg`,
     title: 'קינוח',
     bullets: [
       'סיום מתוק ומפתיע',

@@ -19,9 +19,9 @@ const categoryLabels: Record<CategoryKey, string> = {
 }
 
 const cardImages: Record<CategoryKey, string> = {
-  meat:  '/images/MEET-MENU.jpeg',
-  fish:  '/images/FISH-MENU.jpeg',
-  dairy: '/images/MILK-MENU.jpeg',
+  meat:  `${import.meta.env.BASE_URL}images/MEET-MENU.jpeg`,
+  fish:  `${import.meta.env.BASE_URL}images/FISH-MENU.jpeg`,
+  dairy: `${import.meta.env.BASE_URL}images/MILK-MENU.jpeg`,
 }
 
 // Per-category luxury theme

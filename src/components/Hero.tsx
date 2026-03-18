@@ -47,7 +47,7 @@ Hero() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero.jpeg"
+          src={`${import.meta.env.BASE_URL}images/hero.jpeg`}
           alt="After Taste"
           className="w-full h-full object-cover object-top"
         />

@@ -3,17 +3,18 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 
 // ADD MORE IMAGES HERE — just extend this array
+const BASE = import.meta.env.BASE_URL
 const images = [
-  { src: '/images/hero.jpeg',      label: 'פתיחת ערב' },
-  { src: '/images/step-1.jpeg',    label: 'קבלת אורחים' },
-  { src: '/images/step-2.jpeg',    label: 'כוסית פתיחה' },
-  { src: '/images/step-3.jpeg',    label: 'מנות פתיחה' },
-  { src: '/images/step-4.jpeg',    label: 'המטבח הפתוח' },
-  { src: '/images/step-5.jpeg',    label: 'עיקריות' },
-  { src: '/images/step-6.jpeg',    label: 'קינוח' },
-  { src: '/images/MEET-MENU.jpeg', label: 'תפריט בשרי' },
-  { src: '/images/FISH-MENU.jpeg', label: 'תפריט דגים' },
-  { src: '/images/MILK-MENU.jpeg', label: 'תפריט חלבי' },
+  { src: `${BASE}images/hero.jpeg`,      label: 'פתיחת ערב' },
+  { src: `${BASE}images/step-1.jpeg`,    label: 'קבלת אורחים' },
+  { src: `${BASE}images/step-2.jpeg`,    label: 'כוסית פתיחה' },
+  { src: `${BASE}images/step-3.jpeg`,    label: 'מנות פתיחה' },
+  { src: `${BASE}images/step-4.jpeg`,    label: 'המטבח הפתוח' },
+  { src: `${BASE}images/step-5.jpeg`,    label: 'עיקריות' },
+  { src: `${BASE}images/step-6.jpeg`,    label: 'קינוח' },
+  { src: `${BASE}images/MEET-MENU.jpeg`, label: 'תפריט בשרי' },
+  { src: `${BASE}images/FISH-MENU.jpeg`, label: 'תפריט דגים' },
+  { src: `${BASE}images/MILK-MENU.jpeg`, label: 'תפריט חלבי' },
 ]
 
 export default function Gallery() {
