@@ -11,7 +11,7 @@ const fadeUp: Variants = {
 }
 
 const stats = [
-  { value: '5+', label: 'שנות ניסיון' },
+  { value: '7+', label: 'שנות ניסיון' },
   { value: '200+', label: 'אירועים' },
   { value: '3', label: 'תפריטים' },
 ]
@@ -179,17 +179,26 @@ export default function About() {
         </motion.div>
 
         {/* Bio */}
-        <motion.p
-          className="text-zinc-400 text-base md:text-lg leading-relaxed mb-14 max-w-2xl mx-auto"
+        <motion.div
+          className="text-zinc-400 text-base md:text-lg leading-relaxed mb-14 max-w-2xl mx-auto space-y-5 text-center"
           variants={fadeUp}
           custom={4}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          שף בוגר עם ניסיון רב במטבח המקצועי, מתמחה ביצירת חוויות אירוח אינטימיות ובלתי נשכחות.
-          כל ערב מתוכנן ומבושל במיוחד — עם חומרי גלם טריים, תפריט מותאם אישית ואהבה אמיתית לאוכל.
-        </motion.p>
+          <p>
+            בן 25, עם למעלה מ־7 שנות ניסיון במטבחים מקצועיים — מסעדות שף, ביסטרואים, ברים וברי יין.
+            את הדרך התחלתי מתוך אהבה לאוכל שהגיעה מהבית — מקום שבו תמיד בישלו בתשוקה ותמיד היה ריח של אוכל כשנכנסים בדלת.
+          </p>
+          <p>
+            כבר מגיל 14 עבדתי בדוכנים ואירועים. בגיל 16 ניהלתי מטבח חוץ במחנה קיץ צופים — הוצאתי 3 ארוחות ביום לכ־450 איש.
+            בגיל 17 נכנסתי למסעדה הראשונה, ומשם המשכתי עד לתפקידי מפתח בסרוויסים, ניהול עמדות וניהול מטבח.
+          </p>
+          <p className="text-zinc-500 text-sm md:text-base italic">
+            אני מאמין שכאשר עובדים עם חומרי גלם טריים ויד מנוסה — התוצאה מדברת בעד עצמה.
+          </p>
+        </motion.div>
 
         {/* Stats */}
         <motion.div
