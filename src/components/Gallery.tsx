@@ -1,24 +1,22 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { categories, getAllImages, type GalleryImage } from '../data/galleryData'
 
-// ADD MORE IMAGES HERE — just extend this array
-const BASE = import.meta.env.BASE_URL
-const images = [
-  { src: `${BASE}images/hero.jpeg`,      label: 'פתיחת ערב' },
-  { src: `${BASE}images/step-1.jpeg`,    label: 'קבלת אורחים' },
-  { src: `${BASE}images/step-2.jpeg`,    label: 'כוסית פתיחה' },
-  { src: `${BASE}images/step-3.jpeg`,    label: 'מנות פתיחה' },
-  { src: `${BASE}images/step-4.jpeg`,    label: 'המטבח הפתוח' },
-  { src: `${BASE}images/step-5.jpeg`,    label: 'עיקריות' },
-  { src: `${BASE}images/step-6.jpeg`,    label: 'קינוח' },
-  { src: `${BASE}images/MEET-MENU.jpeg`, label: 'תפריט בשרי' },
-  { src: `${BASE}images/FISH-MENU.jpeg`, label: 'תפריט דגים' },
-  { src: `${BASE}images/MILK-MENU.jpeg`, label: 'תפריט חלבי' },
-]
+const ALL_TAB = { id: 'all', label: 'הכל' }
+const tabs = [ALL_TAB, ...categories.map(c => ({ id: c.id, label: c.label }))]
 
 export default function Gallery() {
+  const [activeTab, setActiveTab] = useState('all')
   const [active, setActive] = useState<number | null>(null)
+
+  const images: GalleryImage[] =
+    activeTab === 'all'
+      ? getAllImages()
+      : (categories.find(c => c.id === activeTab)?.images ?? [])
+
+  // Reset lightbox when tab changes
+  useEffect(() => { setActive(null) }, [activeTab])
 
   useEffect(() => {
     if (active === null) return
@@ -29,7 +27,7 @@ export default function Gallery() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [active])
+  }, [active, images.length])
 
   useEffect(() => {
     document.body.style.overflow = active !== null ? 'hidden' : ''
@@ -48,7 +46,7 @@ export default function Gallery() {
 
         {/* Header */}
         <motion.div
-          className="flex items-end justify-between mb-12"
+          className="flex items-end justify-between mb-8"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -61,36 +59,64 @@ export default function Gallery() {
             </div>
             <h2 className="font-serif text-4xl md:text-5xl text-zinc-100">רגעים מהמטבח</h2>
           </div>
-          <span className="font-serif text-7xl md:text-8xl text-zinc-800/35 leading-none select-none hidden md:block">
-            {String(images.length).padStart(2, '0')}
-          </span>
         </motion.div>
 
-        {/* Creative Mosaic */}
+        {/* Filter tabs */}
         <motion.div
-          id="gallery-mosaic"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          className="flex gap-6 mb-10 border-b border-zinc-800"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.5 }}
         >
-          {images.map((img, i) => (
-            <div
-              key={i}
-              className="gallery-cell"
-              data-idx={String(i)}
-              onClick={() => setActive(i)}
+          {tabs.map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`relative pb-3 text-sm tracking-[0.15em] transition-colors duration-200 ${
+                activeTab === tab.id
+                  ? 'text-zinc-100'
+                  : 'text-zinc-500 hover:text-zinc-300'
+              }`}
             >
-              <img src={img.src} alt={img.label} draggable={false} />
-              <div className="overlay" />
-              <div className="label-wrap">
-                <span className="line" />
-                <span className="label-text">{img.label}</span>
-              </div>
-              <div className="cell-num">{String(i + 1).padStart(2, '0')}</div>
-            </div>
+              {tab.label}
+              {activeTab === tab.id && (
+                <motion.span
+                  layoutId="tab-underline"
+                  className="absolute bottom-0 left-0 right-0 h-px bg-brand-orange"
+                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                />
+              )}
+            </button>
           ))}
         </motion.div>
+
+        {/* Grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            id="gallery-mosaic"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.35 }}
+          >
+            {images.map((img, i) => (
+              <div
+                key={`${activeTab}-${i}`}
+                className={`gallery-cell ${i === 0 ? 'gallery-cell--featured' : ''}`}
+                onClick={() => setActive(i)}
+              >
+                <img src={img.src} alt={img.label} draggable={false} />
+                <div className="overlay" />
+                <div className="label-wrap">
+                  <span className="line" />
+                  <span className="label-text">{img.label}</span>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
 
         <style>{`
           /* ─── Shared base ─── */
@@ -115,6 +141,16 @@ export default function Gallery() {
             pointer-events: none;
           }
           .gallery-cell:hover img { transform: scale(1.08); }
+
+          /* Featured cell — full image, no crop */
+          .gallery-cell--featured {
+            background: #111;
+          }
+          .gallery-cell--featured img {
+            object-fit: cover;
+            object-position: center;
+          }
+          .gallery-cell--featured:hover img { transform: scale(1.04); }
 
           .gallery-cell .overlay {
             position: absolute; inset: 0;
@@ -147,132 +183,76 @@ export default function Gallery() {
           }
           .gallery-cell:hover .cell-num { color: rgba(255,255,255,0.1); }
 
-          /* ─── MOBILE layout (< 768px) — creative 2-col with overlaps ─── */
+          /* ─── MOBILE layout (< 768px) ─── */
           @media (max-width: 767px) {
             #gallery-mosaic {
               grid-template-columns: repeat(2, 1fr);
-              grid-auto-rows: 160px;
-              gap: 6px;
+              grid-auto-rows: 155px;
+              gap: 4px;
+              grid-auto-flow: dense;
+            }
+            /* Featured: full width, tall */
+            .gallery-cell--featured {
+              grid-column: 1 / 3;
+              grid-row: span 2;
+            }
+            /* Varied sizes — repeating pattern every 5 cells after featured */
+            .gallery-cell:nth-child(4n+2) { grid-row: span 2; }
+            .gallery-cell:nth-child(4n+4) { grid-column: span 2; }
+
+            /* Subtle tilts + overlaps */
+            .gallery-cell:nth-child(3)  { transform: rotate(1.2deg) translateY(-8px);  z-index: 2; box-shadow: -4px 8px 20px rgba(0,0,0,0.6); }
+            .gallery-cell:nth-child(5)  { transform: rotate(-1deg)  translateY(-6px);  z-index: 2; box-shadow:  4px 6px 18px rgba(0,0,0,0.5); }
+            .gallery-cell:nth-child(7)  { transform: rotate(0.8deg) translateY(-10px); z-index: 3; box-shadow: -3px 8px 22px rgba(0,0,0,0.65); }
+            .gallery-cell:nth-child(9)  { transform: rotate(-1.3deg) translateY(-7px); z-index: 2; box-shadow:  3px 5px 16px rgba(0,0,0,0.4); }
+            .gallery-cell:nth-child(11) { transform: rotate(1deg)   translateY(-9px);  z-index: 2; box-shadow: -4px 7px 20px rgba(0,0,0,0.55); }
+
+            /* Photo-border accent */
+            .gallery-cell:nth-child(3),
+            .gallery-cell:nth-child(7) {
+              border: 2px solid rgba(255,255,255,0.06);
             }
 
-            /* Grid positions */
-            .gallery-cell[data-idx="0"] { grid-column: 1 / 3; grid-row: 1 / 3; }
-            .gallery-cell[data-idx="1"] { grid-column: 1 / 2; grid-row: 3 / 4; }
-            .gallery-cell[data-idx="2"] { grid-column: 2 / 3; grid-row: 3 / 4; }
-            .gallery-cell[data-idx="3"] { grid-column: 1 / 3; grid-row: 4 / 5; }
-            .gallery-cell[data-idx="4"] { grid-column: 1 / 2; grid-row: 5 / 6; }
-            .gallery-cell[data-idx="5"] { grid-column: 2 / 3; grid-row: 5 / 7; }
-            .gallery-cell[data-idx="6"] { grid-column: 1 / 2; grid-row: 6 / 7; }
-            .gallery-cell[data-idx="7"] { grid-column: 1 / 3; grid-row: 7 / 8; }
-            .gallery-cell[data-idx="8"] { grid-column: 1 / 2; grid-row: 8 / 9; }
-            .gallery-cell[data-idx="9"] { grid-column: 2 / 3; grid-row: 8 / 9; }
-
-            /* Overlaps + rotations */
-            .gallery-cell[data-idx="1"] {
-              transform: rotate(1.5deg) translateY(-14px);
-              z-index: 3;
-              box-shadow: -4px 8px 22px rgba(0,0,0,0.7);
-            }
-            .gallery-cell[data-idx="3"] {
-              transform: rotate(-0.7deg) translateY(-12px);
-              z-index: 2;
-              box-shadow: 0 -3px 18px rgba(0,0,0,0.5);
-            }
-            .gallery-cell[data-idx="4"] {
-              transform: rotate(1.8deg) translateY(-16px);
-              z-index: 3;
-              box-shadow: 5px 8px 24px rgba(0,0,0,0.65);
-            }
-            .gallery-cell[data-idx="6"] {
-              transform: rotate(-1.1deg) translateY(-10px);
-              z-index: 2;
-              box-shadow: -3px 6px 18px rgba(0,0,0,0.5);
-            }
-            .gallery-cell[data-idx="7"] {
-              transform: rotate(-0.6deg) translateY(-18px);
-              z-index: 3;
-              box-shadow: 0 -3px 22px rgba(0,0,0,0.55);
-            }
-            .gallery-cell[data-idx="9"] {
-              transform: rotate(1.3deg);
-              z-index: 1;
-              box-shadow: -3px 5px 16px rgba(0,0,0,0.4);
-            }
-
-            /* Photo-frame border on a few */
-            .gallery-cell[data-idx="1"],
-            .gallery-cell[data-idx="4"],
-            .gallery-cell[data-idx="7"] {
-              border: 2px solid rgba(255,255,255,0.07);
-            }
-
-            /* Tap: pop forward, unrotate */
             .gallery-cell:active {
               transform: scale(1.03) rotate(0deg) translateY(0) !important;
               z-index: 20 !important;
             }
           }
 
-          /* ─── DESKTOP layout (≥ 768px) — 4-col creative mosaic ─── */
+          /* ─── DESKTOP layout (≥ 768px) ─── */
           @media (min-width: 768px) {
             #gallery-mosaic {
               grid-template-columns: repeat(4, 1fr);
-              grid-auto-rows: 230px;
-              gap: 8px;
+              grid-auto-rows: 220px;
+              gap: 6px;
+              grid-auto-flow: dense;
             }
+            /* Featured: 2×2 */
+            .gallery-cell--featured {
+              grid-column: span 2;
+              grid-row: span 2;
+            }
+            /* Varied sizes — pattern repeating every 6 non-featured cells */
+            .gallery-cell:nth-child(6n+2) { grid-row: span 2; }
+            .gallery-cell:nth-child(6n+4) { grid-column: span 2; }
+            .gallery-cell:nth-child(6n+6) { grid-row: span 2; }
 
-            /* Grid positions */
-            .gallery-cell[data-idx="0"] { grid-column: 1 / 3; grid-row: 1 / 3; }
-            .gallery-cell[data-idx="1"] { grid-column: 3 / 4; grid-row: 1 / 2; }
-            .gallery-cell[data-idx="2"] { grid-column: 4 / 5; grid-row: 1 / 2; }
-            .gallery-cell[data-idx="3"] { grid-column: 3 / 5; grid-row: 2 / 3; }
-            .gallery-cell[data-idx="4"] { grid-column: 1 / 2; grid-row: 3 / 4; }
-            .gallery-cell[data-idx="5"] { grid-column: 2 / 4; grid-row: 3 / 4; }
-            .gallery-cell[data-idx="6"] { grid-column: 4 / 5; grid-row: 3 / 4; }
-            .gallery-cell[data-idx="7"] { grid-column: 1 / 3; grid-row: 4 / 5; }
-            .gallery-cell[data-idx="8"] { grid-column: 3 / 4; grid-row: 4 / 5; }
-            .gallery-cell[data-idx="9"] { grid-column: 4 / 5; grid-row: 4 / 5; }
+            /* Subtle tilts + overlaps for a scattered-photo feel */
+            .gallery-cell:nth-child(2)  { transform: rotate(1.6deg)  translateY(-18px); z-index: 3; box-shadow: -7px 12px 36px rgba(0,0,0,0.7); }
+            .gallery-cell:nth-child(3)  { transform: rotate(-0.9deg) translateY(-12px); z-index: 2; box-shadow:  5px 8px 28px rgba(0,0,0,0.5); }
+            .gallery-cell:nth-child(5)  { transform: rotate(2deg)    translateY(-24px); z-index: 4; box-shadow:  8px 10px 32px rgba(0,0,0,0.65); }
+            .gallery-cell:nth-child(7)  { transform: rotate(-1.2deg) translateY(-14px); z-index: 2; box-shadow: -5px 7px 26px rgba(0,0,0,0.5); }
+            .gallery-cell:nth-child(9)  { transform: rotate(1.4deg)  translateY(-20px); z-index: 3; box-shadow:  6px 9px 30px rgba(0,0,0,0.6); }
+            .gallery-cell:nth-child(11) { transform: rotate(-0.7deg) translateY(-10px); z-index: 2; box-shadow: -4px 6px 22px rgba(0,0,0,0.45); }
+            .gallery-cell:nth-child(13) { transform: rotate(1.8deg)  translateY(-16px); z-index: 3; box-shadow:  7px 11px 34px rgba(0,0,0,0.65); }
 
-            /* Overlaps + rotations */
-            .gallery-cell[data-idx="1"] {
-              transform: rotate(1.8deg) translateY(-22px);
-              z-index: 3;
-              box-shadow: -8px 12px 40px rgba(0,0,0,0.7);
-            }
-            .gallery-cell[data-idx="3"] {
-              transform: rotate(-0.8deg) translateY(-18px);
-              z-index: 2;
-              box-shadow: 0 -6px 30px rgba(0,0,0,0.5);
-            }
-            .gallery-cell[data-idx="4"] {
-              transform: rotate(2.2deg) translateY(-30px);
-              z-index: 4;
-              box-shadow: 8px 10px 36px rgba(0,0,0,0.65);
-            }
-            .gallery-cell[data-idx="6"] {
-              transform: rotate(-1.5deg) translateY(-14px);
-              z-index: 2;
-              box-shadow: -6px 8px 28px rgba(0,0,0,0.5);
-            }
-            .gallery-cell[data-idx="7"] {
-              transform: rotate(-0.6deg) translateY(-24px);
-              z-index: 3;
-              box-shadow: 0 -4px 32px rgba(0,0,0,0.55);
-            }
-            .gallery-cell[data-idx="9"] {
-              transform: rotate(1.4deg);
-              z-index: 1;
-              box-shadow: -5px 6px 24px rgba(0,0,0,0.4);
-            }
-
-            /* Photo-frame border on a few */
-            .gallery-cell[data-idx="1"],
-            .gallery-cell[data-idx="4"],
-            .gallery-cell[data-idx="7"] {
+            /* Photo-border accent on select cells */
+            .gallery-cell:nth-child(2),
+            .gallery-cell:nth-child(5),
+            .gallery-cell:nth-child(9) {
               border: 2px solid rgba(255,255,255,0.07);
             }
 
-            /* Hover: pop forward, unrotate */
             .gallery-cell:hover {
               transform: scale(1.04) rotate(0deg) translateY(0) !important;
               z-index: 20 !important;
@@ -351,7 +331,7 @@ export default function Gallery() {
                 </div>
 
                 {/* Dot strip */}
-                <div className="flex gap-1.5 mt-5">
+                <div className="flex gap-1.5 mt-5 flex-wrap justify-center">
                   {images.map((_, i) => (
                     <button key={i} onClick={() => setActive(i)}
                       className={`rounded-full transition-all duration-300 ${i === active ? 'w-6 h-1.5 bg-brand-orange' : 'w-1.5 h-1.5 bg-zinc-700 hover:bg-zinc-500'}`}

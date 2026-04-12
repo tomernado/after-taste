@@ -12,7 +12,7 @@ const LOOP_SPACER_W = 72   // extra-wide gap at loop boundary
 
 const steps = [
   {
-    img: `${import.meta.env.BASE_URL}images/step-6.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/fish/IMG_4758.PNG`,
     title: 'קבלת פנים שמכניסה לאווירה',
     bullets: [
       'פתיחה רגועה ונעימה שמגדירה את הטון לערב',
@@ -20,7 +20,7 @@ const steps = [
     ],
   },
   {
-    img: `${import.meta.env.BASE_URL}images/step-1.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/meat/IMG_4762.PNG`,
     title: 'חומרי גלם ללא פשרות',
     bullets: [
       'שימוש בחומרי גלם טריים ועונתיים בלבד',
@@ -28,7 +28,7 @@ const steps = [
     ],
   },
   {
-    img: `${import.meta.env.BASE_URL}images/step-3.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/milk/IMG_4756.PNG`,
     title: 'תפריט שנבנה סביבכם',
     bullets: [
       'התאמה אישית לפי טעם, סגנון ואופי האירוח',
@@ -36,7 +36,7 @@ const steps = [
     ],
   },
   {
-    img: `${import.meta.env.BASE_URL}images/step-2.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/fish/IMG_4766.PNG`,
     title: 'עבודה מדויקת בחלל שלכם',
     bullets: [
       'התנהלות שקטה, נקייה ולא מורגשת',
@@ -44,7 +44,7 @@ const steps = [
     ],
   },
   {
-    img: `${import.meta.env.BASE_URL}images/step-4.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/meat/IMG_4809.PNG`,
     title: 'זרימה טבעית של הערב',
     bullets: [
       'תזמון נכון של המנות והמעברים ביניהן',
@@ -52,7 +52,7 @@ const steps = [
     ],
   },
   {
-    img: `${import.meta.env.BASE_URL}images/step-5.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/milk/IMG_4788.PNG`,
     title: 'תשומת לב לפרטים הקטנים',
     bullets: [
       'חשיבה על כל אלמנט — מהצלחת ועד ההגשה',
