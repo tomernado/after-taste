@@ -44,16 +44,20 @@ Hero() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background Image */}
+      {/* Background Video */}
       <div className="absolute inset-0">
-        <img
-          src={`${import.meta.env.BASE_URL}images/hero.jpeg`}
-          alt="After Taste"
-          className="w-full h-full object-cover object-top"
+        <video
+          src={`${import.meta.env.BASE_URL}images/IMG_5378.mp4`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover object-center"
         />
         {/* Multi-layer overlay for luxury depth */}
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/65 to-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/70 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40" />
       </div>
 
       {/* Rising Embers */}

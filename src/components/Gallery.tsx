@@ -1,10 +1,50 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { categories, getAllImages, type GalleryImage } from '../data/galleryData'
 
 const ALL_TAB = { id: 'all', label: 'הכל' }
 const tabs = [ALL_TAB, ...categories.map(c => ({ id: c.id, label: c.label }))]
+
+function MediaCell({ item, featured }: { item: GalleryImage; featured?: boolean }) {
+  if (item.type === 'video') {
+    return (
+      <video
+        src={item.src}
+        muted
+        loop
+        playsInline
+        autoPlay
+        className="w-full h-full object-cover"
+        style={{ pointerEvents: 'none', display: 'block', ...(featured ? { objectFit: 'cover' } : {}) }}
+      />
+    )
+  }
+  return <img src={item.src} alt={item.label} draggable={false} />
+}
+
+function LightboxMedia({ item }: { item: GalleryImage }) {
+  if (item.type === 'video') {
+    return (
+      <video
+        src={item.src}
+        controls
+        autoPlay
+        playsInline
+        className="w-full object-contain"
+        style={{ maxHeight: '75vh' }}
+      />
+    )
+  }
+  return (
+    <img
+      src={item.src}
+      alt={item.label}
+      className="w-full object-contain"
+      style={{ maxHeight: '75vh' }}
+    />
+  )
+}
 
 export default function Gallery() {
   const [activeTab, setActiveTab] = useState('all')
@@ -15,7 +55,6 @@ export default function Gallery() {
       ? getAllImages()
       : (categories.find(c => c.id === activeTab)?.images ?? [])
 
-  // Reset lightbox when tab changes
   useEffect(() => { setActive(null) }, [activeTab])
 
   useEffect(() => {
@@ -107,8 +146,13 @@ export default function Gallery() {
                 className={`gallery-cell ${i === 0 ? 'gallery-cell--featured' : ''}`}
                 onClick={() => setActive(i)}
               >
-                <img src={img.src} alt={img.label} draggable={false} />
+                <MediaCell item={img} featured={i === 0} />
                 <div className="overlay" />
+                {img.type === 'video' && (
+                  <div className="video-play-badge">
+                    <Play size={14} fill="currentColor" />
+                  </div>
+                )}
                 <div className="label-wrap">
                   <span className="line" />
                   <span className="label-text">{img.label}</span>
@@ -133,24 +177,28 @@ export default function Gallery() {
             transition: transform 0.45s cubic-bezier(0.22,1,0.36,1),
                         box-shadow 0.45s ease;
           }
-          .gallery-cell img {
+          .gallery-cell img,
+          .gallery-cell video {
             width: 100%; height: 100%;
             object-fit: cover; object-position: center;
             display: block;
             transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
             pointer-events: none;
           }
-          .gallery-cell:hover img { transform: scale(1.08); }
+          .gallery-cell:hover img,
+          .gallery-cell:hover video { transform: scale(1.08); }
 
-          /* Featured cell — full image, no crop */
+          /* Featured cell */
           .gallery-cell--featured {
             background: #111;
           }
-          .gallery-cell--featured img {
+          .gallery-cell--featured img,
+          .gallery-cell--featured video {
             object-fit: cover;
             object-position: center;
           }
-          .gallery-cell--featured:hover img { transform: scale(1.04); }
+          .gallery-cell--featured:hover img,
+          .gallery-cell--featured:hover video { transform: scale(1.04); }
 
           .gallery-cell .overlay {
             position: absolute; inset: 0;
@@ -158,6 +206,18 @@ export default function Gallery() {
             transition: opacity 0.4s ease;
           }
           .gallery-cell:hover .overlay { opacity: 0.75; }
+
+          /* Video play badge */
+          .video-play-badge {
+            position: absolute; top: 10px; left: 10px;
+            width: 28px; height: 28px;
+            background: rgba(200,75,17,0.85);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+          }
 
           .gallery-cell .label-wrap {
             position: absolute; bottom: 0; left: 0; right: 0;
@@ -173,16 +233,6 @@ export default function Gallery() {
             font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
           }
 
-          .gallery-cell .cell-num {
-            position: absolute; top: 10px; right: 12px;
-            font-family: 'Playfair Display', serif;
-            font-size: 38px; line-height: 1;
-            color: rgba(255,255,255,0.05);
-            pointer-events: none; user-select: none;
-            transition: color 0.4s ease;
-          }
-          .gallery-cell:hover .cell-num { color: rgba(255,255,255,0.1); }
-
           /* ─── MOBILE layout (< 768px) ─── */
           @media (max-width: 767px) {
             #gallery-mosaic {
@@ -191,23 +241,19 @@ export default function Gallery() {
               gap: 4px;
               grid-auto-flow: dense;
             }
-            /* Featured: full width, tall */
             .gallery-cell--featured {
               grid-column: 1 / 3;
               grid-row: span 2;
             }
-            /* Varied sizes — repeating pattern every 5 cells after featured */
             .gallery-cell:nth-child(4n+2) { grid-row: span 2; }
             .gallery-cell:nth-child(4n+4) { grid-column: span 2; }
 
-            /* Subtle tilts + overlaps */
             .gallery-cell:nth-child(3)  { transform: rotate(1.2deg) translateY(-8px);  z-index: 2; box-shadow: -4px 8px 20px rgba(0,0,0,0.6); }
             .gallery-cell:nth-child(5)  { transform: rotate(-1deg)  translateY(-6px);  z-index: 2; box-shadow:  4px 6px 18px rgba(0,0,0,0.5); }
             .gallery-cell:nth-child(7)  { transform: rotate(0.8deg) translateY(-10px); z-index: 3; box-shadow: -3px 8px 22px rgba(0,0,0,0.65); }
             .gallery-cell:nth-child(9)  { transform: rotate(-1.3deg) translateY(-7px); z-index: 2; box-shadow:  3px 5px 16px rgba(0,0,0,0.4); }
             .gallery-cell:nth-child(11) { transform: rotate(1deg)   translateY(-9px);  z-index: 2; box-shadow: -4px 7px 20px rgba(0,0,0,0.55); }
 
-            /* Photo-border accent */
             .gallery-cell:nth-child(3),
             .gallery-cell:nth-child(7) {
               border: 2px solid rgba(255,255,255,0.06);
@@ -227,17 +273,14 @@ export default function Gallery() {
               gap: 6px;
               grid-auto-flow: dense;
             }
-            /* Featured: 2×2 */
             .gallery-cell--featured {
               grid-column: span 2;
               grid-row: span 2;
             }
-            /* Varied sizes — pattern repeating every 6 non-featured cells */
             .gallery-cell:nth-child(6n+2) { grid-row: span 2; }
             .gallery-cell:nth-child(6n+4) { grid-column: span 2; }
             .gallery-cell:nth-child(6n+6) { grid-row: span 2; }
 
-            /* Subtle tilts + overlaps for a scattered-photo feel */
             .gallery-cell:nth-child(2)  { transform: rotate(1.6deg)  translateY(-18px); z-index: 3; box-shadow: -7px 12px 36px rgba(0,0,0,0.7); }
             .gallery-cell:nth-child(3)  { transform: rotate(-0.9deg) translateY(-12px); z-index: 2; box-shadow:  5px 8px 28px rgba(0,0,0,0.5); }
             .gallery-cell:nth-child(5)  { transform: rotate(2deg)    translateY(-24px); z-index: 4; box-shadow:  8px 10px 32px rgba(0,0,0,0.65); }
@@ -246,7 +289,6 @@ export default function Gallery() {
             .gallery-cell:nth-child(11) { transform: rotate(-0.7deg) translateY(-10px); z-index: 2; box-shadow: -4px 6px 22px rgba(0,0,0,0.45); }
             .gallery-cell:nth-child(13) { transform: rotate(1.8deg)  translateY(-16px); z-index: 3; box-shadow:  7px 11px 34px rgba(0,0,0,0.65); }
 
-            /* Photo-border accent on select cells */
             .gallery-cell:nth-child(2),
             .gallery-cell:nth-child(5),
             .gallery-cell:nth-child(9) {
@@ -296,14 +338,9 @@ export default function Gallery() {
                   ><X size={14} /></button>
                 </div>
 
-                {/* Image */}
+                {/* Media */}
                 <div className="w-full relative" style={{ maxHeight: '75vh' }}>
-                  <img
-                    src={images[active].src}
-                    alt={images[active].label}
-                    className="w-full object-contain"
-                    style={{ maxHeight: '75vh' }}
-                  />
+                  <LightboxMedia item={images[active]} />
                   {active > 0 && (
                     <button
                       onClick={() => setActive(a => a !== null ? a - 1 : a)}

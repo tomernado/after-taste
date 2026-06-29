@@ -11,7 +11,7 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Heebo"', 'system-ui', 'sans-serif'],
         sans:  ['"Heebo"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {

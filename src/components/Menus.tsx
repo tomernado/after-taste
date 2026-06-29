@@ -11,9 +11,9 @@ interface Props {
 const categoryKeys: CategoryKey[] = ['meat', 'fish', 'dairy']
 
 const cardImages: Record<CategoryKey, string> = {
-  meat:  `${import.meta.env.BASE_URL}images/MEET-MENU.jpeg`,
-  fish:  `${import.meta.env.BASE_URL}images/FISH-MENU.jpeg`,
-  dairy: `${import.meta.env.BASE_URL}images/MILK-MENU.jpeg`,
+  meat:  `${import.meta.env.BASE_URL}images/meat/IMG_5429.JPG.jpeg`,
+  fish:  `${import.meta.env.BASE_URL}images/fish/IMG_5162.JPG.jpeg`,
+  dairy: `${import.meta.env.BASE_URL}images/milk/IMG_4788.PNG`,
 }
 
 const cardCfg: Record<CategoryKey, {
@@ -87,6 +87,9 @@ export default function Menus({ onPresetBooking }: Props) {
           <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-4">התפריטים שלנו</h2>
           <p className="text-zinc-400 text-lg max-w-xl leading-relaxed">
             שלוש קטגוריות, כל אחת עולם בפני עצמו — בחרו את הסגנון שמדבר אליכם
+          </p>
+          <p className="text-zinc-400 text-lg max-w-xl leading-relaxed mt-3">
+            <strong className="text-zinc-200">התפריטים הם רק דוגמא.</strong><br />כל לקוח מקבל תפריט מותאם אישית, עונתי ורלוונטי לאירוע שלו
           </p>
         </motion.div>
 
