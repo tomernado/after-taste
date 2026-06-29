@@ -26,11 +26,11 @@ export default function Hero() {
     v.muted = true
     v.setAttribute('muted', '')
     v.setAttribute('playsinline', '')
-    const tryPlay = () => v.play().catch(() => {})
+    v.setAttribute('autoplay', '')
+    const tryPlay = () => { v.muted = true; v.play().catch(() => {}) }
     tryPlay()
-    // retry once after short delay for iOS Safari
-    const t = setTimeout(tryPlay, 500)
-    return () => clearTimeout(t)
+    v.addEventListener('canplay', tryPlay, { once: true })
+    v.addEventListener('loadeddata', tryPlay, { once: true })
   }, [])
 
   const embers: Ember[] = useMemo(() => {
@@ -67,6 +67,7 @@ export default function Hero() {
           muted
           loop
           playsInline
+          preload="auto"
           className="w-full h-full object-cover object-center"
         />
         {/* Multi-layer overlay for luxury depth */}
