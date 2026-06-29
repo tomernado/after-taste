@@ -14,13 +14,13 @@ function MediaCell({ item, featured }: { item: GalleryImage; featured?: boolean 
         muted
         loop
         playsInline
-        autoPlay
+        preload="none"
         className="w-full h-full object-cover"
         style={{ pointerEvents: 'none', display: 'block', ...(featured ? { objectFit: 'cover' } : {}) }}
       />
     )
   }
-  return <img src={item.src} alt={item.label} draggable={false} />
+  return <img src={item.src} alt={item.label} draggable={false} loading="lazy" />
 }
 
 function LightboxMedia({ item }: { item: GalleryImage }) {
