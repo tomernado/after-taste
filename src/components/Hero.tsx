@@ -79,7 +79,7 @@ export default function Hero() {
       <div className="absolute inset-0">
         {/* Static fallback image — always visible, hidden once video plays */}
         <img
-          src={`${import.meta.env.BASE_URL}images/hero.jpeg`}
+          src={`${import.meta.env.BASE_URL}images/meat/IMG_5097.JPG.jpeg`}
           alt=""
           className="absolute inset-0 w-full h-full object-cover object-center"
           style={{ opacity: videoPlaying ? 0 : 1, transition: 'opacity 0.8s ease' }}
