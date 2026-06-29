@@ -141,9 +141,9 @@ export default function About() {
           {/* ── Text column ── */}
           <div dir="rtl" className="lg:pt-2">
 
-            {/* Name heading — mobile only (desktop has it on the image) */}
+            {/* Name heading — hidden on mobile (shown on image), hidden on desktop too */}
             <motion.div
-              className="mb-8 lg:hidden"
+              className="mb-8 hidden"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
