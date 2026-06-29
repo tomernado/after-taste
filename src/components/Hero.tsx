@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 
@@ -17,8 +17,16 @@ interface Ember {
   rotateDeg: number
 }
 
-export default function
-Hero() {
+export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = true
+    v.play().catch(() => {})
+  }, [])
+
   const embers: Ember[] = useMemo(() => {
     return Array.from({ length: 22 }, (_, i) => {
       const base = 1.5 + Math.random() * 1.5
@@ -47,6 +55,7 @@ Hero() {
       {/* Background Video */}
       <div className="absolute inset-0">
         <video
+          ref={videoRef}
           src={`${import.meta.env.BASE_URL}images/IMG_5378.mp4`}
           autoPlay
           muted
