@@ -1,4 +1,4 @@
-import { useMemo, useRef, useEffect } from 'react'
+import { useMemo, useRef, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 
@@ -19,6 +19,7 @@ interface Ember {
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [videoPlaying, setVideoPlaying] = useState(false)
 
   useEffect(() => {
     const v = videoRef.current
@@ -27,10 +28,26 @@ export default function Hero() {
     v.setAttribute('muted', '')
     v.setAttribute('playsinline', '')
     v.setAttribute('autoplay', '')
-    const tryPlay = () => { v.muted = true; v.play().catch(() => {}) }
+
+    const tryPlay = () => {
+      v.muted = true
+      v.play().then(() => setVideoPlaying(true)).catch(() => {})
+    }
+
     tryPlay()
     v.addEventListener('canplay', tryPlay, { once: true })
     v.addEventListener('loadeddata', tryPlay, { once: true })
+
+    // On any user interaction, try again (for Low Power Mode)
+    const onInteract = () => {
+      if (!videoPlaying) tryPlay()
+    }
+    document.addEventListener('touchstart', onInteract, { once: true, passive: true })
+    document.addEventListener('click', onInteract, { once: true })
+    return () => {
+      document.removeEventListener('touchstart', onInteract)
+      document.removeEventListener('click', onInteract)
+    }
   }, [])
 
   const embers: Ember[] = useMemo(() => {
@@ -60,6 +77,13 @@ export default function Hero() {
     >
       {/* Background Video */}
       <div className="absolute inset-0">
+        {/* Static fallback image — always visible, hidden once video plays */}
+        <img
+          src={`${import.meta.env.BASE_URL}images/hero.jpeg`}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{ opacity: videoPlaying ? 0 : 1, transition: 'opacity 0.8s ease' }}
+        />
         <video
           ref={videoRef}
           src={`${import.meta.env.BASE_URL}images/IMG_5378.mp4`}
@@ -68,7 +92,8 @@ export default function Hero() {
           loop
           playsInline
           preload="auto"
-          className="w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{ opacity: videoPlaying ? 1 : 0, transition: 'opacity 0.8s ease' }}
         />
         {/* Multi-layer overlay for luxury depth */}
         <div className="absolute inset-0 bg-black/40" />
