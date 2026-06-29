@@ -24,7 +24,13 @@ export default function Hero() {
     const v = videoRef.current
     if (!v) return
     v.muted = true
-    v.play().catch(() => {})
+    v.setAttribute('muted', '')
+    v.setAttribute('playsinline', '')
+    const tryPlay = () => v.play().catch(() => {})
+    tryPlay()
+    // retry once after short delay for iOS Safari
+    const t = setTimeout(tryPlay, 500)
+    return () => clearTimeout(t)
   }, [])
 
   const embers: Ember[] = useMemo(() => {
@@ -129,10 +135,10 @@ export default function Hero() {
         </motion.div>
 
         {/* Main Title — knife-slice reveal */}
-        <div className="overflow-hidden mb-4">
+        <div className="overflow-visible mb-4">
           <motion.h1
-            initial={{ clipPath: 'inset(0 100% 0 0)' }}
-            animate={{ clipPath: 'inset(0 0% 0 0)' }}
+            initial={{ clipPath: 'inset(0 100% 0 -2%)' }}
+            animate={{ clipPath: 'inset(0 -2% 0 -2%)' }}
             transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
             className="font-serif text-6xl md:text-8xl lg:text-9xl font-bold text-zinc-50 leading-none tracking-tight"
             style={{ textShadow: '0 0 60px rgba(200,75,17,0.2)' }}
