@@ -352,8 +352,8 @@ export default function Gallery() {
               transition={{ duration: 0.35 }}
             >
               <div className="pointer-events-auto w-full max-w-4xl flex flex-col items-center">
-                {/* Top bar */}
-                <div className="w-full flex items-center justify-between mb-4 px-1">
+                {/* Top bar — desktop only */}
+                <div className="w-full hidden md:flex items-center justify-between mb-4 px-1">
                   <span className="font-serif text-zinc-600 text-sm tracking-widest">
                     — {String(active + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')} —
                   </span>
@@ -381,12 +381,16 @@ export default function Gallery() {
                   )}
                 </div>
 
-                {/* Mobile nav */}
-                <div className="flex gap-4 mt-5 md:hidden">
+                {/* Mobile nav + close button */}
+                <div className="flex gap-4 mt-5 md:hidden items-center">
                   <button disabled={active === 0}
                     onClick={() => setActive(a => a !== null ? a - 1 : a)}
                     className="w-10 h-10 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 disabled:opacity-30"
                   ><ChevronRight size={18} /></button>
+                  <button
+                    onClick={() => setActive(null)}
+                    className="w-12 h-12 rounded-full border border-zinc-600 bg-zinc-800 flex items-center justify-center text-zinc-200"
+                  ><X size={18} /></button>
                   <button disabled={active === images.length - 1}
                     onClick={() => setActive(a => a !== null ? a + 1 : a)}
                     className="w-10 h-10 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 disabled:opacity-30"
