@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { categories, getAllImages, type GalleryImage } from '../data/galleryData'
@@ -6,19 +6,44 @@ import { categories, getAllImages, type GalleryImage } from '../data/galleryData
 const ALL_TAB = { id: 'all', label: 'הכל' }
 const tabs = [ALL_TAB, ...categories.map(c => ({ id: c.id, label: c.label }))]
 
+function VideoCell({ src, featured }: { src: string; featured?: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          v.muted = true
+          v.play().catch(() => {})
+        } else {
+          v.pause()
+        }
+      },
+      { threshold: 0.3 }
+    )
+    obs.observe(v)
+    return () => obs.disconnect()
+  }, [src])
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      className="w-full h-full object-cover"
+      style={{ pointerEvents: 'none', display: 'block', ...(featured ? { objectFit: 'cover' } : {}) }}
+    />
+  )
+}
+
 function MediaCell({ item, featured }: { item: GalleryImage; featured?: boolean }) {
   if (item.type === 'video') {
-    return (
-      <video
-        src={item.src}
-        muted
-        loop
-        playsInline
-        preload="none"
-        className="w-full h-full object-cover"
-        style={{ pointerEvents: 'none', display: 'block', ...(featured ? { objectFit: 'cover' } : {}) }}
-      />
-    )
+    return <VideoCell src={item.src} featured={featured} />
   }
   return <img src={item.src} alt={item.label} draggable={false} loading="lazy" />
 }
@@ -310,12 +335,13 @@ export default function Gallery() {
           <>
             <motion.div
               key="lb-bg"
-              className="fixed inset-0 z-50 bg-black/98 backdrop-blur-sm"
+              className="fixed inset-0 z-50 bg-black/98 backdrop-blur-sm cursor-pointer"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={() => setActive(null)}
+              onPointerDown={() => setActive(null)}
             />
             <motion.div
               key="lb-panel"
