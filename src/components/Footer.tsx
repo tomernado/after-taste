@@ -39,7 +39,7 @@ export default function Footer() {
             <span className="hidden sm:block w-px h-6 bg-zinc-800" />
 
             <motion.a
-              href="https://www.instagram.com/benlib_99/"
+              href="https://www.instagram.com/aftertaste_byben?igsh=MXhnNTJpaWFxNW93NQ=="
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}

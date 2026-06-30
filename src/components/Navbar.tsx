@@ -87,7 +87,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <motion.a
-              href="https://www.instagram.com/benlib_99/"
+              href="https://www.instagram.com/aftertaste_byben?igsh=MXhnNTJpaWFxNW93NQ=="
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.08 }}
@@ -140,7 +140,7 @@ export default function Navbar() {
           <span className="w-px h-3.5 bg-zinc-700/60 shrink-0" />
 
           <motion.a
-            href="https://www.instagram.com/benlib_99/"
+            href="https://www.instagram.com/aftertaste_byben?igsh=MXhnNTJpaWFxNW93NQ=="
             target="_blank"
             rel="noopener noreferrer"
             whileTap={{ scale: 0.95 }}
