@@ -56,10 +56,10 @@ export default function Navbar() {
           <motion.a
             href="#hero"
             onClick={e => { e.preventDefault(); scrollTo('#hero') }}
-            className="font-serif text-2xl text-zinc-100 tracking-wide hover:text-brand-ember transition-colors duration-300 select-none"
+            className="select-none hover:opacity-80 transition-opacity duration-300"
             whileHover={{ scale: 1.02 }}
           >
-            After Taste
+            <img src="/images/logo-wordmark.webp" alt="After Taste" className="h-11 w-auto" />
           </motion.a>
 
           <nav className="flex items-center gap-8">
