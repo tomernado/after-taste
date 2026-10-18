@@ -13,8 +13,8 @@ export default function Footer() {
           className="flex flex-col items-center gap-8"
         >
           {/* Logo */}
-          <div className="text-center">
-            <span className="font-serif text-3xl text-zinc-100 tracking-wide">After Taste</span>
+          <div className="text-center flex flex-col items-center">
+            <img src="/images/logo-wordmark.webp" alt="After Taste" className="h-14 w-auto" />
             <p className="text-zinc-500 text-sm mt-1 tracking-wide">חוויית שף פרטי</p>
           </div>
 
