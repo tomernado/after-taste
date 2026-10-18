@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Phone, ExternalLink, Instagram } from 'lucide-react'
+import { Phone, Instagram } from 'lucide-react'
 
 export default function Footer() {
   return (
@@ -22,34 +22,31 @@ export default function Footer() {
           <div className="w-24 h-px bg-gradient-to-r from-transparent via-zinc-700 to-transparent" />
 
           {/* Contact Links */}
-          <div className="flex flex-col sm:flex-row items-center gap-6">
+          <div className="flex items-center gap-4">
             <motion.a
               href="https://wa.me/972502313602"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="WhatsApp"
               whileHover={{ scale: 1.05 }}
-              className="flex items-center gap-2.5 text-zinc-400 hover:text-green-400 transition-colors duration-200 group"
+              className="text-zinc-400 hover:text-green-400 transition-colors duration-200 group"
             >
-              <span className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:border-green-800 transition-colors">
-                <Phone size={14} />
+              <span className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:border-green-800 transition-colors">
+                <Phone size={16} />
               </span>
-              <span className="text-sm font-medium" dir="ltr">050-231-3602</span>
             </motion.a>
-
-            <span className="hidden sm:block w-px h-6 bg-zinc-800" />
 
             <motion.a
               href="https://www.instagram.com/aftertaste_byben?igsh=MXhnNTJpaWFxNW93NQ=="
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Instagram"
               whileHover={{ scale: 1.05 }}
-              className="flex items-center gap-2.5 text-zinc-400 hover:text-pink-400 transition-colors duration-200 group"
+              className="text-zinc-400 hover:text-pink-400 transition-colors duration-200 group"
             >
-              <span className="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:border-pink-900 transition-colors">
-                <Instagram size={14} />
+              <span className="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:border-pink-900 transition-colors">
+                <Instagram size={16} />
               </span>
-              <span className="text-sm font-medium">@benlib_99</span>
-              <ExternalLink size={11} className="text-zinc-600 group-hover:text-pink-400 transition-colors" />
             </motion.a>
           </div>
 
