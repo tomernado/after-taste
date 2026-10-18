@@ -166,10 +166,13 @@ export default function Hero() {
             initial={{ clipPath: 'inset(0 100% 0 -2%)' }}
             animate={{ clipPath: 'inset(0 -2% 0 -2%)' }}
             transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-            className="font-serif text-6xl md:text-8xl lg:text-9xl font-bold text-zinc-50 leading-none tracking-tight"
-            style={{ textShadow: '0 0 60px rgba(200,75,17,0.2)' }}
+            className="flex justify-center"
           >
-            After Taste
+            <img
+              src="/images/logo.webp"
+              alt="After Taste by Ben Liberman"
+              className="w-full max-w-[340px] md:max-w-[560px] lg:max-w-[680px] h-auto drop-shadow-[0_0_40px_rgba(200,75,17,0.15)]"
+            />
           </motion.h1>
         </div>
 
