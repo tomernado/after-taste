@@ -56,7 +56,7 @@ export default function Navbar() {
           <motion.a
             href="#hero"
             onClick={e => { e.preventDefault(); scrollTo('#hero') }}
-            className="font-serif text-2xl text-zinc-100 tracking-wide hover:text-amber-200 transition-colors duration-300 select-none"
+            className="font-serif text-2xl text-zinc-100 tracking-wide hover:text-brand-ember transition-colors duration-300 select-none"
             whileHover={{ scale: 1.02 }}
           >
             After Taste
@@ -75,9 +75,9 @@ export default function Navbar() {
                   style={{ transform: isActive ? 'scale(1.07)' : 'scale(1)' }}
                 >
                   {link.label}
-                  <span className="absolute -bottom-0.5 right-0 w-0 h-px bg-brand-orange transition-all duration-300 group-hover:w-full" />
+                  <span className="absolute -bottom-0.5 right-0 w-0 h-px bg-brand-olive transition-all duration-300 group-hover:w-full" />
                   <span
-                    className="absolute -bottom-2.5 left-1/2 w-1 h-1 rounded-full bg-brand-orange transition-all duration-300"
+                    className="absolute -bottom-2.5 left-1/2 w-1 h-1 rounded-full bg-brand-olive transition-all duration-300"
                     style={{ opacity: isActive ? 1 : 0, transform: `translateX(-50%) scale(${isActive ? 1 : 0})` }}
                   />
                 </a>
@@ -103,7 +103,7 @@ export default function Navbar() {
               onClick={() => scrollTo('#booking')}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
-              className="btn-primary text-sm shadow-glow-orange"
+              className="btn-primary text-sm shadow-glow-olive"
             >
               הזמנת אירוע ✦
             </motion.button>
@@ -130,7 +130,7 @@ export default function Navbar() {
               >
                 {link.label}
                 <span
-                  className="absolute -bottom-1.5 left-1/2 w-1 h-1 rounded-full bg-brand-orange transition-all duration-300"
+                  className="absolute -bottom-1.5 left-1/2 w-1 h-1 rounded-full bg-brand-olive transition-all duration-300"
                   style={{ opacity: isActive ? 1 : 0, transform: `translateX(-50%) scale(${isActive ? 1 : 0})` }}
                 />
               </a>
@@ -154,8 +154,8 @@ export default function Navbar() {
             onClick={() => scrollTo('#booking')}
             whileTap={{ scale: 0.95 }}
             className="shrink-0 font-semibold rounded-lg
-                       bg-gradient-to-r from-brand-orange to-brand-ember text-white
-                       shadow-[0_0_10px_rgba(200,75,17,0.45)]"
+                       bg-gradient-to-r from-brand-olive to-brand-ember text-white
+                       shadow-[0_0_10px_rgba(114,130,64,0.45)]"
             style={{ fontSize: '11px', padding: '5px 10px', whiteSpace: 'nowrap' }}
           >
             הזמנת אירוע ✦

@@ -183,8 +183,8 @@ export default function Experience() {
         className="px-4 max-w-7xl mx-auto mb-12"
       >
         <div className="flex items-center gap-4 mb-4">
-          <span className="w-8 h-px bg-brand-orange" />
-          <span className="text-brand-orange text-sm tracking-[0.2em] uppercase font-medium">
+          <span className="w-8 h-px bg-brand-olive" />
+          <span className="text-brand-olive text-sm tracking-[0.2em] uppercase font-medium">
             חוויית האירוח
           </span>
         </div>
@@ -240,7 +240,7 @@ export default function Experience() {
                   <span className="text-[11px] text-zinc-500 tabular-nums">{String(stepNum).padStart(2, '0')}</span>
                 </div>
 
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-orange via-brand-ember to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-olive via-brand-ember to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Content */}
                 <div dir="rtl" className="absolute inset-x-0 p-5" style={{ top: '45%' }}>

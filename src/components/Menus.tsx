@@ -81,8 +81,8 @@ export default function Menus({ onPresetBooking }: Props) {
           className="mb-14"
         >
           <div className="flex items-center gap-4 mb-4">
-            <span className="w-8 h-px bg-brand-orange" />
-            <span className="text-brand-orange text-sm tracking-[0.2em] uppercase font-medium">תפריטים</span>
+            <span className="w-8 h-px bg-brand-olive" />
+            <span className="text-brand-olive text-sm tracking-[0.2em] uppercase font-medium">תפריטים</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-4">התפריטים שלנו</h2>
           <p className="text-zinc-400 text-lg max-w-xl leading-relaxed">

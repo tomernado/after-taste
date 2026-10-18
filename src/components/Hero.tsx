@@ -153,11 +153,11 @@ export default function Hero() {
           transition={{ delay: 0.1, duration: 0.7 }}
           className="flex items-center justify-center gap-3 mb-8"
         >
-          <span className="w-12 h-px bg-gradient-to-l from-brand-orange to-transparent" />
+          <span className="w-12 h-px bg-gradient-to-l from-brand-olive to-transparent" />
           <span className="text-zinc-400 text-sm tracking-[0.25em] uppercase font-light">
             חוויית שף פרטי
           </span>
-          <span className="w-12 h-px bg-gradient-to-r from-brand-orange to-transparent" />
+          <span className="w-12 h-px bg-gradient-to-r from-brand-olive to-transparent" />
         </motion.div>
 
         {/* Main Title — knife-slice reveal */}
@@ -171,7 +171,7 @@ export default function Hero() {
             <img
               src="/images/logo.webp"
               alt="After Taste by Ben Liberman"
-              className="w-full max-w-[340px] md:max-w-[560px] lg:max-w-[680px] h-auto drop-shadow-[0_0_40px_rgba(200,75,17,0.15)]"
+              className="w-full max-w-[340px] md:max-w-[560px] lg:max-w-[680px] h-auto drop-shadow-[0_0_40px_rgba(114,130,64,0.15)]"
             />
           </motion.h1>
         </div>
@@ -191,7 +191,7 @@ export default function Hero() {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ delay: 1.1, duration: 0.8, ease: 'easeOut' }}
-          className="w-24 h-px bg-gradient-to-r from-transparent via-brand-orange to-transparent mx-auto mb-12"
+          className="w-24 h-px bg-gradient-to-r from-transparent via-brand-olive to-transparent mx-auto mb-12"
         />
 
         {/* CTA Buttons */}
@@ -205,7 +205,7 @@ export default function Hero() {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' })}
-            className="btn-primary px-10 py-4 text-base shadow-glow-orange"
+            className="btn-primary px-10 py-4 text-base shadow-glow-olive"
           >
             הזמנת אירוע ✦
           </motion.button>

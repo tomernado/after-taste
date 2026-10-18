@@ -43,7 +43,7 @@ export default function About() {
       {/* Subtle ambient glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0" style={{
-          background: 'radial-gradient(ellipse 70% 60% at 12% 50%, rgba(200,75,17,0.05), transparent)',
+          background: 'radial-gradient(ellipse 70% 60% at 12% 50%, rgba(114,130,64,0.05), transparent)',
         }} />
       </div>
 
@@ -91,9 +91,9 @@ export default function About() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="w-8 h-px bg-brand-orange" />
-          <span className="text-brand-orange text-xs tracking-[0.3em] uppercase font-medium">אודות</span>
-          <span className="w-8 h-px bg-gradient-to-r from-brand-orange to-transparent" />
+          <span className="w-8 h-px bg-brand-olive" />
+          <span className="text-brand-olive text-xs tracking-[0.3em] uppercase font-medium">אודות</span>
+          <span className="w-8 h-px bg-gradient-to-r from-brand-olive to-transparent" />
         </motion.div>
 
         {/*
@@ -133,7 +133,7 @@ export default function About() {
                 </p>
               </div>
               {/* Brand accent line */}
-              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-orange via-brand-ember to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-olive via-brand-ember to-transparent" />
             </div>
 
           </motion.div>
@@ -166,7 +166,7 @@ export default function About() {
                   viewport={{ once: true }}
                 >
                   <div className="flex items-start gap-4">
-                    <span className="text-brand-orange/40 font-mono text-[11px] mt-1.5 shrink-0 tracking-widest select-none">
+                    <span className="text-brand-olive/40 font-mono text-[11px] mt-1.5 shrink-0 tracking-widest select-none">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     {i < 2 ? (
@@ -176,7 +176,7 @@ export default function About() {
                     ) : (
                       /* Last paragraph — philosophy, slightly elevated treatment */
                       <div className="flex-1">
-                        <div className="border-r-2 border-brand-orange/30 pr-4">
+                        <div className="border-r-2 border-brand-olive/30 pr-4">
                           <p className="text-zinc-300 text-base md:text-lg leading-relaxed italic">
                             {text}
                           </p>

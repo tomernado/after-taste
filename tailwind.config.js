@@ -6,8 +6,8 @@ export default {
     extend: {
       colors: {
         brand: {
-          orange: '#c84b11',
-          ember:  '#e8622a',
+          olive: '#728240',
+          ember:  '#8a9a52',
         },
       },
       fontFamily: {
@@ -15,7 +15,7 @@ export default {
         sans:  ['"Heebo"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'glow-orange': '0 0 24px rgba(200,75,17,0.45), 0 0 48px rgba(200,75,17,0.15)',
+        'glow-olive': '0 0 24px rgba(114,130,64,0.45), 0 0 48px rgba(114,130,64,0.15)',
         'glow-red':    '0 0 24px rgba(127,29,29,0.5)',
         'glow-blue':   '0 0 24px rgba(30,58,138,0.5)',
         'glow-amber':  '0 0 24px rgba(120,53,15,0.5)',

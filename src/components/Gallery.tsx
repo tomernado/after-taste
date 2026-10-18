@@ -103,7 +103,7 @@ export default function Gallery() {
 
       {/* Ambient glow */}
       <div className="absolute inset-0 pointer-events-none" style={{ overflow: 'hidden' }}>
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-brand-orange/3 blur-[130px]" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-brand-olive/3 blur-[130px]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
@@ -118,8 +118,8 @@ export default function Gallery() {
         >
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="w-8 h-px bg-brand-orange" />
-              <span className="text-brand-orange text-xs tracking-[0.3em] uppercase font-medium">גלריה</span>
+              <span className="w-8 h-px bg-brand-olive" />
+              <span className="text-brand-olive text-xs tracking-[0.3em] uppercase font-medium">גלריה</span>
             </div>
             <h2 className="font-serif text-4xl md:text-5xl text-zinc-100">רגעים מהמטבח</h2>
           </div>
@@ -147,7 +147,7 @@ export default function Gallery() {
               {activeTab === tab.id && (
                 <motion.span
                   layoutId="tab-underline"
-                  className="absolute bottom-0 left-0 right-0 h-px bg-brand-orange"
+                  className="absolute bottom-0 left-0 right-0 h-px bg-brand-olive"
                   transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                 />
               )}
@@ -236,7 +236,7 @@ export default function Gallery() {
           .video-play-badge {
             position: absolute; top: 10px; left: 10px;
             width: 28px; height: 28px;
-            background: rgba(200,75,17,0.85);
+            background: rgba(114,130,64,0.85);
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             color: #fff;
@@ -252,7 +252,7 @@ export default function Gallery() {
             transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease;
           }
           .gallery-cell:hover .label-wrap { transform: translateY(0); opacity: 1; }
-          .gallery-cell .line { width: 16px; height: 1px; background: #c84b11; flex-shrink: 0; }
+          .gallery-cell .line { width: 16px; height: 1px; background: #728240; flex-shrink: 0; }
           .gallery-cell .label-text {
             color: rgba(255,255,255,0.85);
             font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
@@ -323,7 +323,7 @@ export default function Gallery() {
             .gallery-cell:hover {
               transform: scale(1.04) rotate(0deg) translateY(0) !important;
               z-index: 20 !important;
-              box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(200,75,17,0.2) !important;
+              box-shadow: 0 24px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(114,130,64,0.2) !important;
             }
           }
         `}</style>
@@ -401,7 +401,7 @@ export default function Gallery() {
                 <div className="flex gap-1.5 mt-5 flex-wrap justify-center">
                   {images.map((_, i) => (
                     <button key={i} onClick={() => setActive(i)}
-                      className={`rounded-full transition-all duration-300 ${i === active ? 'w-6 h-1.5 bg-brand-orange' : 'w-1.5 h-1.5 bg-zinc-700 hover:bg-zinc-500'}`}
+                      className={`rounded-full transition-all duration-300 ${i === active ? 'w-6 h-1.5 bg-brand-olive' : 'w-1.5 h-1.5 bg-zinc-700 hover:bg-zinc-500'}`}
                     />
                   ))}
                 </div>

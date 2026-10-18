@@ -23,9 +23,9 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-gradient-to-r from-brand-orange to-brand-ember text-white font-semibold
+    @apply bg-gradient-to-r from-brand-olive to-brand-ember text-white font-semibold
            px-6 py-3 rounded-lg transition-all duration-300
-           hover:shadow-glow-orange hover:brightness-110;
+           hover:shadow-glow-olive hover:brightness-110;
   }
 
   .btn-ghost {
@@ -37,7 +37,7 @@
   .input-field {
     @apply w-full min-w-0 bg-zinc-950 border border-zinc-700 rounded-lg px-4 py-3
            text-zinc-100 placeholder-zinc-500
-           focus:border-brand-orange focus:outline-none focus:ring-1 focus:ring-brand-orange/30
+           focus:border-brand-olive focus:outline-none focus:ring-1 focus:ring-brand-olive/30
            transition-colors duration-200;
     box-sizing: border-box;
   }
@@ -51,7 +51,7 @@
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #09090b; }
 ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #c84b11; }
+::-webkit-scrollbar-thumb:hover { background: #728240; }
 
 /* Embla carousel base */
 .embla { overflow: hidden; }
