@@ -1,6 +1,24 @@
 <!doctype html>
 <html lang="he" dir="rtl">
   <head>
+    <!-- Google tag (Google Ads) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18591651481"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18591651481');
+      // Google Ads conversion: booking form submitted
+      document.addEventListener('submit', function (e) {
+        if (e.target && e.target.closest && e.target.closest('#booking')) {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-18591651481/ClBTCPz6-b0dEJmtmKFF',
+            'value': 1.0,
+            'currency': 'ILS'
+          });
+        }
+      }, true);
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="After Taste — חוויית שף פרטי. אירוח קולינרי בהתאמה אישית לאירועים פרטיים וחוויות בלתי נשכחות." />
