@@ -191,7 +191,7 @@ export default function Experience() {
         <h2 className="text-4xl md:text-5xl font-bold text-zinc-100 mb-4">חוויית After Taste</h2>
         <p className="text-zinc-400 text-lg max-w-xl leading-relaxed">
           מתחילה הרבה לפני הצלחת הראשונה, ונמשכת הרבה אחרי הביס האחרון.
-          מהרגע שאני נכנס לחלל, הכל מתחיל להיבנות — בקצב נכון, בשקט, ובתשומת לב לפרטים.
+          מהשנייה שאנחנו מגיעים, הכל מתחיל להיבנות — בקצב נכון, בשקט, ובתשומת לב לפרטים.
         </p>
       </motion.div>
 
