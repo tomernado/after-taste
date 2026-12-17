@@ -11,9 +11,9 @@ interface Props {
 const categoryKeys: CategoryKey[] = ['meat', 'fish', 'dairy']
 
 const cardImages: Record<CategoryKey, string> = {
-  meat:  `${import.meta.env.BASE_URL}images/meat/IMG_5429.JPG.jpeg`,
-  fish:  `${import.meta.env.BASE_URL}images/fish/IMG_5162.JPG.jpeg`,
-  dairy: `${import.meta.env.BASE_URL}images/milk/IMG_4788.PNG`,
+  meat:  `${import.meta.env.BASE_URL}images/site/card-meat.jpg`,
+  fish:  `${import.meta.env.BASE_URL}images/site/card-fish.jpg`,
+  dairy: `${import.meta.env.BASE_URL}images/site/card-dairy.jpg`,
 }
 
 const cardCfg: Record<CategoryKey, {

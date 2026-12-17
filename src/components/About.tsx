@@ -117,7 +117,7 @@ export default function About() {
               style={{ aspectRatio: '4/5' }}
             >
               <img
-                src={`${BASE}images/hero.jpeg`}
+                src={`${BASE}images/site/about.jpg`}
                 alt="בן ליברמן"
                 className="w-full h-full object-cover object-top"
               />

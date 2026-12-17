@@ -10,27 +10,27 @@ const LOOP_SPACER_W = 72
 
 const steps = [
   {
-    img: `${import.meta.env.BASE_URL}images/fish/IMG_4758.PNG`,
+    img: `${import.meta.env.BASE_URL}images/site/exp-1.jpg`,
     title: 'תפריט שנבנה סביבכם',
     body: 'יצירת חוויה קולינרית והתאמה אישית לפי טעם, סגנון ואופי האירוע.',
   },
   {
-    img: `${import.meta.env.BASE_URL}images/fish/IMG_4950.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/site/exp-2.jpg`,
     title: 'חומרי גלם ללא פשרות',
     body: 'שימוש בחומרי גלם הכי טריים שיש והכי רלוונטיים לעונה והתאמה מלאה שלהם לאירוע שלכם.',
   },
   {
-    img: `${import.meta.env.BASE_URL}images/IMG_5068.JPG.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/site/exp-3.jpg`,
     title: 'הגעה למתחם האירוע',
     body: 'פריקה מסודרת של כל הציוד והגלם, פתיחת מתחם עבודה, היכרות והסבר קצר.',
   },
   {
-    img: `${import.meta.env.BASE_URL}images/meat/IMG_5097.JPG.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/site/exp-4.jpg`,
     title: 'עבודה מדויקת לחלל שלכם',
     body: 'התנהלות שקטה, נקייה ולא מורגשת שמותאמת לתנאי הסביבה והמטבח.',
   },
   {
-    img: `${import.meta.env.BASE_URL}images/IMG_5184.JPG.jpeg`,
+    img: `${import.meta.env.BASE_URL}images/site/exp-5.jpg`,
     title: 'זרימה טבעית של הערב',
     body: 'יצירת קצב מתגלגל ותזמון נכון של המנות לאורך כל האירוע. חשיבה על כל אלמנט ויצירת חוויה מושלמת.',
   },
