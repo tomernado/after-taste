@@ -27,7 +27,7 @@ const menuTypes: { key: string; label: string }[] = [
 ]
 
 const levels: { key: string; label: string; desc: string }[] = [
-  { key: 'קלאסי', label: 'קלאסי', desc: '5–6 מנות' },
+  { key: 'קלאסי', label: 'קלאסי', desc: '6 מנות' },
   { key: 'פרימיום', label: 'פרימיום', desc: '7–8 מנות' },
 ]
 

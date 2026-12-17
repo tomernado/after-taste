@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Experience from './components/Experience'
 import Menus from './components/Menus'
+import RawBar from './components/RawBar'
 import Gallery from './components/Gallery'
 import Booking from './components/Booking'
 import Footer from './components/Footer'
@@ -23,6 +24,7 @@ export default function App() {
       <About />
       <Experience />
       <Menus onPresetBooking={setBookingPreset} />
+      <RawBar />
       <Booking preset={bookingPreset} />
       <Gallery />
       <Footer />
