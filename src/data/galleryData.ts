@@ -5,6 +5,16 @@ export type GalleryCategory = { id: string; label: string; images: GalleryImage[
 
 // General images (root images folder — desserts, salads, misc)
 export const generalImages: GalleryImage[] = [
+  { src: `${BASE}images/gallery/6903.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/6925.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/6950.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/7225.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/7268.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/7290.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/7143.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/6915.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/7206.jpg`, label: 'אירוע' },
+  { src: `${BASE}images/gallery/2516.jpg`, label: 'אירוע' },
   { src: `${BASE}images/IMG_4755.PNG`, label: 'קינוח' },
   { src: `${BASE}images/IMG_4768.PNG`, label: 'קינוח' },
   { src: `${BASE}images/IMG_4769.PNG`, label: 'מנה' },
@@ -21,6 +31,15 @@ export const categories: GalleryCategory[] = [
     id: 'meat',
     label: 'בשרי',
     images: [
+      { src: `${BASE}images/gallery/7159.jpg`, label: 'בשרי' },
+      { src: `${BASE}images/gallery/7076.jpg`, label: 'בשרי' },
+      { src: `${BASE}images/gallery/7091.jpg`, label: 'בשרי' },
+      { src: `${BASE}images/gallery/7138.jpg`, label: 'בשרי' },
+      { src: `${BASE}images/gallery/1977.jpg`, label: 'בשרי' },
+      { src: `${BASE}images/gallery/1978.jpg`, label: 'בשרי' },
+      { src: `${BASE}images/gallery/1958.jpg`, label: 'בשרי' },
+      { src: `${BASE}images/gallery/1983.jpg`, label: 'בשרי' },
+      { src: `${BASE}images/gallery/1961.jpg`, label: 'בשרי' },
       { src: `${BASE}images/meat/IMG_4762.PNG`,      label: 'בשרי' },
       { src: `${BASE}images/meat/IMG_4765.PNG`,      label: 'בשרי' },
       { src: `${BASE}images/meat/IMG_4809.PNG`,      label: 'בשרי' },
@@ -47,6 +66,10 @@ export const categories: GalleryCategory[] = [
     id: 'fish',
     label: 'דגים',
     images: [
+      { src: `${BASE}images/gallery/1949.jpg`, label: 'דגים' },
+      { src: `${BASE}images/gallery/1950.jpg`, label: 'דגים' },
+      { src: `${BASE}images/gallery/1953.jpg`, label: 'דגים' },
+      { src: `${BASE}images/gallery/1952.jpg`, label: 'דגים' },
       { src: `${BASE}images/fish/IMG_4758.PNG`,      label: 'דגים' },
       { src: `${BASE}images/fish/IMG_4763.PNG`,      label: 'דגים' },
       { src: `${BASE}images/fish/IMG_4766.PNG`,      label: 'דגים' },
@@ -71,6 +94,13 @@ export const categories: GalleryCategory[] = [
     id: 'milk',
     label: 'חלבי',
     images: [
+      { src: `${BASE}images/gallery/7017.jpg`, label: 'חלבי' },
+      { src: `${BASE}images/gallery/6977.jpg`, label: 'חלבי' },
+      { src: `${BASE}images/gallery/1967.jpg`, label: 'חלבי' },
+      { src: `${BASE}images/gallery/1969.jpg`, label: 'חלבי' },
+      { src: `${BASE}images/gallery/2528.jpg`, label: 'חלבי' },
+      { src: `${BASE}images/gallery/7266.jpg`, label: 'חלבי' },
+      { src: `${BASE}images/gallery/1989.jpg`, label: 'חלבי' },
       { src: `${BASE}images/milk/IMG_4756.PNG`,      label: 'חלבי' },
       { src: `${BASE}images/milk/IMG_4757.PNG`,      label: 'חלבי' },
       { src: `${BASE}images/milk/IMG_4759.PNG`,      label: 'חלבי' },
@@ -90,10 +120,15 @@ export const categories: GalleryCategory[] = [
 ]
 
 export const featuredImage: GalleryImage = {
-  src: `${BASE}images/hero.jpeg`,
+  src: `${BASE}images/gallery/7268.jpg`,
   label: 'פתיחת ערב',
 }
 
 export function getAllImages(): GalleryImage[] {
-  return [featuredImage, ...categories.flatMap(c => c.images), ...generalImages]
+  // Interleave sources so the "all" view mixes events, meat, fish and dairy
+  const lists = [generalImages, ...categories.map(c => c.images)]
+  const out: GalleryImage[] = []
+  const max = Math.max(...lists.map(l => l.length))
+  for (let i = 0; i < max; i++) for (const l of lists) if (l[i] && l[i].src !== featuredImage.src) out.push(l[i])
+  return [featuredImage, ...out]
 }
