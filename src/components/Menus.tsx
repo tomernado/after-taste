@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { categoryMeta, type CategoryKey } from '../data/menuData'
+import Kashrut from './Kashrut'
 import MenuModal from './MenuModal'
 import type { BookingPreset } from '../App'
 
@@ -203,6 +204,8 @@ export default function Menus({ onPresetBooking }: Props) {
         >
           ✦ &nbsp; התפריט מהווה דוגמה בלבד ונבנה מחדש לכל אירוע לפי עונה והעדפות הלקוח
         </motion.p>
+
+        <Kashrut />
       </div>
 
       <MenuModal
