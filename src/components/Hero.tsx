@@ -215,7 +215,7 @@ export default function Hero() {
             onClick={() => document.querySelector('#menus')?.scrollIntoView({ behavior: 'smooth' })}
             className="btn-ghost px-8 py-4 text-base"
           >
-            צפייה בתפריט
+            לתפריטים שלנו
           </motion.button>
         </motion.div>
       </div>

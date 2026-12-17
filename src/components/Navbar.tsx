@@ -97,7 +97,7 @@ export default function Navbar() {
               <Instagram size={16} />
             </motion.a>
             <button onClick={() => scrollTo('#menus')} className="btn-ghost text-sm">
-              צפייה בתפריט
+              לתפריטים שלנו
             </button>
             <motion.button
               onClick={() => scrollTo('#booking')}
