@@ -47,7 +47,7 @@ export default function RawBar() {
               ))}
             </div>
             <p className="text-zinc-400 text-sm mb-6">
-              אלה רק דוגמאות. הדגים, הרטבים והתוספות נבחרים יחד איתכם.
+              אלה רק דוגמאות. הרטבים והתוספות נבחרים יחד איתכם.
             </p>
             <a
               href="#booking"
