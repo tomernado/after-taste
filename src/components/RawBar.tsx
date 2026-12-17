@@ -22,7 +22,7 @@ export default function RawBar() {
         >
           <div className="h-72 md:h-full min-h-[320px] relative">
             <img
-              src={`${BASE}images/fish/IMG_4773.PNG`}
+              src={`${BASE}images/gallery/1950.jpg`}
               alt="Raw Bar"
               className="absolute inset-0 w-full h-full object-cover"
               loading="lazy"
