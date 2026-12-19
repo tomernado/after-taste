@@ -36,41 +36,41 @@ const theme: Record<CategoryKey, {
   headerGradient: string
 }> = {
   meat: {
-    accentColor: 'rgba(120,20,20,0.9)',
-    accentBg: 'rgba(60,8,8,0.5)',
-    accentBorder: 'rgba(100,20,20,0.4)',
-    accentText: '#d4d4d4',
+    accentColor: 'rgba(114,130,64,0.9)',
+    accentBg: 'rgba(114,130,64,0.14)',
+    accentBorder: 'rgba(114,130,64,0.4)',
+    accentText: '#e4e4e7',
     dividerColor: 'rgba(255,255,255,0.05)',
-    diamondColor: '#5a1515',
-    titleGlow: '0 0 60px rgba(100,10,10,0.2)',
-    headerGradient: 'linear-gradient(90deg, rgba(100,15,15,0.8) 0%, rgba(80,10,10,0.2) 60%, transparent 100%)',
+    diamondColor: '#728240',
+    titleGlow: 'none',
+    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(114,130,64,0.8) 50%, transparent 100%)',
   },
   fish: {
-    accentColor: 'rgba(20,40,120,0.9)',
-    accentBg: 'rgba(8,15,60,0.5)',
-    accentBorder: 'rgba(20,40,100,0.4)',
-    accentText: '#d4d4d4',
+    accentColor: 'rgba(114,130,64,0.9)',
+    accentBg: 'rgba(114,130,64,0.14)',
+    accentBorder: 'rgba(114,130,64,0.4)',
+    accentText: '#e4e4e7',
     dividerColor: 'rgba(255,255,255,0.05)',
-    diamondColor: '#0f2060',
-    titleGlow: '0 0 60px rgba(10,20,80,0.2)',
-    headerGradient: 'linear-gradient(90deg, rgba(15,30,100,0.8) 0%, rgba(10,20,70,0.2) 60%, transparent 100%)',
+    diamondColor: '#728240',
+    titleGlow: 'none',
+    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(114,130,64,0.8) 50%, transparent 100%)',
   },
   dairy: {
-    accentColor: 'rgba(100,75,10,0.9)',
-    accentBg: 'rgba(50,35,5,0.5)',
-    accentBorder: 'rgba(90,65,10,0.4)',
-    accentText: '#d4d4d4',
+    accentColor: 'rgba(114,130,64,0.9)',
+    accentBg: 'rgba(114,130,64,0.14)',
+    accentBorder: 'rgba(114,130,64,0.4)',
+    accentText: '#e4e4e7',
     dividerColor: 'rgba(255,255,255,0.05)',
-    diamondColor: '#5a4008',
-    titleGlow: '0 0 60px rgba(80,55,5,0.2)',
-    headerGradient: 'linear-gradient(90deg, rgba(90,65,8,0.8) 0%, rgba(60,42,5,0.2) 60%, transparent 100%)',
+    diamondColor: '#728240',
+    titleGlow: 'none',
+    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(114,130,64,0.8) 50%, transparent 100%)',
   },
 }
 
 const activeDot: Record<CategoryKey, string> = {
-  meat:  'bg-red-500',
-  fish:  'bg-blue-500',
-  dairy: 'bg-amber-400',
+  meat: 'bg-brand-olive',
+  fish: 'bg-brand-olive',
+  dairy: 'bg-brand-olive',
 }
 
 function splitDish(item: string): [string, string] {
@@ -166,7 +166,7 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
             className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
           >
             <div
-              className={`relative w-full max-w-lg rounded-2xl pointer-events-auto overflow-hidden shadow-2xl ${meta.bg}`}
+              className={`relative w-full max-w-lg rounded-2xl pointer-events-auto overflow-hidden shadow-2xl bg-[#0b0b09]`}
               style={{ border: `1px solid ${t.accentBorder}` }}
               onClick={e => e.stopPropagation()}
             >
@@ -235,8 +235,8 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                       <div className="flex-1 h-px" style={{ background: `linear-gradient(to right, ${t.accentColor}50, transparent)` }} />
                     </div>
                     <h2
-                      className={`font-serif text-5xl font-bold mb-2 ${meta.titleColor}`}
-                      style={{ textShadow: t.titleGlow, letterSpacing: '-0.01em' }}
+                      className="text-5xl text-zinc-100 mb-2"
+                      style={{ fontFamily: '"Frank Ruhl Libre", serif', fontWeight: 500 }}
                     >
                       {categoryLabels[category]}
                     </h2>
@@ -280,9 +280,9 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                       className="rounded-2xl px-5 py-6 md:px-6"
                       style={{ border: '1px solid rgba(114,130,64,0.35)', background: 'radial-gradient(ellipse at top, rgba(22,23,15,0.95), rgba(11,11,9,0.95))' }}
                     >
-                      <p className="text-center text-[10px] tracking-[0.35em] text-brand-olive mb-1">AFTER TASTE</p>
-                      <h3 className="text-center text-zinc-100 text-2xl mb-1" style={{ fontFamily: '"Frank Ruhl Libre", serif' }}>{current.title.split(' — ')[0]}</h3>
-                      <p className="text-center text-zinc-500 text-xs mb-2">{current.items.length} מנות</p>
+                      <p className="text-center text-[10px] tracking-[0.35em] text-brand-olive">
+                        {tier === 'classic' ? 'קלאסי' : 'פרימיום'} · {current.items.length} מנות
+                      </p>
                       {groupCourses(current.items, current.mains).map((sec) => (
                         <div key={sec.he}>
                           <div className="flex items-baseline justify-between mt-5 mb-2 pb-2" style={{ borderBottom: '1px dashed rgba(113,113,122,0.45)' }}>
