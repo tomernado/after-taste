@@ -73,6 +73,25 @@ const activeDot: Record<CategoryKey, string> = {
   dairy: 'bg-amber-400',
 }
 
+function splitDish(item: string): [string, string] {
+  const colon = item.indexOf(':')
+  if (colon > 0) return [item.slice(0, colon).trim(), item.slice(colon + 1).trim()]
+  const comma = item.indexOf(',')
+  if (comma > 0) return [item.slice(0, comma).trim(), item.slice(comma + 1).trim()]
+  return [item, '']
+}
+
+function groupCourses(items: string[], mains: number) {
+  const n = items.length
+  const sections = [
+    { he: 'לשולחן', en: 'BREAD', items: items.slice(0, 1) },
+    { he: 'ראשונות', en: 'STARTERS', items: items.slice(1, n - 1 - mains) },
+    { he: mains > 1 ? 'עיקריות' : 'עיקרית', en: 'MAIN', items: items.slice(n - 1 - mains, n - 1) },
+    { he: 'קינוח', en: 'DESSERT', items: items.slice(n - 1) },
+  ]
+  return sections.filter((s) => s.items.length > 0)
+}
+
 export default function MenuModal({ category, categories, onClose, onNavigate, onPresetBooking }: Props) {
   const [tier, setTier] = useState<'classic' | 'premium'>('classic')
   const [direction, setDirection] = useState<1 | -1>(1)
@@ -256,31 +275,35 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                     initial="enter" animate="center" exit="exit"
                     transition={{ duration: 0.25, ease: 'easeOut' }}
                   >
-                    {/* Menu title */}
-                    <div className="flex items-center gap-3 mb-5">
-                      <div className="w-1 h-5 rounded-full" style={{ background: t.accentColor }} />
-                      <h3 className="text-zinc-200 font-semibold text-sm tracking-wide">{current.title}</h3>
-                    </div>
-
-                    {/* Items */}
-                    <ul className="space-y-0">
-                      {current.items.map((item, i) => (
-                        <li
-                          key={i}
-                          className="flex items-center gap-4 py-3.5"
-                          style={{ borderBottom: i < current.items.length - 1 ? `1px solid ${t.dividerColor}` : 'none' }}
-                        >
-                          <span
-                            className="text-[8px] flex-shrink-0 font-mono"
-                            style={{ color: t.diamondColor }}
-                          >◆</span>
-                          <span className="text-zinc-300 text-sm leading-relaxed flex-1">{item}</span>
-                          <span className="text-zinc-700 font-mono text-[10px] flex-shrink-0 tabular-nums">
-                            {String(i + 1).padStart(2, '0')}
-                          </span>
-                        </li>
+                    {/* Menu card */}
+                    <div
+                      className="rounded-2xl px-5 py-6 md:px-6"
+                      style={{ border: '1px solid rgba(114,130,64,0.35)', background: 'radial-gradient(ellipse at top, rgba(22,23,15,0.95), rgba(11,11,9,0.95))' }}
+                    >
+                      <p className="text-center text-[10px] tracking-[0.35em] text-brand-olive mb-1">AFTER TASTE</p>
+                      <h3 className="text-center text-zinc-100 text-2xl mb-1" style={{ fontFamily: '"Frank Ruhl Libre", serif' }}>{current.title.split(' — ')[0]}</h3>
+                      <p className="text-center text-zinc-500 text-xs mb-2">{current.items.length} מנות</p>
+                      {groupCourses(current.items, current.mains).map((sec) => (
+                        <div key={sec.he}>
+                          <div className="flex items-baseline justify-between mt-5 mb-2 pb-2" style={{ borderBottom: '1px dashed rgba(113,113,122,0.45)' }}>
+                            <span className="text-zinc-100 text-lg" style={{ fontFamily: '"Frank Ruhl Libre", serif' }}>{sec.he}</span>
+                            <span className="text-[10px] tracking-[0.25em] text-brand-olive">{sec.en}</span>
+                          </div>
+                          {sec.items.map((item) => {
+                            const [name, desc] = splitDish(item)
+                            return (
+                              <div key={item} className="flex justify-between gap-3 my-3">
+                                <div>
+                                  <p className="text-zinc-100 text-[15px] font-medium leading-snug">{name}</p>
+                                  {desc && <p className="text-zinc-400 text-[13px] leading-relaxed mt-0.5 font-light">{desc}</p>}
+                                </div>
+                                <span className="w-1.5 h-1.5 rounded-full bg-brand-olive mt-2 flex-shrink-0" />
+                              </div>
+                            )
+                          })}
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </motion.div>
                 </AnimatePresence>
 
