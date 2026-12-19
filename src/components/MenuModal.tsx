@@ -158,10 +158,10 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.95 }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-0 md:p-4 pointer-events-none"
+            className="fixed inset-0 z-50 flex pointer-events-none"
           >
             <div
-              className={`relative w-full h-full md:h-auto md:max-w-lg md:rounded-2xl pointer-events-auto overflow-hidden shadow-2xl bg-[#0b0b09]`}
+              className={`relative w-full h-full pointer-events-auto overflow-hidden bg-[#0b0b09]`}
               style={{ border: `1px solid ${t.accentBorder}` }}
               onClick={e => e.stopPropagation()}
             >
@@ -175,7 +175,8 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
               {/* Accent top bar */}
               <div className="h-[3px] w-full relative z-10" style={{ background: t.headerGradient }} />
 
-              <div className="relative z-10 p-5 pt-6 md:p-8 h-full md:h-auto md:max-h-[88vh] overflow-y-auto">
+              <div className="relative z-10 h-full overflow-y-auto">
+              <div className="max-w-2xl mx-auto px-5 pt-6 pb-10 md:px-8 md:pt-10">
 
                 {/* ── Nav header ── */}
                 <div className="flex items-center justify-between mb-7">
@@ -340,6 +341,7 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                 >
                   הזמן ערב עם תפריט זה ←
                 </motion.button>
+              </div>
               </div>
             </div>
           </motion.div>
