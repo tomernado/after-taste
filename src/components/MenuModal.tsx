@@ -36,14 +36,14 @@ const theme: Record<CategoryKey, {
   headerGradient: string
 }> = {
   meat: {
-    accentColor: 'rgba(170,48,68,0.95)',
-    accentBg: 'rgba(122,28,44,0.22)',
-    accentBorder: 'rgba(122,28,44,0.55)',
+    accentColor: 'rgba(205,52,80,1)',
+    accentBg: 'rgba(150,18,46,0.32)',
+    accentBorder: 'rgba(170,28,58,0.8)',
     accentText: '#e4e4e7',
     dividerColor: 'rgba(255,255,255,0.05)',
-    diamondColor: 'rgb(122,28,44)',
+    diamondColor: 'rgb(160,22,52)',
     titleGlow: 'none',
-    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(122,28,44,0.9) 50%, transparent 100%)',
+    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(190,30,64,1) 50%, transparent 100%)',
   },
   fish: {
     accentColor: 'rgba(120,170,200,0.95)',
