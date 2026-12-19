@@ -14,7 +14,7 @@ export default function Footer() {
         >
           {/* Logo */}
           <div className="text-center flex flex-col items-center">
-            <img src="/images/logo-wordmark.webp" alt="After Taste" className="h-14 w-auto" />
+            <img src="./images/logo-wordmark.webp" alt="After Taste" className="h-14 w-auto" />
             <p className="text-zinc-500 text-sm mt-1 tracking-wide">חוויית שף פרטי</p>
           </div>
 

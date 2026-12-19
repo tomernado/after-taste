@@ -169,7 +169,7 @@ export default function Hero() {
             className="flex justify-center"
           >
             <img
-              src="/images/logo.webp"
+              src="./images/logo.webp"
               alt="After Taste by Ben Liberman"
               className="w-full max-w-[340px] md:max-w-[560px] lg:max-w-[680px] h-auto drop-shadow-[0_0_40px_rgba(114,130,64,0.15)]"
             />
