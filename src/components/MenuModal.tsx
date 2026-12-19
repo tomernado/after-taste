@@ -36,42 +36,37 @@ const theme: Record<CategoryKey, {
   headerGradient: string
 }> = {
   meat: {
-    accentColor: 'rgba(114,130,64,0.9)',
-    accentBg: 'rgba(114,130,64,0.14)',
-    accentBorder: 'rgba(114,130,64,0.4)',
+    accentColor: 'rgba(170,48,68,0.95)',
+    accentBg: 'rgba(122,28,44,0.22)',
+    accentBorder: 'rgba(122,28,44,0.55)',
     accentText: '#e4e4e7',
     dividerColor: 'rgba(255,255,255,0.05)',
-    diamondColor: '#728240',
+    diamondColor: 'rgb(122,28,44)',
     titleGlow: 'none',
-    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(114,130,64,0.8) 50%, transparent 100%)',
+    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(122,28,44,0.9) 50%, transparent 100%)',
   },
   fish: {
-    accentColor: 'rgba(114,130,64,0.9)',
-    accentBg: 'rgba(114,130,64,0.14)',
-    accentBorder: 'rgba(114,130,64,0.4)',
+    accentColor: 'rgba(120,170,200,0.95)',
+    accentBg: 'rgba(120,170,200,0.12)',
+    accentBorder: 'rgba(120,170,200,0.35)',
     accentText: '#e4e4e7',
     dividerColor: 'rgba(255,255,255,0.05)',
-    diamondColor: '#728240',
+    diamondColor: 'rgb(120,170,200)',
     titleGlow: 'none',
-    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(114,130,64,0.8) 50%, transparent 100%)',
+    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(120,170,200,0.9) 50%, transparent 100%)',
   },
   dairy: {
-    accentColor: 'rgba(114,130,64,0.9)',
-    accentBg: 'rgba(114,130,64,0.14)',
-    accentBorder: 'rgba(114,130,64,0.4)',
+    accentColor: 'rgba(222,206,170,0.95)',
+    accentBg: 'rgba(222,206,170,0.12)',
+    accentBorder: 'rgba(222,206,170,0.35)',
     accentText: '#e4e4e7',
     dividerColor: 'rgba(255,255,255,0.05)',
-    diamondColor: '#728240',
+    diamondColor: 'rgb(222,206,170)',
     titleGlow: 'none',
-    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(114,130,64,0.8) 50%, transparent 100%)',
+    headerGradient: 'linear-gradient(90deg, transparent 0%, rgba(222,206,170,0.9) 50%, transparent 100%)',
   },
 }
 
-const activeDot: Record<CategoryKey, string> = {
-  meat: 'bg-brand-olive',
-  fish: 'bg-brand-olive',
-  dairy: 'bg-brand-olive',
-}
 
 function splitDish(item: string): [string, string] {
   const colon = item.indexOf(':')
@@ -207,8 +202,9 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                       <button
                         key={k}
                         onClick={() => { setDirection(i > currentIdx ? 1 : -1); onNavigate(k) }}
-                        className={`rounded-full transition-all duration-300 ${k === category ? `h-1.5 w-7 ${activeDot[category]}` : 'h-1.5 w-1.5 bg-zinc-700 hover:bg-zinc-500'}`}
+                        className={`rounded-full transition-all duration-300 ${k === category ? 'h-1.5 w-7' : 'h-1.5 w-1.5 bg-zinc-700 hover:bg-zinc-500'}`}
                         aria-label={categoryLabels[k]}
+                        style={k === category ? { background: t.diamondColor } : undefined}
                       />
                     ))}
                   </div>
@@ -278,26 +274,26 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                     {/* Menu card */}
                     <div
                       className="rounded-2xl px-5 py-6 md:px-6"
-                      style={{ border: '1px solid rgba(114,130,64,0.35)', background: 'radial-gradient(ellipse at top, rgba(22,23,15,0.95), rgba(11,11,9,0.95))' }}
+                      style={{ border: `1px solid ${t.accentBorder}`, background: `radial-gradient(ellipse at top, ${t.accentBg}, rgba(11,11,9,0.96) 70%)` }}
                     >
-                      <p className="text-center text-[10px] tracking-[0.35em] text-brand-olive">
+                      <p className="text-center text-[10px] tracking-[0.35em]" style={{ color: t.accentColor }}>
                         {tier === 'classic' ? 'קלאסי' : 'פרימיום'} · {current.items.length} מנות
                       </p>
                       {groupCourses(current.items, current.mains).map((sec) => (
                         <div key={sec.he}>
                           <div className="flex items-baseline justify-between mt-5 mb-2 pb-2" style={{ borderBottom: '1px dashed rgba(113,113,122,0.45)' }}>
                             <span className="text-zinc-100 text-lg" style={{ fontFamily: '"Frank Ruhl Libre", serif' }}>{sec.he}</span>
-                            <span className="text-[10px] tracking-[0.25em] text-brand-olive">{sec.en}</span>
+                            <span className="text-[10px] tracking-[0.25em]" style={{ color: t.accentColor }}>{sec.en}</span>
                           </div>
                           {sec.items.map((item) => {
                             const [name, desc] = splitDish(item)
                             return (
-                              <div key={item} className="flex justify-between gap-3 my-3">
+                              <div key={item} className="flex gap-3 my-3">
+                                <span className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ background: t.diamondColor }} />
                                 <div>
                                   <p className="text-zinc-100 text-[15px] font-medium leading-snug">{name}</p>
                                   {desc && <p className="text-zinc-400 text-[13px] leading-relaxed mt-0.5 font-light">{desc}</p>}
                                 </div>
-                                <span className="w-1.5 h-1.5 rounded-full bg-brand-olive mt-2 flex-shrink-0" />
                               </div>
                             )
                           })}
@@ -340,6 +336,7 @@ export default function MenuModal({ category, categories, onClose, onNavigate, o
                     }, 200)
                   }}
                   className="w-full mt-6 btn-primary py-4 text-sm font-medium"
+                  style={{ background: t.diamondColor, color: category === 'meat' ? '#f4f4f5' : '#18181b', boxShadow: 'none' }}
                 >
                   הזמן ערב עם תפריט זה ←
                 </motion.button>
