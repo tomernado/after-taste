@@ -18,6 +18,17 @@
           });
         }
       }, true);
+      // Google Ads conversion: WhatsApp link clicked
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]');
+        if (a) {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-18591651481/ClBTCPz6-b0dEJmtmKFF',
+            'value': 1.0,
+            'currency': 'ILS'
+          });
+        }
+      }, true);
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
