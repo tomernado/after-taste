@@ -16,7 +16,7 @@ export default function ContactButtons() {
         href="https://wa.me/972502313602"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 rounded-full bg-[#25D366] text-white font-semibold px-4 py-3 shadow-lg shadow-black/40 text-sm"
+        className="flex items-center gap-2 rounded-full bg-brand-olive text-white font-semibold px-4 py-3 shadow-lg shadow-black/40 text-sm"
       >
         <MessageCircle size={20} />
         דברו איתנו
