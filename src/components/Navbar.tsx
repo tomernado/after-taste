@@ -169,17 +169,6 @@ export default function Navbar() {
           </motion.a>
 
           <motion.a
-            href="https://wa.me/972502313602"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileTap={{ scale: 0.95 }}
-            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400"
-            aria-label="WhatsApp"
-          >
-            <MessageCircle size={13} />
-          </motion.a>
-
-          <motion.a
             href="tel:+972502313602"
             whileTap={{ scale: 0.95 }}
             className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400"
