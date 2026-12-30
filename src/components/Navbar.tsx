@@ -168,15 +168,6 @@ export default function Navbar() {
             <Instagram size={13} />
           </motion.a>
 
-          <motion.a
-            href="tel:+972502313602"
-            whileTap={{ scale: 0.95 }}
-            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400"
-            aria-label="שיחה"
-          >
-            <Phone size={13} />
-          </motion.a>
-
           <motion.button
             onClick={() => scrollTo('#booking')}
             whileTap={{ scale: 0.95 }}
