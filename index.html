@@ -18,9 +18,9 @@
           });
         }
       }, true);
-      // Google Ads conversion: WhatsApp link clicked
+      // Google Ads conversion: WhatsApp or call link clicked
       document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]');
+        var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp"], a[href^="tel:"]');
         if (a) {
           gtag('event', 'conversion', {
             'send_to': 'AW-18591651481/ClBTCPz6-b0dEJmtmKFF',
