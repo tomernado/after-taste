@@ -73,7 +73,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-10 md:pt-28 md:pb-12"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-24 md:pt-28 md:pb-28"
     >
       {/* Background Video */}
       <div className="absolute inset-0">
@@ -225,7 +225,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8, duration: 0.8 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
         onClick={() => document.querySelector('#experience')?.scrollIntoView({ behavior: 'smooth' })}
       >
         <span className="text-zinc-500 text-xs tracking-widest uppercase">גלול</span>

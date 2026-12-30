@@ -3,7 +3,7 @@ import { Phone, Instagram } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="bg-zinc-950 border-t border-zinc-800/60 py-12 px-4">
+    <footer className="bg-zinc-950 border-t border-zinc-800/60 pt-12 pb-24 px-4">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
