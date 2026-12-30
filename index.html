@@ -8,25 +8,41 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-18591651481');
+      // Test mode: open the site once with ?test=1 on a device and its clicks stop counting as conversions; ?test=0 turns it off.
+      (function(){try{var q=new URLSearchParams(location.search).get('test');if(q==='1')localStorage.setItem('at_test','1');if(q==='0')localStorage.removeItem('at_test');}catch(e){}})();
+      function atTest(){try{return localStorage.getItem('at_test')==='1'}catch(e){return false}}
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!atTest()) return;
+        var b = document.createElement('div');
+        b.id = 'at-test-badge';
+        b.dir = 'rtl';
+        b.textContent = 'מצב בדיקה – לא נספר בקמפיין';
+        b.style.cssText = 'position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:60;background:#b45309;color:#fff;font-size:12px;line-height:16px;border-radius:4px;padding:2px 8px;white-space:nowrap;pointer-events:none';
+        document.body.appendChild(b);
+      });
       // Google Ads conversion: booking form submitted
       document.addEventListener('submit', function (e) {
         if (e.target && e.target.closest && e.target.closest('#booking')) {
-          gtag('event', 'conversion', {
-            'send_to': 'AW-18591651481/ClBTCPz6-b0dEJmtmKFF',
-            'value': 1.0,
-            'currency': 'ILS'
-          });
+          if (!atTest()) {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-18591651481/ClBTCPz6-b0dEJmtmKFF',
+              'value': 1.0,
+              'currency': 'ILS'
+            });
+          }
         }
       }, true);
       // Google Ads conversion: WhatsApp or call link clicked
       document.addEventListener('click', function (e) {
         var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp"], a[href^="tel:"]');
         if (a) {
-          gtag('event', 'conversion', {
-            'send_to': 'AW-18591651481/ClBTCPz6-b0dEJmtmKFF',
-            'value': 1.0,
-            'currency': 'ILS'
-          });
+          if (!atTest()) {
+            gtag('event', 'conversion', {
+              'send_to': 'AW-18591651481/ClBTCPz6-b0dEJmtmKFF',
+              'value': 1.0,
+              'currency': 'ILS'
+            });
+          }
         }
       }, true);
     </script>
