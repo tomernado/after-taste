@@ -4,7 +4,7 @@ import { MessageCircle, Phone } from 'lucide-react'
 // plus a call button on mobile, where the navbar has no room for one.
 export default function ContactButtons() {
   return (
-    <div className="fixed bottom-4 left-4 z-50 flex items-center gap-2">
+    <div className="fixed bottom-4 left-4 z-40 flex items-center gap-2">
       <a
         href="tel:+972502313602"
         className="md:hidden w-11 h-11 flex items-center justify-center rounded-full bg-brand-olive text-white shadow-lg shadow-black/40"

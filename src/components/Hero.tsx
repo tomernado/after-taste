@@ -225,7 +225,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.8, duration: 0.8 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 cursor-pointer"
         onClick={() => document.querySelector('#experience')?.scrollIntoView({ behavior: 'smooth' })}
       >
         <span className="text-zinc-500 text-xs tracking-widest uppercase">גלול</span>
