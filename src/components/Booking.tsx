@@ -65,7 +65,7 @@ export default function Booking({ preset }: Props) {
       `━━━━━━━━━━━━━\n` +
       `שם: ${form.name}\n` +
       `טלפון: ${form.phone}\n` +
-      `תאריך: ${form.date}\n` +
+      `תאריך: ${form.date || 'עוד לא ידוע'}\n` +
       `סוג אירוע: ${form.eventType}\n` +
       `מספר אורחים: ${form.guestRange}\n` +
       `סוג תפריט: ${form.menuType}\n` +
@@ -134,14 +134,14 @@ export default function Booking({ preset }: Props) {
             {/* ── תאריך + סוג אירוע ── */}
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className={labelClass}><Calendar size={12} />תאריך האירוע</label>
+                <label className={labelClass}><Calendar size={12} />תאריך האירוע (לא חובה)</label>
                 <input type="date" value={form.date} onChange={set('date')}
-                  required className="input-field" style={{ colorScheme: 'dark' }} />
+                  className="input-field" style={{ colorScheme: 'dark' }} />
               </div>
               <div>
-                <label className={labelClass}>סוג האירוע</label>
+                <label className={labelClass}>סוג האירוע (לא חובה)</label>
                 <select value={form.eventType} onChange={set('eventType')}
-                  required className="input-field appearance-none">
+                  className="input-field appearance-none">
                   <option value="" disabled>בחר סוג אירוע...</option>
                   {eventTypes.map(t => <option key={t} value={t}>{t}</option>)}
                 </select>

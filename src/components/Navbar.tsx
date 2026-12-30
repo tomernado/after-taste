@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Instagram } from 'lucide-react'
+import { Instagram, MessageCircle, Phone } from 'lucide-react'
 
 const navLinks = [
   { label: 'אודות', href: '#about' },
@@ -96,6 +96,24 @@ export default function Navbar() {
             >
               <Instagram size={16} />
             </motion.a>
+            <motion.a
+              href="https://wa.me/972502313602"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.08 }}
+              className="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 transition-colors duration-200"
+              aria-label="WhatsApp"
+            >
+              <MessageCircle size={16} />
+            </motion.a>
+            <motion.a
+              href="tel:+972502313602"
+              whileHover={{ scale: 1.08 }}
+              className="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 transition-colors duration-200"
+              aria-label="שיחה"
+            >
+              <Phone size={16} />
+            </motion.a>
             <button onClick={() => scrollTo('#menus')} className="btn-ghost text-sm">
               לתפריטים שלנו
             </button>
@@ -148,6 +166,26 @@ export default function Navbar() {
             aria-label="Instagram"
           >
             <Instagram size={13} />
+          </motion.a>
+
+          <motion.a
+            href="https://wa.me/972502313602"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileTap={{ scale: 0.95 }}
+            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400"
+            aria-label="WhatsApp"
+          >
+            <MessageCircle size={13} />
+          </motion.a>
+
+          <motion.a
+            href="tel:+972502313602"
+            whileTap={{ scale: 0.95 }}
+            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full border border-zinc-700 text-zinc-400"
+            aria-label="שיחה"
+          >
+            <Phone size={13} />
           </motion.a>
 
           <motion.button

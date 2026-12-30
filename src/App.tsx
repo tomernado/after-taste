@@ -8,6 +8,7 @@ import RawBar from './components/RawBar'
 import Gallery from './components/Gallery'
 import Booking from './components/Booking'
 import Footer from './components/Footer'
+import ContactButtons from './components/ContactButtons'
 
 export interface BookingPreset {
   menuType: string
@@ -28,6 +29,7 @@ export default function App() {
       <Booking preset={bookingPreset} />
       <Gallery />
       <Footer />
+      <ContactButtons />
     </div>
   )
 }
